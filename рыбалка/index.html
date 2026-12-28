@@ -1,0 +1,3625 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Рыбалка СПб — Общая карта водоемов и уловов</title>
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" crossorigin="" />
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" crossorigin=""></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b1220;
+      --panel: #111a2e;
+      --panel-2: #17233d;
+      --border: #243454;
+      --text: #eef4ff;
+      --muted: #8ea2c8;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --blue: #3b82f6;
+      --amber: #f59e0b;
+      --danger: #ef4444;
+      --purple: #8b5cf6;
+      --radius: 14px;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      width: 100%;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .app {
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      width: 100vw;
+    }
+
+    /* Header */
+    .header {
+      height: 58px;
+      background: rgba(17, 26, 46, 0.96);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      gap: 10px;
+      z-index: 1000;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      user-select: none;
+    }
+
+    .brand-trigger {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      cursor: pointer;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #10b981, #0ea5e9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+    }
+
+    .brand-text { min-width: 0; }
+    .brand-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      white-space: nowrap;
+    }
+    .status-pill.syncing {
+      background: rgba(59, 130, 246, 0.14);
+      color: #60a5fa;
+      border-color: rgba(59, 130, 246, 0.3);
+    }
+    .status-pill.offline {
+      background: rgba(239, 68, 68, 0.14);
+      color: #f87171;
+      border-color: rgba(239, 68, 68, 0.3);
+    }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      box-shadow: 0 0 8px currentColor;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { background: #1e2d4f; border-color: #364d7d; }
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #052e1f;
+      font-weight: 700;
+    }
+    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #fff; }
+    .btn-primary.active-mode {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #1f1300;
+      animation: pulse-btn 1.6s infinite;
+    }
+
+    .btn-admin {
+      background: rgba(139, 92, 246, 0.18);
+      border-color: rgba(139, 92, 246, 0.55);
+      color: #c4b5fd;
+      font-weight: 700;
+    }
+    .btn-admin:hover { background: var(--purple); border-color: var(--purple); color: #fff; }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.15);
+      border-color: rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+    }
+    .btn-danger:hover { background: var(--danger); color: #fff; }
+
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+    .btn-xs { padding: 4px 7px; font-size: 11px; border-radius: 6px; }
+    .btn-icon { padding: 8px; width: 36px; height: 36px; }
+
+    @keyframes pulse-btn {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.5); }
+      50% { box-shadow: 0 0 0 8px rgba(245, 158, 11, 0); }
+    }
+
+    /* Main Workspace */
+    .main {
+      display: flex;
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 375px;
+      max-width: 100vw;
+      background: var(--panel);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      z-index: 800;
+      flex-shrink: 0;
+      transition: transform 0.25s ease;
+    }
+
+    .sidebar-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 10px 12px 0;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .tab-btn {
+      padding: 9px 10px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 13px;
+      font-family: inherit;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .tab-btn.active {
+      background: var(--panel-2);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .sidebar-controls {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      background: #0d1629;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      padding: 9px 11px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--accent);
+    }
+    .textarea { resize: vertical; min-height: 70px; }
+
+    .filter-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .rating-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .pill {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #0d1629;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.15s;
+    }
+    .pill.active {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: var(--accent);
+      color: #34d399;
+    }
+
+    .sidebar-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sidebar-footer {
+      padding: 10px 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(11, 18, 32, 0.65);
+      flex-shrink: 0;
+    }
+
+    /* Spot Card */
+    .spot-card {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .spot-card:hover {
+      border-color: #3b578d;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    }
+    .spot-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .spot-name {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .spot-water {
+      font-size: 12px;
+      color: #60a5fa;
+      font-weight: 500;
+      margin-top: 2px;
+    }
+    .rating-badge {
+      padding: 3px 8px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .spot-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .meta-chip {
+      background: rgba(11, 18, 32, 0.65);
+      border: 1px solid rgba(36, 52, 84, 0.9);
+      padding: 3px 8px;
+      border-radius: 7px;
+      font-size: 11px;
+      color: #cbd5e1;
+    }
+
+    .fish-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .fish-tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(16, 185, 129, 0.12);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.25);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 34px 18px;
+      color: var(--muted);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      background: rgba(23, 35, 61, 0.35);
+    }
+    .empty-state-icon { font-size: 36px; margin-bottom: 10px; }
+    .empty-state h3 { color: var(--text); font-size: 15px; margin-bottom: 6px; }
+    .empty-state p { font-size: 12.5px; line-height: 1.5; margin-bottom: 14px; }
+
+    /* Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .stat-box {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 8px;
+      text-align: center;
+    }
+    .stat-val { font-size: 20px; font-weight: 800; color: #34d399; }
+    .stat-lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    .section-card {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+    .bar-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 7px;
+      font-size: 12px;
+    }
+    .bar-label { width: 92px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #cbd5e1; }
+    .bar-track { flex: 1; height: 8px; background: #0b1220; border-radius: 99px; overflow: hidden; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, #10b981, #38bdf8); border-radius: 99px; }
+    .bar-num { width: 32px; text-align: right; font-weight: 700; color: var(--text); }
+
+    /* Map area */
+    .map-wrap {
+      flex: 1;
+      position: relative;
+      height: 100%;
+      width: 100%;
+    }
+    #map { height: 100%; width: 100%; background: #d6e6f2; }
+
+    .map-banner {
+      position: absolute;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 750;
+      background: rgba(245, 158, 11, 0.96);
+      color: #1c1000;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+      display: none;
+      align-items: center;
+      gap: 10px;
+      max-width: calc(100% - 28px);
+    }
+    .map-banner.visible { display: flex; }
+
+    .map-controls-floating {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 700;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .map-pill-btn {
+      background: rgba(17, 26, 46, 0.92);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .map-pill-btn:hover { background: #1e2d4f; }
+    .map-pill-btn.active { border-color: var(--accent); color: #34d399; }
+    .map-pill-btn.sat-admin { border-color: rgba(139, 92, 246, 0.55); color: #ddd6fe; }
+    .map-pill-btn.sat-admin.active { border-color: var(--purple); background: rgba(139, 92, 246, 0.28); color: #fff; }
+
+    .legend-box {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 700;
+      background: rgba(17, 26, 46, 0.92);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+      max-width: calc(100% - 24px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 4px; }
+    .legend-dot { width: 9px; height: 9px; border-radius: 50%; }
+
+    /* Custom Markers */
+    .custom-marker {
+      width: 34px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .marker-pin {
+      width: 34px;
+      height: 34px;
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(-45deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.48);
+      transition: transform 0.15s ease;
+    }
+    .marker-pin:hover { transform: rotate(-45deg) scale(1.12); }
+    .marker-pin span {
+      transform: rotate(45deg);
+      font-size: 12px;
+      font-weight: 800;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.45);
+    }
+
+    .user-loc-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #3b82f6;
+      border: 3px solid #ffffff;
+      box-shadow: 0 0 0 6px rgba(59, 130, 246, 0.28), 0 3px 10px rgba(0,0,0,0.4);
+    }
+
+    .move-pin {
+      width: 40px;
+      height: 40px;
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(-45deg);
+      background: #f59e0b;
+      border: 3px solid #ffffff;
+      box-shadow: 0 0 0 8px rgba(245, 158, 11, 0.35), 0 8px 20px rgba(0,0,0,0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: grab;
+    }
+    .move-pin:active { cursor: grabbing; }
+    .move-pin span {
+      transform: rotate(45deg);
+      font-size: 16px;
+      line-height: 1;
+    }
+
+    .rate-box {
+      background: rgba(13, 22, 41, 0.8);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .rate-box-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+    }
+    .rate-box-hint {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .star-btn-sm {
+      padding: 6px 4px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+    .marker-pin.decimal-rating span {
+      font-size: 11px;
+    }
+
+    /* MapLibre dark popup & controls */
+    .maplibregl-popup-content {
+      background: #111a2e !important;
+      color: #eef4ff !important;
+      border: 1px solid #243454 !important;
+      border-radius: 10px !important;
+      padding: 7px 10px !important;
+      font-family: 'Inter', sans-serif !important;
+      font-size: 12px !important;
+      line-height: 1.4 !important;
+      box-shadow: var(--shadow) !important;
+    }
+    .maplibregl-popup-tip {
+      border-top-color: #111a2e !important;
+      border-bottom-color: #111a2e !important;
+    }
+    .maplibregl-ctrl-group {
+      background: rgba(17, 26, 46, 0.92) !important;
+      border: 1px solid var(--border) !important;
+      border-radius: 10px !important;
+      overflow: hidden;
+    }
+    .maplibregl-ctrl-group button {
+      border-bottom-color: var(--border) !important;
+    }
+    .maplibregl-ctrl-group button .maplibregl-ctrl-icon {
+      filter: invert(0.92);
+    }
+    .maplibregl-ctrl-attrib {
+      background: rgba(17, 26, 46, 0.78) !important;
+      color: #94a3b8 !important;
+      font-size: 10px !important;
+      border-radius: 8px !important;
+      margin: 0 0 8px 8px !important;
+    }
+    .maplibregl-ctrl-attrib a { color: #cbd5e1 !important; }
+    .maplibregl-ctrl-attrib-button {
+      filter: invert(0.85);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 10, 20, 0.72);
+      backdrop-filter: blur(4px);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 540px;
+      max-height: 92dvh;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-lg { max-width: 700px; }
+
+    .modal-header {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .modal-title { font-size: 16px; font-weight: 800; }
+    .modal-body {
+      padding: 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+    .modal-footer {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      background: rgba(11, 18, 32, 0.55);
+      align-items: center;
+    }
+
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    /* Star Picker */
+    .star-picker { display: flex; gap: 6px; }
+    .star-btn {
+      flex: 1;
+      padding: 8px 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0d1629;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .star-btn.active {
+      border-color: var(--amber);
+      background: rgba(245, 158, 11, 0.18);
+      color: #fbbf24;
+    }
+
+    /* Fish Selector Chips */
+    .chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .fish-chip-btn {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0d1629;
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.14s;
+    }
+    .fish-chip-btn.selected {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: var(--accent);
+      color: #6ee7b7;
+    }
+
+    .custom-add-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    /* Trip Log */
+    .trip-item {
+      background: #0d1629;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .trip-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+      gap: 8px;
+    }
+    .trip-catch {
+      font-weight: 700;
+      color: #34d399;
+      font-size: 13px;
+    }
+
+    .owner-hint {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* Admin Panel Items */
+    .admin-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(139, 92, 246, 0.14);
+      border: 1px solid rgba(139, 92, 246, 0.4);
+    }
+    .admin-spot-row {
+      background: #0d1629;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .admin-spot-info {
+      min-width: 180px;
+      flex: 1;
+    }
+    .admin-spot-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    /* Toast */
+    .toast-wrap {
+      position: fixed;
+      bottom: 62px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3000;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .toast {
+      background: #17233d;
+      border: 1px solid #34d399;
+      color: #eef4ff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      animation: fadeUp 0.2s ease;
+    }
+    .toast.error { border-color: var(--danger); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Mobile adaptations */
+    .mobile-menu-btn { display: none; }
+    @media (max-width: 820px) {
+      .mobile-menu-btn { display: inline-flex; }
+      .brand-sub-text { display: none; }
+      .sidebar {
+        position: absolute;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 88vw;
+        max-width: 370px;
+        transform: translateX(-105%);
+        box-shadow: 10px 0 30px rgba(0, 0, 0, 0.55);
+      }
+      .sidebar.open { transform: translateX(0); }
+      .legend-box { bottom: 14px; padding: 6px 10px; gap: 7px; font-size: 10.5px; }
+      .btn-label-hide-sm { display: none; }
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <!-- Header -->
+  <header class="header">
+    <div class="brand">
+      <button class="btn btn-icon mobile-menu-btn" id="toggleSidebarBtn" title="Список точек">☰</button>
+      <div class="brand-trigger" id="brandSecretTrigger">
+        <div class="brand-icon">🎣</div>
+        <div class="brand-text">
+          <div class="brand-title">Рыбалка СПб</div>
+          <div class="brand-sub">
+            <span class="status-pill syncing" id="statusPill">
+              <span class="status-dot"></span>
+              <span id="statusText">Подключение...</span>
+            </span>
+            <span class="brand-sub-text">Общая карта водоемов</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <button class="btn btn-admin btn-sm" id="adminPanelBtn" style="display:none;" title="Открыть админ-панель">
+        🛡️ <span class="btn-label-hide-sm">Админ</span>
+      </button>
+      <button class="btn btn-sm" id="nickBtn" title="Изменить ник автора">
+        👤 <span id="nickLabel">Рыбак</span>
+      </button>
+      <button class="btn btn-primary" id="addSpotModeBtn">
+        ＋ <span class="btn-label-hide-sm">Добавить точку</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <div class="main">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-tabs">
+        <button class="tab-btn active" data-tab="spots">📍 Точки (<span id="spotsCountBadge">0</span>)</button>
+        <button class="tab-btn" data-tab="stats">📊 Статистика</button>
+      </div>
+
+      <!-- Filters (shown on Spots tab) -->
+      <div class="sidebar-controls" id="spotsFilters">
+        <input class="input" id="searchInput" type="text" placeholder="Поиск по названию, водоему, автору..." />
+        <div class="filter-row">
+          <select class="select" id="waterFilter">
+            <option value="">Все водоемы</option>
+          </select>
+          <select class="select" id="fishFilter">
+            <option value="">Вся рыба</option>
+          </select>
+        </div>
+        <div class="rating-pills" id="ratingFilterRow">
+          <button class="pill active" data-min-rating="0">Все ★</button>
+          <button class="pill" data-min-rating="3">3★+</button>
+          <button class="pill" data-min-rating="4">4★+</button>
+          <button class="pill" data-min-rating="5">Только 5★</button>
+        </div>
+      </div>
+
+      <!-- Spots List / Stats Body -->
+      <div class="sidebar-body" id="sidebarBody"></div>
+
+      <div class="sidebar-footer">
+        <span style="font-size:11.5px;color:var(--muted);">🎣 Рыбалка СПб</span>
+        <span style="font-size:11px;color:var(--muted);">Общая база • Онлайн</span>
+      </div>
+    </aside>
+
+    <!-- Map -->
+    <div class="map-wrap">
+      <div id="map"></div>
+
+      <div class="map-banner" id="addModeBanner">
+        <span>📍 Нажмите на любое место на карте, чтобы поставить точку</span>
+        <button class="btn btn-sm" id="cancelAddModeBtn" style="background:#1c1000;color:#fff;border:none;">Отмена</button>
+      </div>
+
+      <div class="map-banner" id="moveModeBanner" style="background:rgba(16, 185, 129, 0.96); color:#042419; flex-wrap:wrap; justify-content:center;">
+        <span id="moveModeText">📍 Перетащите маркер или нажмите новое место на карте</span>
+        <div style="display:flex; gap:6px;">
+          <button class="btn btn-sm" id="confirmMoveModeBtn" style="background:#052e1f;color:#fff;border:none;">✓ Готово</button>
+          <button class="btn btn-sm" id="cancelMoveModeBtn" style="background:rgba(0,0,0,0.22);color:#042419;border:none;">Отмена</button>
+        </div>
+      </div>
+
+      <div class="map-controls-floating">
+        <button class="map-pill-btn active" id="layerCleanBtn">🗺 Схема</button>
+        <button class="map-pill-btn" id="layerNoLabelsBtn">🌊 Без подписей</button>
+        <button class="map-pill-btn sat-admin" id="layerSatBtn" style="display:none;">🛰 Спутник</button>
+        <button class="map-pill-btn" id="locateBtn" title="Найти мое местоположение">🧭 Где я</button>
+        <button class="map-pill-btn" id="refreshBtn" title="Обновить данные с сервера">🔄 Обновить</button>
+      </div>
+
+      <div class="legend-box">
+        <span>Качество:</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#10b981;"></span>5★</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#84cc16;"></span>4★</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#f59e0b;"></span>3★</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#f97316;"></span>2★</span>
+        <span class="legend-item"><span class="legend-dot" style="background:#ef4444;"></span>1★</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Add / Edit Spot -->
+<div class="modal-backdrop" id="spotModalBackdrop">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="spotModalTitle">Новая точка рыбалки</div>
+      <button class="btn btn-icon btn-sm" id="closeSpotModalBtn">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="field">
+        <label>Название точки * (до 80 символов)</label>
+        <input class="input" id="fName" maxlength="80" placeholder="Например: Канонерский канал, бетонка у входа" />
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label>Водоем *</label>
+          <select class="select" id="fWaterSelect"></select>
+        </div>
+        <div class="field" id="fWaterCustomWrap" style="display:none;">
+          <label>Свой водоем *</label>
+          <input class="input" id="fWaterCustom" maxlength="60" placeholder="Название водоема" />
+        </div>
+        <div class="field" id="fTackleWrap">
+          <label>Снасть</label>
+          <select class="select" id="fTackle">
+            <option value="Спиннинг">Спиннинг</option>
+            <option value="Фидер">Фидер</option>
+            <option value="Поплавок">Поплавок</option>
+            <option value="Донка">Донка</option>
+            <option value="Мормышинг">Мормышинг</option>
+            <option value="Зимняя / блесна">Зимняя / блесна</option>
+            <option value="Нахлыст">Нахлыст</option>
+            <option value="Разное">Разное</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label id="fRatingLabel">Ваша оценка места (1–5 ★)</label>
+        <div class="star-picker" id="starPicker">
+          <button type="button" class="star-btn" data-val="1">1 ★</button>
+          <button type="button" class="star-btn" data-val="2">2 ★</button>
+          <button type="button" class="star-btn" data-val="3">3 ★</button>
+          <button type="button" class="star-btn" data-val="4">4 ★</button>
+          <button type="button" class="star-btn active" data-val="5">5 ★</button>
+        </div>
+      </div>
+
+      <div class="field-row" id="initialCatchFields">
+        <div class="field">
+          <label>Поймано рыбы (шт., до 300)</label>
+          <input class="input" id="fCount" type="number" min="0" max="300" value="0" />
+        </div>
+        <div class="field">
+          <label>Общий вес (кг, до 500)</label>
+          <input class="input" id="fWeight" type="number" min="0" max="500" step="0.1" placeholder="Например: 2.5" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Виды рыбы (выберите или добавьте свой)</label>
+        <div class="chip-grid" id="fishChipGrid"></div>
+        <div class="custom-add-row">
+          <input class="input" id="customFishInput" maxlength="30" placeholder="Добавить свой вид рыбы..." />
+          <button type="button" class="btn btn-sm" id="addCustomFishBtn">＋</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Заметка о месте (подъезд, берег, приманка — до 800 симв.)</label>
+        <textarea class="textarea" id="fNotes" maxlength="800" placeholder="Как проехать, на что клюет, есть ли зацепы..."></textarea>
+      </div>
+
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; padding-top:2px;">
+        <div style="font-size:11.5px; color:var(--muted);" id="fCoordsLabel"></div>
+        <button type="button" class="btn btn-sm" id="moveSpotCoordsBtn">📍 Поправить на карте</button>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" id="cancelSpotModalBtn">Отмена</button>
+      <button class="btn btn-primary" id="saveSpotBtn">Сохранить на общей карте</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Spot Details & Trip Diary -->
+<div class="modal-backdrop" id="detailModalBackdrop">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title" id="dTitle">Точка</div>
+        <div style="font-size:12px; color:#60a5fa; margin-top:2px;" id="dWater"></div>
+      </div>
+      <button class="btn btn-icon btn-sm" id="closeDetailModalBtn">✕</button>
+    </div>
+    <div class="modal-body" id="detailModalBody"></div>
+    <div class="modal-footer" style="justify-content:space-between;">
+      <div>
+        <button class="btn btn-danger btn-sm" id="deleteSpotBtn" style="display:none;">🗑 Удалить</button>
+        <span class="owner-hint" id="foreignSpotHint" style="display:none;">🔒 Чужую точку нельзя удалить</span>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-sm" id="editSpotBtn" style="display:none;">✏ Редактировать</button>
+        <button class="btn btn-primary btn-sm" id="openAddTripBtn">＋ Добавить выезд</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Add Trip -->
+<div class="modal-backdrop" id="tripModalBackdrop">
+  <div class="modal" style="max-width:460px;">
+    <div class="modal-header">
+      <div class="modal-title">Новый выезд на точку</div>
+      <button class="btn btn-icon btn-sm" id="closeTripModalBtn">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="field-row">
+        <div class="field">
+          <label>Дата выезда</label>
+          <input class="input" id="tDate" type="date" />
+        </div>
+        <div class="field">
+          <label>Снасть</label>
+          <select class="select" id="tTackle">
+            <option value="Спиннинг">Спиннинг</option>
+            <option value="Фидер">Фидер</option>
+            <option value="Поплавок">Поплавок</option>
+            <option value="Донка">Донка</option>
+            <option value="Мормышинг">Мормышинг</option>
+            <option value="Зимняя / блесна">Зимняя / блесна</option>
+            <option value="Нахлыст">Нахлыст</option>
+            <option value="Разное">Разное</option>
+          </select>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>Поймано рыбы (шт., до 300) *</label>
+          <input class="input" id="tCount" type="number" min="0" max="300" value="1" />
+        </div>
+        <div class="field">
+          <label>Вес улова (кг, до 500)</label>
+          <input class="input" id="tWeight" type="number" min="0" max="500" step="0.1" placeholder="0.0" />
+        </div>
+      </div>
+      <div class="field">
+        <label>Оценить место (необязательно — влияет на общий рейтинг)</label>
+        <div class="star-picker" id="tripStarPicker">
+          <button type="button" class="star-btn star-btn-sm" data-val="0">—</button>
+          <button type="button" class="star-btn star-btn-sm" data-val="1">1 ★</button>
+          <button type="button" class="star-btn star-btn-sm" data-val="2">2 ★</button>
+          <button type="button" class="star-btn star-btn-sm" data-val="3">3 ★</button>
+          <button type="button" class="star-btn star-btn-sm" data-val="4">4 ★</button>
+          <button type="button" class="star-btn star-btn-sm" data-val="5">5 ★</button>
+        </div>
+      </div>
+      <div class="field">
+        <label>Что поймали</label>
+        <div class="chip-grid" id="tripFishChipGrid"></div>
+        <div class="custom-add-row">
+          <input class="input" id="tripCustomFishInput" maxlength="30" placeholder="Добавить свой вид рыбы..." />
+          <button type="button" class="btn btn-sm" id="tripAddCustomFishBtn">＋</button>
+        </div>
+      </div>
+      <div class="field">
+        <label>Комментарий к выезду (до 500 симв.)</label>
+        <textarea class="textarea" id="tNote" maxlength="500" placeholder="Погода, приманка, время клева..."></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" id="cancelTripModalBtn">Отмена</button>
+      <button class="btn btn-primary" id="saveTripBtn">Сохранить выезд</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Nickname -->
+<div class="modal-backdrop" id="nickModalBackdrop">
+  <div class="modal" style="max-width:380px;">
+    <div class="modal-header">
+      <div class="modal-title">Ваш ник на карте</div>
+      <button class="btn btn-icon btn-sm" id="closeNickModalBtn">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="field">
+        <label>Имя / ник, который увидят другие рыбаки</label>
+        <input class="input" id="nickInput" maxlength="28" placeholder="Например: Валера СПб" />
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" id="cancelNickModalBtn">Отмена</button>
+      <button class="btn btn-primary" id="saveNickBtn">Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Admin Login -->
+<div class="modal-backdrop" id="adminLoginBackdrop">
+  <div class="modal" style="max-width:380px;">
+    <div class="modal-header">
+      <div class="modal-title">🛡️ Вход для администратора</div>
+      <button class="btn btn-icon btn-sm" id="closeAdminLoginBtn">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="field">
+        <label>Пароль администратора</label>
+        <input class="input" id="adminPassInput" type="password" autocomplete="current-password" placeholder="Введите пароль..." />
+      </div>
+      <div style="font-size:11.5px; color:var(--muted);">
+        После входа откроются слой «Спутник» и полное управление точками и выездами.
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" id="cancelAdminLoginBtn">Отмена</button>
+      <button class="btn btn-admin" id="submitAdminLoginBtn">Войти</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Admin Panel -->
+<div class="modal-backdrop" id="adminPanelBackdrop">
+  <div class="modal modal-lg">
+    <div class="modal-header">
+      <div class="modal-title">🛡️ Админ-панель — Рыбалка СПб</div>
+      <button class="btn btn-icon btn-sm" id="closeAdminPanelBtn">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="admin-banner">
+        <div>
+          <div style="font-weight:700;font-size:13.5px;color:#ede9fe;">Режим администратора активен</div>
+          <div style="font-size:11.5px;color:#c4b5fd;margin-top:2px;">Доступны слой «Спутник», редактирование и удаление любых точек и выездов.</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-admin btn-sm" id="adminToggleSatBtn">🛰 Включить Спутник</button>
+          <button class="btn btn-danger btn-sm" id="adminLogoutBtn">Выйти</button>
+        </div>
+      </div>
+
+      <div class="stats-grid" id="adminStatsGrid"></div>
+
+      <div class="section-card">
+        <div class="section-title">⚙️ Инструменты базы данных</div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button class="btn btn-sm" id="adminExportBtn">⬇ Скачать бэкап JSON</button>
+          <label class="btn btn-sm" style="cursor:pointer;">
+            ⬆ Импорт JSON в базу
+            <input type="file" id="adminImportInput" accept=".json" style="display:none;" />
+          </label>
+          <button class="btn btn-danger btn-sm" id="adminClearAllBtn">🔥 Удалить ВСЕ точки</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Модерация всех точек на карте</label>
+        <input class="input" id="adminSearchInput" type="text" placeholder="Фильтр по названию, автору или водоему..." />
+      </div>
+
+      <div id="adminSpotsList" style="display:flex; flex-direction:column; gap:8px;"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" id="closeAdminPanelFooterBtn">Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script>
+(function () {
+  // === Firebase Realtime Database Endpoint ===
+  const DB_URL = "https://ribalka-spb-default-rtdb.firebaseio.com";
+  const SPOTS_ENDPOINT = DB_URL + "/spots.json";
+  const LOCAL_CACHE_KEY = "rybalka_spb_cache_v3";
+  const NICK_STORAGE_KEY = "rybalka_spb_nick_v3";
+  const UID_STORAGE_KEY = "rybalka_spb_uid_v1";
+  const ADMIN_STORAGE_KEY = "rybalka_spb_adm_v1";
+  const LAST_SPOT_TS_KEY = "rybalka_spb_last_spot_ts";
+  const LAST_TRIP_TS_KEY = "rybalka_spb_last_trip_ts";
+  const ADMIN_PASS_HASH = "420fa3749fa4c53e";
+
+  const LIMITS = {
+    MAX_NAME_LEN: 80,
+    MAX_WATER_LEN: 60,
+    MAX_NOTES_LEN: 800,
+    MAX_TRIP_NOTE_LEN: 500,
+    MAX_FISH_NAME_LEN: 30,
+    MAX_FISH_PER_SPOT: 20,
+    MAX_NICK_LEN: 28,
+    MAX_TRIP_FISH_COUNT: 300,
+    MAX_TRIP_WEIGHT_KG: 500,
+    SPOT_COOLDOWN_MS: 45 * 1000,
+    TRIP_COOLDOWN_MS: 30 * 1000,
+    LAT_MIN: -90.0,
+    LAT_MAX: 90.0,
+    LNG_MIN: -180.0,
+    LNG_MAX: 180.0
+  };
+
+  function hashPass(text) {
+    const s = "spb_fish_salt_v4::" + String(text) + "::78";
+    let h1 = 2166136261 >>> 0;
+    let h2 = 5381 >>> 0;
+    for (let i = 0; i < s.length; i++) {
+      const c = s.charCodeAt(i);
+      h1 ^= c;
+      h1 = Math.imul(h1, 16777619) >>> 0;
+      h2 = (Math.imul(h2, 33) ^ c) >>> 0;
+    }
+    return h1.toString(16).padStart(8, "0") + h2.toString(16).padStart(8, "0");
+  }
+
+  let myUserId = localStorage.getItem(UID_STORAGE_KEY);
+  if (!myUserId) {
+    myUserId = "u_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 10);
+    try { localStorage.setItem(UID_STORAGE_KEY, myUserId); } catch (_) {}
+  }
+
+  let isAdmin = localStorage.getItem(ADMIN_STORAGE_KEY) === ADMIN_PASS_HASH;
+
+  const PRESET_WATERS = [
+    "Нева",
+    "Финский залив",
+    "Дамба (КЗС)",
+    "Канонерский остров",
+    "Большая Невка",
+    "Средняя Невка",
+    "Малая Невка",
+    "Лахтинский разлив",
+    "Сестрорецкий разлив",
+    "Суздальские озера",
+    "Ладожское озеро",
+    "Охта",
+    "Ижора",
+    "Фонтанка / каналы СПб",
+    "Карьеры ЛО",
+    "__custom__"
+  ];
+
+  const PRESET_FISH = [
+    "Окунь", "Щука", "Судак", "Лещ", "Плотва",
+    "Карась", "Корюшка", "Ерш", "Голавль", "Жерех",
+    "Ротан", "Налим", "Форель", "Густера", "Язь"
+  ];
+
+  const RATING_COLORS = {
+    5: "#10b981",
+    4: "#84cc16",
+    3: "#f59e0b",
+    2: "#f97316",
+    1: "#ef4444"
+  };
+
+  // === State ===
+  let spots = [];
+  let activeTab = "spots";
+  let addMode = false;
+  let editingSpotId = null;
+  let pendingCoords = null;
+  let activeDetailSpotId = null;
+  let selectedRating = 5;
+  let editingInitialRating = null;
+  let tripSelectedRating = 0;
+  let selectedFish = [];
+  let tripSelectedFish = [];
+  let moveMode = false;
+  let moveMarker = null;
+  let moveTargetCoords = null;
+  let minRatingFilter = 0;
+  let userNick = localStorage.getItem(NICK_STORAGE_KEY) || "Рыбак";
+  let eventSource = null;
+  let reconnectTimer = null;
+  let pollTimer = null;
+  let userLocationMarker = null;
+  let activeMarkers = [];
+  let mapReady = false;
+  let activeLayerKey = "clean";
+  let symbolLayerIds = [];
+  let detectedVectorFont = ["Noto Sans Regular"];
+  let yachtClubsGeoJson = null;
+  const YACHT_CACHE_KEY = "rybalka_spb_yachts_v1";
+  const YACHT_CACHE_TTL_MS = 24 * 60 * 60 * 1000;
+
+  // === Helpers ===
+  const $ = (id) => document.getElementById(id);
+
+  function isMySpot(spot) {
+    return Boolean(spot && spot.ownerId && spot.ownerId === myUserId);
+  }
+
+  function canManageSpot(spot) {
+    return Boolean(isAdmin || isMySpot(spot));
+  }
+
+  function isMyTrip(trip) {
+    return Boolean(trip && trip.ownerId && trip.ownerId === myUserId);
+  }
+
+  function canDeleteTrip(trip) {
+    return Boolean(isAdmin || isMyTrip(trip));
+  }
+
+  function normalizeLng(lng) {
+    if (!Number.isFinite(lng)) return lng;
+    let res = ((lng + 180) % 360 + 360) % 360 - 180;
+    if (res === -180 && lng > 0) res = 180;
+    return res;
+  }
+
+  function isValidCoords(lat, lng) {
+    return Number.isFinite(lat) && Number.isFinite(lng) &&
+      lat >= LIMITS.LAT_MIN && lat <= LIMITS.LAT_MAX &&
+      lng >= LIMITS.LNG_MIN && lng <= LIMITS.LNG_MAX;
+  }
+
+  function checkCooldown(storageKey, cooldownMs) {
+    if (isAdmin) return 0;
+    try {
+      const last = Number(localStorage.getItem(storageKey)) || 0;
+      const diff = Date.now() - last;
+      if (diff < cooldownMs) {
+        return Math.ceil((cooldownMs - diff) / 1000);
+      }
+    } catch (_) {}
+    return 0;
+  }
+
+  function markCooldown(storageKey) {
+    try { localStorage.setItem(storageKey, String(Date.now())); } catch (_) {}
+  }
+
+  function computeRatingSummary(ratingsObj, fallbackRating = 3) {
+    const cleanMap = {};
+    let sum = 0;
+    let count = 0;
+    if (ratingsObj && typeof ratingsObj === "object") {
+      for (const [uid, val] of Object.entries(ratingsObj)) {
+        const num = Math.round(Number(val));
+        if (uid && Number.isFinite(num) && num >= 1 && num <= 5) {
+          cleanMap[uid] = num;
+          sum += num;
+          count++;
+        }
+      }
+    }
+    if (count === 0) {
+      const base = Math.min(5, Math.max(1, Math.round(Number(fallbackRating) || 3)));
+      return { ratings: cleanMap, ratingAvg: base, rating: base, ratingCount: 1 };
+    }
+    const avg = Math.round((sum / count) * 10) / 10;
+    const rounded = Math.min(5, Math.max(1, Math.round(avg)));
+    return { ratings: cleanMap, ratingAvg: avg, rating: rounded, ratingCount: count };
+  }
+
+  function formatRatingText(avg) {
+    const num = Number(avg);
+    if (!Number.isFinite(num)) return "3";
+    return Number.isInteger(num) ? String(num) : num.toFixed(1);
+  }
+
+  function escapeHtml(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/\x22/g, "&quot;")
+      .replace(/\x27/g, "&#39;");
+  }
+
+  function showToast(msg, isError = false) {
+    const el = document.createElement("div");
+    el.className = "toast" + (isError ? " error" : "");
+    el.textContent = msg;
+    $("toastWrap").appendChild(el);
+    setTimeout(() => el.remove(), 3200);
+  }
+
+  function setStatus(state, text) {
+    const pill = $("statusPill");
+    pill.className = "status-pill" + (state === "online" ? "" : " " + state);
+    $("statusText").textContent = text;
+  }
+
+  function genId(prefix = "spot") {
+    return prefix + "_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 7);
+  }
+
+  function todayStr() {
+    const d = new Date();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return `${d.getFullYear()}-${m}-${day}`;
+  }
+
+  function formatDateRu(iso) {
+    if (!iso) return "";
+    const parts = String(iso).slice(0, 10).split("-");
+    if (parts.length === 3) return `${parts[2]}.${parts[1]}.${parts[0]}`;
+    return iso;
+  }
+
+  function normalizeSpot(id, raw) {
+    if (!raw || typeof raw !== "object") return null;
+    const lat = Number(raw.lat);
+    const lng = Number(raw.lng);
+    if (!Number.isFinite(lat) || !Number.isFinite(lng)) return null;
+
+    let trips = [];
+    if (Array.isArray(raw.trips)) {
+      trips = raw.trips.filter(Boolean);
+    } else if (raw.trips && typeof raw.trips === "object") {
+      trips = Object.keys(raw.trips).map(k => ({ id: k, ...raw.trips[k] }));
+    }
+    trips.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+    const fishList = Array.isArray(raw.fish) ? raw.fish.filter(Boolean) : [];
+    const totalCatch = trips.length > 0
+      ? trips.reduce((acc, t) => acc + (Number(t.count) || 0), 0)
+      : (Number(raw.fishCount) || 0);
+    const totalWeight = trips.length > 0
+      ? trips.reduce((acc, t) => acc + (Number(t.weight) || 0), 0)
+      : (Number(raw.weight) || 0);
+
+    const baseFallbackRating = Math.min(5, Math.max(1, Number(raw.rating) || 3));
+    const seedRatings = (raw.ratings && typeof raw.ratings === "object" && Object.keys(raw.ratings).length > 0)
+      ? raw.ratings
+      : { [raw.ownerId ? String(raw.ownerId) : "_base"]: Math.round(baseFallbackRating) };
+    const rSum = computeRatingSummary(seedRatings, baseFallbackRating);
+
+    return {
+      id: raw.id || id,
+      ownerId: raw.ownerId ? String(raw.ownerId) : "",
+      name: String(raw.name || "Без названия").slice(0, LIMITS.MAX_NAME_LEN),
+      water: String(raw.water || "Водоем СПб").slice(0, LIMITS.MAX_WATER_LEN),
+      rating: rSum.rating,
+      ratingAvg: rSum.ratingAvg,
+      ratingCount: rSum.ratingCount,
+      ratings: rSum.ratings,
+      tackle: String(raw.tackle || "Спиннинг"),
+      fish: fishList.slice(0, LIMITS.MAX_FISH_PER_SPOT),
+      notes: String(raw.notes || "").slice(0, LIMITS.MAX_NOTES_LEN),
+      author: String(raw.author || "Рыбак").slice(0, LIMITS.MAX_NICK_LEN),
+      lat,
+      lng,
+      fishCount: totalCatch,
+      weight: Math.round(totalWeight * 100) / 100,
+      trips,
+      createdAt: Number(raw.createdAt) || Date.now()
+    };
+  }
+
+  function parseSpotsObject(data) {
+    if (!data || typeof data !== "object") return [];
+    const arr = [];
+    for (const [id, val] of Object.entries(data)) {
+      const s = normalizeSpot(id, val);
+      if (s) arr.push(s);
+    }
+    arr.sort((a, b) => b.createdAt - a.createdAt);
+    return arr;
+  }
+
+  // === Vector Map Style Sanitizer (strips industrial/НПЗ/ТЭЦ/military fills & labels + shop POIs, restores civilian yacht clubs) ===
+  const BANNED_LANDUSE_CLASSES = [
+    "industrial", "commercial", "retail", "railway", "military", "quarry",
+    "landfill", "brownfield", "construction", "garages", "port", "power",
+    "plant", "substation", "cemetery", "hospital", "dam", "bus_station",
+    "aerodrome", "wastewater_plant", "depot", "warehouse", "works", "refinery"
+  ];
+
+  const BANNED_LABEL_KEYWORDS = [
+    "промзон", "промышлен", "нпз", "тэц", "грэс", "аэс", "гэс",
+    "завод", "комбинат", "фабрик", "электростанц", "подстанц",
+    "котельн", "нефте", "нефтян", "газпром", "лукойл", "роснефт",
+    "склад", "терминал", "верф", "судостроит", "судоремонт",
+    "полигон", "военн", "войсков", "вмф", "военно-мор", "военмор",
+    "в/ч", "гарнизон", "казарм", "арсенал", "миноборон", "цска",
+    "погранич", "росгвард", "фсб",
+    "торговый порт", "морской порт", "угольн", "контейнерн",
+    "очистн", "свалк", "депо", "промплощад", "технопарк", "индустриал",
+    "грузов", "промбаз", "автобаз", "энерго", "тп ", "ленэнерго",
+    "industrial", "refinery", "power", "factory", "plant", "military",
+    "naval", "navy", "substation", "depot", "warehouse", "petrochem",
+    "shipyard", "cargo"
+  ];
+
+  const YACHT_POI_CLASSES = ["harbor", "harbour", "marina"];
+  const YACHT_POI_SUBCLASSES = [
+    "marina", "harbor", "harbour", "yacht_club", "sailing",
+    "boat_rental", "slipway", "dock", "boat_storage"
+  ];
+  const YACHT_NAME_KEYWORDS = [
+    "яхт", "я/к", "марин", "парусн", "лодочн", "водно-мотор", "катерн",
+    "yacht", "marina", "sailing"
+  ];
+
+  const BANNED_LAYER_ID_RE = new RegExp(
+    "(^|[-_])(industrial|commercial|retail|military|quarry|landfill|brownfield|power|plant|factory|refinery|aeroway|airport|garages|construction|depot|port|cemetery|hospital|housenumber)($|[-_])|railway_area|building-3d|building_3d",
+    "i"
+  );
+
+  function propToExpr(key) {
+    if (key === "$type") return ["geometry-type"];
+    if (key === "$id") return ["id"];
+    return ["get", key];
+  }
+
+  function legacyFilterToExpr(f) {
+    if (!Array.isArray(f) || f.length === 0) return true;
+    const op = f[0];
+    if (op === "all") return ["all", ...f.slice(1).map(legacyFilterToExpr)];
+    if (op === "any") return ["any", ...f.slice(1).map(legacyFilterToExpr)];
+    if (op === "none") return ["!", ["any", ...f.slice(1).map(legacyFilterToExpr)]];
+    if (op === "!has" && typeof f[1] === "string") return ["!", ["has", f[1]]];
+    if (op === "has" && typeof f[1] === "string") return ["has", f[1]];
+    if (op === "!in" && typeof f[1] === "string") {
+      return ["!", ["in", propToExpr(f[1]), ["literal", f.slice(2)]]];
+    }
+    if (op === "in" && typeof f[1] === "string" && !(f.length === 3 && Array.isArray(f[2]))) {
+      return ["in", propToExpr(f[1]), ["literal", f.slice(2)]];
+    }
+    if (["==", "!=", ">", ">=", "<", "<="].includes(op) && typeof f[1] === "string") {
+      return [op, propToExpr(f[1]), f[2]];
+    }
+    return f;
+  }
+
+  function buildCombinedFilter(existingFilter, extraExprs) {
+    const parts = [];
+    if (existingFilter) {
+      parts.push(legacyFilterToExpr(existingFilter));
+    }
+    for (const ex of extraExprs) parts.push(ex);
+    return parts.length === 1 ? parts[0] : ["all", ...parts];
+  }
+
+  function getFullNameLowerExpr() {
+    return [
+      "downcase",
+      [
+        "concat",
+        ["coalesce", ["get", "name:ru"], ""],
+        " ",
+        ["coalesce", ["get", "name"], ""],
+        " ",
+        ["coalesce", ["get", "name:latin"], ""]
+      ]
+    ];
+  }
+
+  function buildNameCleanFilter() {
+    const fullNameExpr = getFullNameLowerExpr();
+    return BANNED_LABEL_KEYWORDS.map((kw) => ["==", ["index-of", kw, fullNameExpr], -1]);
+  }
+
+  function buildYachtClubPoiFilter() {
+    const fullNameExpr = getFullNameLowerExpr();
+    const yachtMatchExprs = [
+      ["in", ["coalesce", ["get", "class"], ""], ["literal", YACHT_POI_CLASSES]],
+      ["in", ["coalesce", ["get", "subclass"], ""], ["literal", YACHT_POI_SUBCLASSES]],
+      ...YACHT_NAME_KEYWORDS.map((kw) => ["!=", ["index-of", kw, fullNameExpr], -1])
+    ];
+    return [
+      "all",
+      ["any", ["has", "name:ru"], ["has", "name"], ["has", "name:latin"]],
+      ["any", ...yachtMatchExprs],
+      ["!", ["in", ["coalesce", ["get", "class"], ""], ["literal", ["military", "industrial", "port", "cargo"]]]],
+      ["!", ["in", ["coalesce", ["get", "subclass"], ""], ["literal", ["military", "industrial", "port", "cargo", "naval_base"]]]],
+      ...buildNameCleanFilter()
+    ];
+  }
+
+  function createYachtIconData() {
+    const size = 32;
+    const canvas = document.createElement("canvas");
+    canvas.width = size;
+    canvas.height = size;
+    const ctx = canvas.getContext("2d");
+
+    ctx.beginPath();
+    ctx.arc(16, 16, 13, 0, Math.PI * 2);
+    ctx.fillStyle = "#0284c7";
+    ctx.fill();
+    ctx.lineWidth = 2.4;
+    ctx.strokeStyle = "#ffffff";
+    ctx.stroke();
+
+    ctx.fillStyle = "#ffffff";
+    ctx.beginPath();
+    ctx.moveTo(8.5, 20);
+    ctx.lineTo(23.5, 20);
+    ctx.lineTo(21, 23.4);
+    ctx.lineTo(11, 23.4);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.moveTo(15.4, 7.6);
+    ctx.lineTo(21.8, 18.2);
+    ctx.lineTo(15.4, 18.2);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.moveTo(13.8, 10.8);
+    ctx.lineTo(13.8, 18.2);
+    ctx.lineTo(9.6, 18.2);
+    ctx.closePath();
+    ctx.fill();
+
+    const img = ctx.getImageData(0, 0, size, size);
+    return { width: img.width, height: img.height, data: img.data };
+  }
+
+  function ensureYachtIconRegistered() {
+    try {
+      if (!map.hasImage("yacht-club-icon")) {
+        map.addImage("yacht-club-icon", createYachtIconData(), { pixelRatio: 2 });
+      }
+    } catch (_) {}
+  }
+
+  function isBannedYachtText(text) {
+    const low = String(text || "").toLowerCase();
+    for (let i = 0; i < BANNED_LABEL_KEYWORDS.length; i++) {
+      if (low.includes(BANNED_LABEL_KEYWORDS[i])) return true;
+    }
+    return false;
+  }
+
+  function parseOverpassYachtClubs(elements) {
+    const rawItems = [];
+    const bannedTagsLanduse = new Set(["military", "industrial", "port", "railway"]);
+    const bannedHarbourCat = new Set(["military", "naval", "cargo", "industrial"]);
+    const skipAmenity = new Set(["cafe", "restaurant", "bar", "fast_food", "parking", "fuel", "toilets", "atm", "bank", "bus_station", "ferry_terminal"]);
+
+    for (const el of (elements || [])) {
+      const tags = el.tags || {};
+      const lat = Number(el.lat ?? el.center?.lat);
+      const lng = Number(el.lon ?? el.center?.lon);
+      if (!Number.isFinite(lat) || !Number.isFinite(lng)) continue;
+
+      // Skip transport stops, roads, shops, cafes, buildings that just happen to share a name
+      if (tags.highway || tags.public_transport || tags.bus || tags.railway || tags.route || tags.shop) continue;
+      if (tags.amenity && skipAmenity.has(String(tags.amenity).toLowerCase())) continue;
+
+      // Strictly exclude military / naval / industrial / cargo objects
+      if (tags.military || tags.industrial) continue;
+      if (tags.access === "military") continue;
+      if (tags.landuse && bannedTagsLanduse.has(String(tags.landuse).toLowerCase())) continue;
+      if (tags.harbour && bannedHarbourCat.has(String(tags.harbour).toLowerCase())) continue;
+      if (tags["seamark:harbour:category"] && bannedHarbourCat.has(String(tags["seamark:harbour:category"]).toLowerCase())) continue;
+
+      const name = String(tags["name:ru"] || tags.name || tags.official_name || tags.alt_name || "").trim();
+      if (!name) continue;
+
+      const checkStr = `${name} ${tags.name || ""} ${tags["name:en"] || ""} ${tags.operator || ""} ${tags.description || ""} ${tags.official_name || ""} ${tags.alt_name || ""}`;
+      if (isBannedYachtText(checkStr)) continue;
+
+      // Priority: lower number = shown first when overlapping at lower zooms
+      const isMarina = tags.leisure === "marina" || tags["seamark:harbour:category"] === "marina";
+      const isYachtNamed = /яхт|парусн|марин/i.test(name);
+      const priority = (isMarina && isYachtNamed) ? 10 : (isMarina ? 20 : (tags.club ? 30 : 40));
+
+      rawItems.push({ lat, lng, name, priority });
+    }
+
+    // Deduplicate nearby entries (e.g., marina polygon + sailing club point inside the same club)
+    rawItems.sort((a, b) => (a.priority - b.priority) || (b.name.length - a.name.length));
+    const deduped = [];
+    for (const item of rawItems) {
+      const lowName = item.name.toLowerCase();
+      let isDup = false;
+      for (const kept of deduped) {
+        const dLat = Math.abs(item.lat - kept.lat);
+        const dLng = Math.abs(item.lng - kept.lng);
+        if (dLat < 0.0014 && dLng < 0.0028) {
+          const keptLow = kept.name.toLowerCase();
+          if (lowName === keptLow || lowName.includes(keptLow) || keptLow.includes(lowName) || (dLat < 0.0005 && dLng < 0.001)) {
+            isDup = true;
+            break;
+          }
+        }
+      }
+      if (!isDup) deduped.push(item);
+    }
+
+    return {
+      type: "FeatureCollection",
+      features: deduped.map((it, idx) => ({
+        type: "Feature",
+        id: idx + 1,
+        geometry: { type: "Point", coordinates: [it.lng, it.lat] },
+        properties: { name: it.name, priority: it.priority }
+      }))
+    };
+  }
+
+  async function fetchYachtClubsFromOsm() {
+    // 1. Try fresh localStorage cache first for instant display
+    try {
+      const cachedRaw = localStorage.getItem(YACHT_CACHE_KEY);
+      if (cachedRaw) {
+        const cached = JSON.parse(cachedRaw);
+        if (cached && cached.geojson && Array.isArray(cached.geojson.features) && cached.geojson.features.length > 0) {
+          yachtClubsGeoJson = cached.geojson;
+          syncYachtClubsLayer();
+          if (Date.now() - (cached.ts || 0) < YACHT_CACHE_TTL_MS) {
+            return;
+          }
+        }
+      }
+    } catch (_) {}
+
+    // 2. Fetch live civilian yacht clubs & marinas in SPb & LO from Overpass mirrors (works both directly in RU and via VPN)
+    const query = `[out:json][timeout:16];(
+      nwr["leisure"="marina"](59.65,29.35,60.35,31.15);
+      nwr["club"~"sailing|yacht|boating"](59.65,29.35,60.35,31.15);
+      nwr["sport"="sailing"]["name"](59.65,29.35,60.35,31.15);
+      nwr["seamark:harbour:category"="marina"](59.65,29.35,60.35,31.15);
+      nwr["name"~"яхт[- ]?клуб|яхтклуб|лодочн.*станц|водно-моторн.*клуб",i](59.65,29.35,60.35,31.15);
+    );out center tags;`;
+
+    const endpoints = [
+      "https://overpass-api.de/api/interpreter",
+      "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+      "https://overpass.kumi.systems/api/interpreter"
+    ];
+
+    const tryEndpoint = async (url) => {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 14000);
+      try {
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+          body: "data=" + encodeURIComponent(query),
+          signal: ctrl.signal
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const json = await res.json();
+        if (!json || !Array.isArray(json.elements)) throw new Error("Invalid Overpass JSON");
+        const fc = parseOverpassYachtClubs(json.elements);
+        if (!fc.features.length) throw new Error("Empty result");
+        return fc;
+      } finally {
+        clearTimeout(timer);
+      }
+    };
+
+    try {
+      const fc = await Promise.any(endpoints.map(tryEndpoint));
+      yachtClubsGeoJson = fc;
+      try {
+        localStorage.setItem(YACHT_CACHE_KEY, JSON.stringify({ ts: Date.now(), geojson: fc }));
+      } catch (_) {}
+      syncYachtClubsLayer();
+    } catch (err) {
+      console.warn("Overpass yacht clubs load skipped/failed:", err);
+    }
+  }
+
+  function sanitizeVectorStyle(style) {
+    const cleaned = JSON.parse(JSON.stringify(style));
+    const nameExclusionExprs = buildNameCleanFilter();
+    const landuseExclusionExprs = [
+      ["!", ["in", ["coalesce", ["get", "class"], ""], ["literal", BANNED_LANDUSE_CLASSES]]],
+      ["!", ["in", ["coalesce", ["get", "subclass"], ""], ["literal", BANNED_LANDUSE_CLASSES]]]
+    ];
+
+    symbolLayerIds = [];
+    let vectorSourceName = null;
+    let detectedFont = null;
+
+    (cleaned.layers || []).forEach((layer) => {
+      if (!vectorSourceName && layer.source && layer["source-layer"]) {
+        vectorSourceName = layer.source;
+      }
+      if (!detectedFont && layer.type === "symbol" && layer.layout && Array.isArray(layer.layout["text-font"])) {
+        detectedFont = layer.layout["text-font"];
+      }
+    });
+    if (detectedFont) detectedVectorFont = detectedFont;
+
+    cleaned.layers = (cleaned.layers || []).filter((layer) => {
+      const id = String(layer.id || "");
+      const srcLayer = String(layer["source-layer"] || "");
+
+      // Drop all generic POIs (shops, cafes, plants, fuel, transit), aeroways, house numbers, 3D extrusions, and industrial/military layers
+      if (srcLayer === "poi" || srcLayer === "aeroway" || srcLayer === "housenumber") return false;
+      if (layer.type === "fill-extrusion") return false;
+      if (BANNED_LAYER_ID_RE.test(id)) return false;
+
+      // Filter remaining landuse layers to strip industrial/commercial/military/power/refinery fills
+      if (srcLayer === "landuse") {
+        layer.filter = buildCombinedFilter(layer.filter, landuseExclusionExprs);
+      }
+
+      // For text/symbol layers: prefer Russian names and filter out industrial/НПЗ/ТЭЦ/factory/military names
+      if (layer.type === "symbol") {
+        symbolLayerIds.push(id);
+        if (srcLayer !== "water_name" && srcLayer !== "waterway") {
+          layer.filter = buildCombinedFilter(layer.filter, nameExclusionExprs);
+        }
+        if (layer.layout && layer.layout["text-field"]) {
+          const tfStr = JSON.stringify(layer.layout["text-field"]);
+          if (tfStr.includes("name") && !tfStr.includes("ref")) {
+            layer.layout["text-field"] = ["coalesce", ["get", "name:ru"], ["get", "name"], ["get", "name:latin"]];
+          }
+        }
+      }
+
+      return true;
+    });
+
+    // Add fallback vector POI layer for civilian yacht clubs (shown until/unless live Overpass OSM layer loads)
+    if (vectorSourceName) {
+      const yachtLayerId = "civilian-yacht-clubs";
+      cleaned.layers.push({
+        id: yachtLayerId,
+        type: "symbol",
+        source: vectorSourceName,
+        "source-layer": "poi",
+        minzoom: 11,
+        filter: buildYachtClubPoiFilter(),
+        layout: {
+          "icon-image": "yacht-club-icon",
+          "icon-size": 1,
+          "icon-anchor": "bottom",
+          "icon-allow-overlap": ["step", ["zoom"], false, 13, true],
+          "text-field": ["coalesce", ["get", "name:ru"], ["get", "name"], ["get", "name:latin"]],
+          "text-font": detectedVectorFont,
+          "text-size": ["interpolate", ["linear"], ["zoom"], 11, 10.5, 14, 12.5],
+          "text-anchor": "top",
+          "text-offset": [0, 0.25],
+          "text-max-width": 11,
+          "text-optional": true,
+          "symbol-sort-key": ["coalesce", ["get", "rank"], 100]
+        },
+        paint: {
+          "text-color": "#0369a1",
+          "text-halo-color": "rgba(255, 255, 255, 0.94)",
+          "text-halo-width": 1.6
+        }
+      });
+      symbolLayerIds.push(yachtLayerId);
+    }
+
+    return cleaned;
+  }
+
+  function buildFallbackRasterStyle() {
+    symbolLayerIds = [];
+    detectedVectorFont = ["Noto Sans Regular"];
+    return {
+      version: 8,
+      glyphs: "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
+      sources: {
+        fallback_topo: {
+          type: "raster",
+          tiles: ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}"],
+          tileSize: 256,
+          maxzoom: 18,
+          attribution: "&copy; Esri"
+        },
+        fallback_nolabels: {
+          type: "raster",
+          tiles: ["https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}"],
+          tileSize: 256,
+          maxzoom: 16,
+          attribution: "&copy; Esri"
+        }
+      },
+      layers: [
+        { id: "fallback-topo-layer", type: "raster", source: "fallback_topo", layout: { visibility: "visible" } },
+        { id: "fallback-nolabels-layer", type: "raster", source: "fallback_nolabels", layout: { visibility: "none" } }
+      ]
+    };
+  }
+
+  async function loadCleanVectorStyle() {
+    const styleUrls = [
+      "https://tiles.openfreemap.org/styles/liberty",
+      "https://tiles.openfreemap.org/styles/bright"
+    ];
+    for (const url of styleUrls) {
+      try {
+        const res = await fetch(url, { mode: "cors" });
+        if (!res.ok) continue;
+        const json = await res.json();
+        return sanitizeVectorStyle(json);
+      } catch (err) {
+        console.warn("Vector style load failed for", url, err);
+      }
+    }
+    return buildFallbackRasterStyle();
+  }
+
+  // === Map Setup (MapLibre GL JS) ===
+  const map = new maplibregl.Map({
+    container: "map",
+    style: { version: 8, sources: {}, layers: [] },
+    center: [30.3141, 59.9386],
+    zoom: 11,
+    maxZoom: 18.5,
+    attributionControl: false,
+    pitchWithRotate: false,
+    dragRotate: false
+  });
+
+  map.touchZoomRotate.disableRotation();
+  map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-left");
+  map.addControl(new maplibregl.AttributionControl({ compact: true }), "bottom-left");
+
+  const hoverPopup = new maplibregl.Popup({
+    closeButton: false,
+    closeOnClick: false,
+    offset: 36
+  });
+
+  function isStyleReady() {
+    if (mapReady) return true;
+    try {
+      const st = map.getStyle();
+      if (st && Array.isArray(st.layers) && st.layers.length > 0) {
+        mapReady = true;
+        return true;
+      }
+    } catch (_) {}
+    return false;
+  }
+
+  function ensureAdminSatLayer() {
+    if (!isAdmin || !isStyleReady()) return false;
+    try {
+      if (!map.getSource("admin-sat-src")) {
+        map.addSource("admin-sat-src", {
+          type: "raster",
+          tiles: ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"],
+          tileSize: 256,
+          maxzoom: 18,
+          attribution: "&copy; Esri World Imagery"
+        });
+      }
+      if (!map.getLayer("admin-sat-layer")) {
+        map.addLayer({
+          id: "admin-sat-layer",
+          type: "raster",
+          source: "admin-sat-src",
+          layout: { visibility: "none" }
+        });
+      }
+      return true;
+    } catch (err) {
+      console.warn("Admin sat layer add failed:", err);
+      return false;
+    }
+  }
+
+  function removeAdminSatLayer() {
+    if (!isStyleReady()) return;
+    if (map.getLayer("admin-sat-layer")) {
+      try { map.removeLayer("admin-sat-layer"); } catch (_) {}
+    }
+    if (map.getSource("admin-sat-src")) {
+      try { map.removeSource("admin-sat-src"); } catch (_) {}
+    }
+  }
+
+  function syncYachtClubsLayer() {
+    if (!isStyleReady() || !yachtClubsGeoJson || !yachtClubsGeoJson.features.length) return;
+    ensureYachtIconRegistered();
+    try {
+      const src = map.getSource("civilian-yacht-clubs-osm-src");
+      if (src) {
+        src.setData(yachtClubsGeoJson);
+      } else {
+        map.addSource("civilian-yacht-clubs-osm-src", {
+          type: "geojson",
+          data: yachtClubsGeoJson
+        });
+      }
+
+      if (!map.getLayer("civilian-yacht-clubs-osm")) {
+        const beforeId = map.getLayer("admin-sat-layer") ? "admin-sat-layer" : undefined;
+        map.addLayer({
+          id: "civilian-yacht-clubs-osm",
+          type: "symbol",
+          source: "civilian-yacht-clubs-osm-src",
+          minzoom: 10,
+          layout: {
+            "icon-image": "yacht-club-icon",
+            "icon-size": ["interpolate", ["linear"], ["zoom"], 10, 0.72, 13, 0.92, 16, 1.05],
+            "icon-anchor": "bottom",
+            "icon-padding": 2,
+            "icon-allow-overlap": ["step", ["zoom"], false, 12.2, true],
+            "text-field": ["get", "name"],
+            "text-font": detectedVectorFont,
+            "text-size": ["interpolate", ["linear"], ["zoom"], 10, 10, 13, 11.5, 16, 13],
+            "text-anchor": "top",
+            "text-offset": [0, 0.25],
+            "text-max-width": 11,
+            "text-padding": 2,
+            "text-optional": true,
+            "symbol-sort-key": ["get", "priority"],
+            "visibility": activeLayerKey === "clean" ? "visible" : "none"
+          },
+          paint: {
+            "text-color": "#0369a1",
+            "text-halo-color": "rgba(255, 255, 255, 0.95)",
+            "text-halo-width": 1.8
+          }
+        }, beforeId);
+        if (!symbolLayerIds.includes("civilian-yacht-clubs-osm")) {
+          symbolLayerIds.push("civilian-yacht-clubs-osm");
+        }
+
+        // Subtle hover tooltip on yacht club icons when not in add-spot mode
+        map.on("mouseenter", "civilian-yacht-clubs-osm", (e) => {
+          if (addMode) return;
+          const feat = e.features && e.features[0];
+          if (!feat || !feat.properties?.name) return;
+          const coords = feat.geometry.coordinates;
+          hoverPopup
+            .setLngLat(coords)
+            .setHTML(`⛵ <b>${escapeHtml(feat.properties.name)}</b>`)
+            .addTo(map);
+        });
+        map.on("mouseleave", "civilian-yacht-clubs-osm", () => {
+          if (!addMode) hoverPopup.remove();
+        });
+      }
+
+      // Hide fallback OpenFreeMap POI yacht layer once live OSM yacht layer is loaded (prevents duplicate icons)
+      if (map.getLayer("civilian-yacht-clubs")) {
+        try { map.setLayoutProperty("civilian-yacht-clubs", "visibility", "none"); } catch (_) {}
+      }
+      applyLayerMode();
+    } catch (err) {
+      console.warn("syncYachtClubsLayer error:", err);
+    }
+  }
+
+  function applyLayerMode() {
+    if (!isStyleReady()) return;
+    const showLabels = activeLayerKey === "clean";
+    const hasLiveYachts = Boolean(map.getLayer("civilian-yacht-clubs-osm"));
+    const style = map.getStyle();
+    const layers = (style && Array.isArray(style.layers)) ? style.layers : [];
+
+    // Toggle all vector symbol (label) layers dynamically
+    const dynamicSymbolIds = new Set(symbolLayerIds);
+    layers.forEach((l) => {
+      if (l && l.type === "symbol") dynamicSymbolIds.add(l.id);
+    });
+    dynamicSymbolIds.forEach((id) => {
+      if (map.getLayer(id)) {
+        try {
+          if (id === "civilian-yacht-clubs" && hasLiveYachts) {
+            map.setLayoutProperty(id, "visibility", "none");
+          } else {
+            map.setLayoutProperty(id, "visibility", showLabels ? "visible" : "none");
+          }
+        } catch (_) {}
+      }
+    });
+
+    // Also handle raster fallback layers if vector style was unreachable
+    if (map.getLayer("fallback-topo-layer") && map.getLayer("fallback-nolabels-layer")) {
+      try {
+        map.setLayoutProperty("fallback-topo-layer", "visibility", activeLayerKey === "clean" ? "visible" : "none");
+        map.setLayoutProperty("fallback-nolabels-layer", "visibility", activeLayerKey === "nolabels" ? "visible" : "none");
+      } catch (_) {}
+    }
+
+    if (activeLayerKey === "sat" && isAdmin) {
+      if (ensureAdminSatLayer()) {
+        map.setLayoutProperty("admin-sat-layer", "visibility", "visible");
+      }
+    } else if (map.getLayer("admin-sat-layer")) {
+      map.setLayoutProperty("admin-sat-layer", "visibility", "none");
+    }
+  }
+
+  function switchBaseLayer(key) {
+    if (key === "sat" && !isAdmin) return;
+    activeLayerKey = key;
+    const btnMap = {
+      clean: "layerCleanBtn",
+      nolabels: "layerNoLabelsBtn",
+      sat: "layerSatBtn"
+    };
+    const activeBtnId = btnMap[key] || "layerCleanBtn";
+    ["layerCleanBtn", "layerNoLabelsBtn", "layerSatBtn"].forEach((id) => {
+      $(id).classList.toggle("active", id === activeBtnId);
+    });
+    applyLayerMode();
+    updateAdminSatToggleLabel();
+  }
+
+  $("layerCleanBtn").addEventListener("click", () => switchBaseLayer("clean"));
+  $("layerNoLabelsBtn").addEventListener("click", () => switchBaseLayer("nolabels"));
+  $("layerSatBtn").addEventListener("click", () => switchBaseLayer("sat"));
+
+  map.on("styleimagemissing", (e) => {
+    if (e && e.id === "yacht-club-icon") {
+      ensureYachtIconRegistered();
+    }
+  });
+
+  // Load sanitized vector style into map (register listener BEFORE setStyle so sync style.load is never missed)
+  loadCleanVectorStyle().then((cleanStyle) => {
+    const onReady = () => {
+      mapReady = true;
+      ensureYachtIconRegistered();
+      syncYachtClubsLayer();
+      applyLayerMode();
+      renderAll();
+    };
+    map.once("style.load", onReady);
+    map.once("idle", onReady);
+    map.setStyle(cleanStyle);
+    if (isStyleReady()) {
+      setTimeout(onReady, 0);
+    }
+  });
+
+  // Load civilian yacht clubs across SPb & LO from OpenStreetMap (cached 24h in localStorage)
+  fetchYachtClubsFromOsm();
+
+  $("locateBtn").addEventListener("click", () => {
+    if (!navigator.geolocation) {
+      showToast("Геолокация не поддерживается браузером", true);
+      return;
+    }
+    showToast("Определяем местоположение...");
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        const { latitude, longitude } = pos.coords;
+        map.flyTo({ center: [longitude, latitude], zoom: 14, duration: 900 });
+        if (userLocationMarker) userLocationMarker.remove();
+        const dotEl = document.createElement("div");
+        dotEl.className = "user-loc-dot";
+        userLocationMarker = new maplibregl.Marker({ element: dotEl })
+          .setLngLat([longitude, latitude])
+          .setPopup(new maplibregl.Popup({ offset: 14 }).setHTML("<b>Вы здесь</b>"))
+          .addTo(map);
+        userLocationMarker.togglePopup();
+      },
+      () => showToast("Не удалось получить геолокацию", true),
+      { enableHighAccuracy: true, timeout: 10000 }
+    );
+  });
+
+  // Map interactions
+  function updateMoveBannerText(lat, lng) {
+    $("moveModeText").textContent = `📍 Новая позиция: ${lat.toFixed(5)}, ${lng.toFixed(5)} — перетащите или кликните`;
+  }
+
+  function startMoveMode() {
+    if (!pendingCoords) return;
+    setAddMode(false);
+    moveMode = true;
+    moveTargetCoords = { lat: pendingCoords.lat, lng: pendingCoords.lng };
+    $("spotModalBackdrop").classList.remove("open");
+    $("moveModeBanner").classList.add("visible");
+    map.getCanvas().style.cursor = "crosshair";
+    if (window.innerWidth <= 820) $("sidebar").classList.remove("open");
+
+    if (moveMarker) moveMarker.remove();
+    const pinEl = document.createElement("div");
+    pinEl.className = "custom-marker";
+    pinEl.innerHTML = `<div class="move-pin"><span>📍</span></div>`;
+    moveMarker = new maplibregl.Marker({ element: pinEl, anchor: "bottom", draggable: true })
+      .setLngLat([moveTargetCoords.lng, moveTargetCoords.lat])
+      .addTo(map);
+
+    moveMarker.on("dragend", () => {
+      const pos = moveMarker.getLngLat();
+      moveTargetCoords = { lat: pos.lat, lng: pos.lng };
+      updateMoveBannerText(pos.lat, pos.lng);
+    });
+
+    updateMoveBannerText(moveTargetCoords.lat, moveTargetCoords.lng);
+    map.flyTo({ center: [moveTargetCoords.lng, moveTargetCoords.lat], zoom: Math.max(map.getZoom(), 14), duration: 600 });
+  }
+
+  function finishMoveMode(applyNew) {
+    if (applyNew && moveTargetCoords) {
+      const cleanLat = moveTargetCoords.lat;
+      const cleanLng = normalizeLng(moveTargetCoords.lng);
+      if (!isValidCoords(cleanLat, cleanLng)) {
+        showToast("Некорректные координаты точки", true);
+        return;
+      }
+      pendingCoords = { lat: cleanLat, lng: cleanLng };
+      $("fCoordsLabel").textContent = `Координаты: ${pendingCoords.lat.toFixed(5)}, ${pendingCoords.lng.toFixed(5)} (обновлены)`;
+      showToast("Новые координаты выбраны — нажмите «Сохранить»");
+    }
+    moveMode = false;
+    moveTargetCoords = null;
+    if (moveMarker) {
+      moveMarker.remove();
+      moveMarker = null;
+    }
+    $("moveModeBanner").classList.remove("visible");
+    map.getCanvas().style.cursor = "";
+    $("spotModalBackdrop").classList.add("open");
+  }
+
+  $("moveSpotCoordsBtn").addEventListener("click", startMoveMode);
+  $("confirmMoveModeBtn").addEventListener("click", () => finishMoveMode(true));
+  $("cancelMoveModeBtn").addEventListener("click", () => finishMoveMode(false));
+
+  map.on("click", (e) => {
+    const lat = e.lngLat.lat;
+    const lng = normalizeLng(e.lngLat.lng);
+    if (moveMode) {
+      moveTargetCoords = { lat, lng };
+      if (moveMarker) moveMarker.setLngLat([lng, lat]);
+      updateMoveBannerText(lat, lng);
+      return;
+    }
+    if (!addMode) return;
+    if (!isValidCoords(lat, lng)) {
+      showToast("Некорректные координаты точки", true);
+      return;
+    }
+    setAddMode(false);
+    openSpotModal({ lat, lng });
+  });
+
+  map.on("contextmenu", (e) => {
+    e.preventDefault();
+    if (moveMode) return;
+    const lat = e.lngLat.lat;
+    const lng = normalizeLng(e.lngLat.lng);
+    if (!isValidCoords(lat, lng)) {
+      showToast("Некорректные координаты точки", true);
+      return;
+    }
+    openSpotModal({ lat, lng });
+  });
+
+  function setAddMode(enabled) {
+    if (enabled && moveMode) finishMoveMode(false);
+    addMode = enabled;
+    $("addSpotModeBtn").classList.toggle("active-mode", enabled);
+    $("addModeBanner").classList.toggle("visible", enabled);
+    map.getCanvas().style.cursor = enabled ? "crosshair" : "";
+    if (enabled && window.innerWidth <= 820) {
+      $("sidebar").classList.remove("open");
+    }
+  }
+
+  $("addSpotModeBtn").addEventListener("click", () => setAddMode(!addMode));
+  $("cancelAddModeBtn").addEventListener("click", () => setAddMode(false));
+
+  // === Admin UI & Auth ===
+  function updateAdminSatToggleLabel() {
+    const btn = $("adminToggleSatBtn");
+    if (!btn) return;
+    btn.textContent = activeLayerKey === "sat" ? "🗺 Вернуть схему" : "🛰 Включить Спутник";
+  }
+
+  function applyAdminUI() {
+    $("adminPanelBtn").style.display = isAdmin ? "inline-flex" : "none";
+    $("layerSatBtn").style.display = isAdmin ? "inline-flex" : "none";
+    if (!isAdmin) {
+      if (activeLayerKey === "sat") switchBaseLayer("clean");
+      removeAdminSatLayer();
+    }
+    updateAdminSatToggleLabel();
+    renderAll();
+    if (activeDetailSpotId) {
+      const cur = spots.find(s => s.id === activeDetailSpotId);
+      if (cur) renderDetailModal(cur);
+    }
+    if ($("adminPanelBackdrop").classList.contains("open")) {
+      if (isAdmin) renderAdminPanel();
+      else closeAdminPanel();
+    }
+  }
+
+  function openAdminLogin() {
+    if (isAdmin) {
+      openAdminPanel();
+      return;
+    }
+    $("adminPassInput").value = "";
+    $("adminLoginBackdrop").classList.add("open");
+    setTimeout(() => $("adminPassInput").focus(), 50);
+  }
+
+  function closeAdminLogin() {
+    $("adminLoginBackdrop").classList.remove("open");
+  }
+
+  function handleAdminLoginSubmit() {
+    const val = $("adminPassInput").value.trim();
+    if (hashPass(val) === ADMIN_PASS_HASH) {
+      isAdmin = true;
+      try { localStorage.setItem(ADMIN_STORAGE_KEY, ADMIN_PASS_HASH); } catch (_) {}
+      closeAdminLogin();
+      applyAdminUI();
+      openAdminPanel();
+      showToast("Режим администратора включен");
+    } else {
+      showToast("Неверный пароль", true);
+      $("adminPassInput").select();
+    }
+  }
+
+  $("closeAdminLoginBtn").addEventListener("click", closeAdminLogin);
+  $("cancelAdminLoginBtn").addEventListener("click", closeAdminLogin);
+  $("submitAdminLoginBtn").addEventListener("click", handleAdminLoginSubmit);
+  $("adminPassInput").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") handleAdminLoginSubmit();
+  });
+
+  // Secret trigger: 5 rapid taps/clicks on the brand logo/title
+  let secretTapCount = 0;
+  let secretTapTimer = null;
+  $("brandSecretTrigger").addEventListener("click", () => {
+    secretTapCount++;
+    clearTimeout(secretTapTimer);
+    if (secretTapCount >= 5) {
+      secretTapCount = 0;
+      openAdminLogin();
+      return;
+    }
+    secretTapTimer = setTimeout(() => { secretTapCount = 0; }, 1400);
+  });
+
+  // Keyboard shortcut: Ctrl+Shift+A
+  document.addEventListener("keydown", (e) => {
+    if (e.ctrlKey && e.shiftKey && (e.key === "A" || e.key === "a" || e.key === "Ф" || e.key === "ф")) {
+      e.preventDefault();
+      openAdminLogin();
+    }
+  });
+
+  function openAdminPanel() {
+    if (!isAdmin) {
+      openAdminLogin();
+      return;
+    }
+    renderAdminPanel();
+    $("adminPanelBackdrop").classList.add("open");
+  }
+
+  function closeAdminPanel() {
+    $("adminPanelBackdrop").classList.remove("open");
+  }
+
+  $("adminPanelBtn").addEventListener("click", openAdminPanel);
+  $("closeAdminPanelBtn").addEventListener("click", closeAdminPanel);
+  $("closeAdminPanelFooterBtn").addEventListener("click", closeAdminPanel);
+
+  $("adminToggleSatBtn").addEventListener("click", () => {
+    if (!isAdmin) return;
+    if (activeLayerKey === "sat") {
+      switchBaseLayer("clean");
+      showToast("Переключено на схему");
+    } else {
+      switchBaseLayer("sat");
+      showToast("Слой «Спутник» включен (виден только вам)");
+    }
+  });
+
+  $("adminLogoutBtn").addEventListener("click", () => {
+    isAdmin = false;
+    try { localStorage.removeItem(ADMIN_STORAGE_KEY); } catch (_) {}
+    closeAdminPanel();
+    applyAdminUI();
+    showToast("Вы вышли из админ-панели");
+  });
+
+  function renderAdminPanel() {
+    const uniqueAuthors = new Set(spots.map(s => s.author)).size;
+    const totalTrips = spots.reduce((sum, s) => sum + s.trips.length, 0);
+
+    $("adminStatsGrid").innerHTML = `
+      <div class="stat-box">
+        <div class="stat-val">${spots.length}</div>
+        <div class="stat-lbl">Всего точек</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val">${totalTrips}</div>
+        <div class="stat-lbl">Записей выездов</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val">${uniqueAuthors}</div>
+        <div class="stat-lbl">Авторов</div>
+      </div>
+    `;
+
+    const q = $("adminSearchInput").value.trim().toLowerCase();
+    const list = spots.filter(s => {
+      if (!q) return true;
+      return `${s.name} ${s.water} ${s.author} ${s.notes}`.toLowerCase().includes(q);
+    });
+
+    const container = $("adminSpotsList");
+    if (!list.length) {
+      container.innerHTML = `<div style="font-size:12.5px;color:var(--muted);text-align:center;padding:16px;">Точек не найдено.</div>`;
+      return;
+    }
+
+    container.innerHTML = list.map((s) => `
+      <div class="admin-spot-row">
+        <div class="admin-spot-info">
+          <div style="font-size:13.5px;font-weight:700;">${escapeHtml(s.name)} <span style="color:#fbbf24;">${formatRatingText(s.ratingAvg)}★ (${s.ratingCount})</span></div>
+          <div style="font-size:11.5px;color:var(--muted);margin-top:2px;">
+            💧 ${escapeHtml(s.water)} • 👤 ${escapeHtml(s.author)} • 🐟 ${s.fishCount} шт. • выездов: ${s.trips.length}
+          </div>
+        </div>
+        <div class="admin-spot-actions">
+          <button class="btn btn-xs" data-adm-goto="${escapeHtml(s.id)}" title="Показать на карте">📍</button>
+          <button class="btn btn-xs" data-adm-edit="${escapeHtml(s.id)}" title="Редактировать">✏</button>
+          <button class="btn btn-danger btn-xs" data-adm-del="${escapeHtml(s.id)}" title="Удалить">🗑</button>
+        </div>
+      </div>
+    `).join("");
+
+    container.querySelectorAll("[data-adm-goto]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const spot = spots.find(x => x.id === btn.getAttribute("data-adm-goto"));
+        if (!spot) return;
+        closeAdminPanel();
+        map.flyTo({ center: [spot.lng, spot.lat], zoom: 15, duration: 700 });
+        openDetailModal(spot.id);
+      });
+    });
+
+    container.querySelectorAll("[data-adm-edit]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const spot = spots.find(x => x.id === btn.getAttribute("data-adm-edit"));
+        if (!spot) return;
+        closeAdminPanel();
+        openSpotModal(null, spot);
+      });
+    });
+
+    container.querySelectorAll("[data-adm-del]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const spot = spots.find(x => x.id === btn.getAttribute("data-adm-del"));
+        if (!spot) return;
+        if (!confirm(`Удалить точку «${spot.name}» (автор: ${spot.author}) с общей карты?`)) return;
+        try {
+          await deleteSpotFromDb(spot.id);
+          await fetchSpots();
+          renderAdminPanel();
+          showToast("Точка удалена администратором");
+        } catch (_) {
+          showToast("Ошибка при удалении", true);
+        }
+      });
+    });
+  }
+
+  $("adminSearchInput").addEventListener("input", () => {
+    if (isAdmin) renderAdminPanel();
+  });
+
+  $("adminClearAllBtn").addEventListener("click", async () => {
+    if (!isAdmin) return;
+    if (!spots.length) {
+      showToast("База уже пуста");
+      return;
+    }
+    if (!confirm(`ВНИМАНИЕ! Удалить ВСЕ ${spots.length} точек с общей карты? Это действие нельзя отменить.`)) return;
+    const check = prompt("Для подтверждения введите слово УДАЛИТЬ:");
+    if (check !== "УДАЛИТЬ") {
+      showToast("Очистка отменена");
+      return;
+    }
+    try {
+      const ids = spots.map(s => s.id);
+      for (const sid of ids) {
+        await deleteSpotFromDb(sid);
+      }
+      await fetchSpots();
+      renderAdminPanel();
+      showToast(`Удалено точек: ${ids.length}`);
+    } catch (_) {
+      showToast("Не удалось очистить базу", true);
+    }
+  });
+
+  // === Firebase RTDB Sync (REST + SSE Real-Time) ===
+  function saveLocalCache(list) {
+    try { localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(list)); } catch (_) {}
+  }
+
+  function loadLocalCache() {
+    try {
+      const raw = localStorage.getItem(LOCAL_CACHE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          spots = parsed;
+          renderAll();
+        }
+      }
+    } catch (_) {}
+  }
+
+  async function fetchSpots(showFeedback = false) {
+    try {
+      const res = await fetch(SPOTS_ENDPOINT, { cache: "no-store" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const data = await res.json();
+      spots = parseSpotsObject(data);
+      saveLocalCache(spots);
+      setStatus("online", "Онлайн • Общая карта");
+      renderAll();
+      if (activeDetailSpotId) {
+        const current = spots.find(s => s.id === activeDetailSpotId);
+        if (current) renderDetailModal(current);
+        else closeDetailModal();
+      }
+      if (isAdmin && $("adminPanelBackdrop").classList.contains("open")) {
+        renderAdminPanel();
+      }
+      if (showFeedback) showToast("Карта обновлена");
+    } catch (err) {
+      console.error("Fetch spots failed:", err);
+      setStatus("offline", "Нет связи с базой");
+      if (showFeedback) showToast("Ошибка подключения к базе", true);
+    }
+  }
+
+  function startRealtimeStream() {
+    if (eventSource) {
+      try { eventSource.close(); } catch (_) {}
+      eventSource = null;
+    }
+    if (typeof EventSource === "undefined") {
+      fetchSpots();
+      return;
+    }
+
+    try {
+      eventSource = new EventSource(SPOTS_ENDPOINT);
+
+      eventSource.addEventListener("put", (e) => {
+        try {
+          const payload = JSON.parse(e.data);
+          setStatus("online", "Онлайн • Общая карта");
+          if (payload.path === "/") {
+            spots = parseSpotsObject(payload.data);
+            saveLocalCache(spots);
+            renderAll();
+            if (activeDetailSpotId) {
+              const cur = spots.find(s => s.id === activeDetailSpotId);
+              if (cur) renderDetailModal(cur);
+              else closeDetailModal();
+            }
+            if (isAdmin && $("adminPanelBackdrop").classList.contains("open")) {
+              renderAdminPanel();
+            }
+          } else {
+            fetchSpots();
+          }
+        } catch (err) {
+          console.error("SSE put error:", err);
+        }
+      });
+
+      eventSource.addEventListener("patch", () => {
+        setStatus("online", "Онлайн • Общая карта");
+        fetchSpots();
+      });
+
+      eventSource.onerror = () => {
+        setStatus("syncing", "Переподключение...");
+        if (eventSource) {
+          try { eventSource.close(); } catch (_) {}
+          eventSource = null;
+        }
+        clearTimeout(reconnectTimer);
+        reconnectTimer = setTimeout(() => {
+          fetchSpots();
+          startRealtimeStream();
+        }, 4000);
+      };
+    } catch (err) {
+      console.error("EventSource init error:", err);
+      fetchSpots();
+    }
+  }
+
+  async function saveSpotToDb(spotObj) {
+    const res = await fetch(`${DB_URL}/spots/${encodeURIComponent(spotObj.id)}.json`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(spotObj)
+    });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    return await res.json();
+  }
+
+  async function deleteSpotFromDb(spotId) {
+    const res = await fetch(`${DB_URL}/spots/${encodeURIComponent(spotId)}.json`, {
+      method: "DELETE"
+    });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+  }
+
+  $("refreshBtn").addEventListener("click", () => fetchSpots(true));
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") {
+      fetchSpots();
+      if (!eventSource || eventSource.readyState === EventSource.CLOSED) {
+        startRealtimeStream();
+      }
+    }
+  });
+
+  // === Rendering ===
+  function getFilteredSpots() {
+    const q = $("searchInput").value.trim().toLowerCase();
+    const water = $("waterFilter").value;
+    const fish = $("fishFilter").value;
+
+    return spots.filter((s) => {
+      if ((s.ratingAvg ?? s.rating) < minRatingFilter) return false;
+      if (water && s.water !== water) return false;
+      if (fish && !s.fish.includes(fish)) return false;
+      if (q) {
+        const hay = `${s.name} ${s.water} ${s.notes} ${s.author} ${s.tackle} ${s.fish.join(" ")}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }
+
+  function updateFilterOptions() {
+    const prevWater = $("waterFilter").value;
+    const prevFish = $("fishFilter").value;
+
+    const waters = [...new Set(spots.map(s => s.water).filter(Boolean))].sort((a, b) => a.localeCompare(b, "ru"));
+    const fishes = [...new Set(spots.flatMap(s => s.fish).filter(Boolean))].sort((a, b) => a.localeCompare(b, "ru"));
+
+    $("waterFilter").innerHTML = `<option value="">Все водоемы (${waters.length})</option>` +
+      waters.map(w => `<option value="${escapeHtml(w)}">${escapeHtml(w)}</option>`).join("");
+    if (waters.includes(prevWater)) $("waterFilter").value = prevWater;
+
+    $("fishFilter").innerHTML = `<option value="">Вся рыба (${fishes.length})</option>` +
+      fishes.map(f => `<option value="${escapeHtml(f)}">${escapeHtml(f)}</option>`).join("");
+    if (fishes.includes(prevFish)) $("fishFilter").value = prevFish;
+  }
+
+  function renderMarkers(filtered) {
+    activeMarkers.forEach((m) => m.remove());
+    activeMarkers = [];
+    hoverPopup.remove();
+
+    filtered.forEach((spot) => {
+      const color = RATING_COLORS[spot.rating] || "#10b981";
+      const rTxt = formatRatingText(spot.ratingAvg);
+      const isDecimal = rTxt.includes(".");
+      const el = document.createElement("div");
+      el.className = "custom-marker";
+      el.innerHTML = `<div class="marker-pin${isDecimal ? " decimal-rating" : ""}" style="background:${color};"><span>${isDecimal ? rTxt : rTxt + "★"}</span></div>`;
+
+      el.addEventListener("mouseenter", () => {
+        if (moveMode) return;
+        hoverPopup
+          .setLngLat([spot.lng, spot.lat])
+          .setHTML(`<b>${escapeHtml(spot.name)}</b><br>${escapeHtml(spot.water)} • ★ ${rTxt}${spot.ratingCount > 1 ? ` (${spot.ratingCount})` : ""} • 🐟 ${spot.fishCount} шт.`)
+          .addTo(map);
+      });
+
+      el.addEventListener("mouseleave", () => {
+        hoverPopup.remove();
+      });
+
+      el.addEventListener("click", (ev) => {
+        if (moveMode) return;
+        ev.stopPropagation();
+        hoverPopup.remove();
+        openDetailModal(spot.id);
+      });
+
+      const marker = new maplibregl.Marker({ element: el, anchor: "bottom" })
+        .setLngLat([spot.lng, spot.lat])
+        .addTo(map);
+
+      activeMarkers.push(marker);
+    });
+  }
+
+  function renderSpotsList(filtered) {
+    const body = $("sidebarBody");
+    if (filtered.length === 0) {
+      const hasAny = spots.length > 0;
+      body.innerHTML = `
+        <div class="empty-state">
+          <div class="empty-state-icon">${hasAny ? "🔍" : "🗺️"}</div>
+          <h3>${hasAny ? "Ничего не найдено" : "На общей карте пока нет точек"}</h3>
+          <p>${hasAny
+            ? "Попробуйте сбросить фильтры или изменить поисковый запрос."
+            : "Нажмите «＋ Добавить точку» сверху или кликните правой кнопкой мыши по любому водоему Санкт-Петербурга."}</p>
+          ${!hasAny ? `<button class="btn btn-primary btn-sm" id="emptyAddBtn">＋ Поставить первую точку</button>` : ""}
+        </div>`;
+      const emptyBtn = $("emptyAddBtn");
+      if (emptyBtn) emptyBtn.addEventListener("click", () => setAddMode(true));
+      return;
+    }
+
+    body.innerHTML = filtered.map((s) => {
+      const color = RATING_COLORS[s.rating] || "#10b981";
+      const fishHtml = s.fish.slice(0, 5).map(f => `<span class="fish-tag">${escapeHtml(f)}</span>`).join("");
+      const mineBadge = isMySpot(s) ? `<span class="meta-chip" style="border-color:#10b98166;color:#6ee7b7;">Моя точка</span>` : "";
+      return `
+        <div class="spot-card" data-spot-id="${escapeHtml(s.id)}">
+          <div class="spot-card-top">
+            <div>
+              <div class="spot-name">${escapeHtml(s.name)}</div>
+              <div class="spot-water">💧 ${escapeHtml(s.water)}</div>
+            </div>
+            <div class="rating-badge" style="background:${color}22; color:${color}; border:1px solid ${color}55;" title="Средняя оценка (голосов: ${s.ratingCount})">
+              ${formatRatingText(s.ratingAvg)} ★${s.ratingCount > 1 ? ` <span style="opacity:0.75;font-size:10.5px;">(${s.ratingCount})</span>` : ""}
+            </div>
+          </div>
+          <div class="spot-meta">
+            <span class="meta-chip">🐟 ${s.fishCount} шт.${s.weight ? ` • ${s.weight} кг` : ""}</span>
+            <span class="meta-chip">🎣 ${escapeHtml(s.tackle)}</span>
+            <span class="meta-chip">👤 ${escapeHtml(s.author)}</span>
+            ${mineBadge}
+          </div>
+          ${fishHtml ? `<div class="fish-tags">${fishHtml}</div>` : ""}
+        </div>`;
+    }).join("");
+
+    body.querySelectorAll(".spot-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        const id = card.getAttribute("data-spot-id");
+        const spot = spots.find(x => x.id === id);
+        if (spot) {
+          map.flyTo({ center: [spot.lng, spot.lat], zoom: Math.max(map.getZoom(), 14), duration: 700 });
+          if (window.innerWidth <= 820) $("sidebar").classList.remove("open");
+          openDetailModal(spot.id);
+        }
+      });
+    });
+  }
+
+  function renderStats() {
+    const body = $("sidebarBody");
+    const totalSpots = spots.length;
+    const totalFish = spots.reduce((sum, s) => sum + (s.fishCount || 0), 0);
+    const totalTrips = spots.reduce((sum, s) => sum + Math.max(1, s.trips.length), 0);
+
+    const fishCounts = {};
+    spots.forEach((s) => {
+      s.fish.forEach((f) => {
+        fishCounts[f] = (fishCounts[f] || 0) + 1;
+      });
+    });
+    const topFish = Object.entries(fishCounts).sort((a, b) => b[1] - a[1]).slice(0, 8);
+    const maxFishFreq = topFish.length ? topFish[0][1] : 1;
+
+    const topSpots = [...spots]
+      .sort((a, b) => (b.ratingAvg - a.ratingAvg) || (b.ratingCount - a.ratingCount) || (b.fishCount - a.fishCount))
+      .slice(0, 3);
+
+    body.innerHTML = `
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-val">${totalSpots}</div>
+          <div class="stat-lbl">Точек</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">${totalFish}</div>
+          <div class="stat-lbl">Рыб поймано</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">${totalTrips}</div>
+          <div class="stat-lbl">Выездов</div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div class="section-title">🏆 Топ-3 места СПб</div>
+        ${topSpots.length ? topSpots.map((s, idx) => `
+          <div class="spot-card" style="margin-bottom:8px;" data-stat-spot="${escapeHtml(s.id)}">
+            <div class="spot-card-top">
+              <div>
+                <div class="spot-name">${idx + 1}. ${escapeHtml(s.name)}</div>
+                <div class="spot-water">${escapeHtml(s.water)} • 🐟 ${s.fishCount} шт.</div>
+              </div>
+              <div class="rating-badge" style="background:#10b98122;color:#34d399;border:1px solid #10b98155;">${formatRatingText(s.ratingAvg)} ★</div>
+            </div>
+          </div>
+        `).join("") : `<div style="font-size:12px;color:var(--muted);">Пока нет добавленных точек.</div>`}
+      </div>
+
+      <div class="section-card">
+        <div class="section-title">🐟 Популярные виды рыбы (по точкам)</div>
+        ${topFish.length ? topFish.map(([name, cnt]) => `
+          <div class="bar-row">
+            <div class="bar-label" title="${escapeHtml(name)}">${escapeHtml(name)}</div>
+            <div class="bar-track"><div class="bar-fill" style="width:${Math.round((cnt / maxFishFreq) * 100)}%"></div></div>
+            <div class="bar-num">${cnt}</div>
+          </div>
+        `).join("") : `<div style="font-size:12px;color:var(--muted);">Добавьте точки с уловом, чтобы увидеть статистику.</div>`}
+      </div>
+    `;
+
+    body.querySelectorAll("[data-stat-spot]").forEach(el => {
+      el.addEventListener("click", () => {
+        const spot = spots.find(x => x.id === el.getAttribute("data-stat-spot"));
+        if (spot) {
+          map.flyTo({ center: [spot.lng, spot.lat], zoom: 14, duration: 700 });
+          openDetailModal(spot.id);
+        }
+      });
+    });
+  }
+
+  function renderAll() {
+    updateFilterOptions();
+    const filtered = getFilteredSpots();
+    $("spotsCountBadge").textContent = filtered.length;
+    renderMarkers(filtered);
+    if (activeTab === "spots") {
+      $("spotsFilters").style.display = "flex";
+      renderSpotsList(filtered);
+    } else {
+      $("spotsFilters").style.display = "none";
+      renderStats();
+    }
+  }
+
+  // === Sidebar & Filter Events ===
+  document.querySelectorAll(".tab-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeTab = btn.getAttribute("data-tab");
+      renderAll();
+    });
+  });
+
+  $("searchInput").addEventListener("input", renderAll);
+  $("waterFilter").addEventListener("change", renderAll);
+  $("fishFilter").addEventListener("change", renderAll);
+
+  $("ratingFilterRow").querySelectorAll(".pill").forEach((pill) => {
+    pill.addEventListener("click", () => {
+      $("ratingFilterRow").querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+      pill.classList.add("active");
+      minRatingFilter = Number(pill.getAttribute("data-min-rating")) || 0;
+      renderAll();
+    });
+  });
+
+  $("toggleSidebarBtn").addEventListener("click", () => {
+    $("sidebar").classList.toggle("open");
+  });
+
+  // === Add / Edit Spot Modal ===
+  function populateWaterSelect(currentVal = "Нева") {
+    const sel = $("fWaterSelect");
+    sel.innerHTML = PRESET_WATERS.map((w) =>
+      w === "__custom__"
+        ? `<option value="__custom__">✏️ Свой водоем...</option>`
+        : `<option value="${escapeHtml(w)}">${escapeHtml(w)}</option>`
+    ).join("");
+
+    if (PRESET_WATERS.includes(currentVal) && currentVal !== "__custom__") {
+      sel.value = currentVal;
+      $("fWaterCustomWrap").style.display = "none";
+      $("fWaterCustom").value = "";
+    } else {
+      sel.value = "__custom__";
+      $("fWaterCustomWrap").style.display = "flex";
+      $("fWaterCustom").value = currentVal || "";
+    }
+  }
+
+  $("fWaterSelect").addEventListener("change", () => {
+    const isCustom = $("fWaterSelect").value === "__custom__";
+    $("fWaterCustomWrap").style.display = isCustom ? "flex" : "none";
+    if (isCustom) $("fWaterCustom").focus();
+  });
+
+  function renderFishChips(containerId, listRef) {
+    const allFish = [...new Set([...PRESET_FISH, ...listRef])];
+    const grid = $(containerId);
+    grid.innerHTML = allFish.map((f) => `
+      <button type="button" class="fish-chip-btn ${listRef.includes(f) ? "selected" : ""}" data-fish="${escapeHtml(f)}">
+        ${escapeHtml(f)}
+      </button>
+    `).join("");
+
+    grid.querySelectorAll(".fish-chip-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const val = btn.getAttribute("data-fish");
+        const idx = listRef.indexOf(val);
+        if (idx >= 0) listRef.splice(idx, 1);
+        else listRef.push(val);
+        renderFishChips(containerId, listRef);
+      });
+    });
+  }
+
+  $("addCustomFishBtn").addEventListener("click", () => {
+    const val = $("customFishInput").value.trim().slice(0, LIMITS.MAX_FISH_NAME_LEN);
+    if (!val) return;
+    if (selectedFish.length >= LIMITS.MAX_FISH_PER_SPOT && !selectedFish.includes(val)) {
+      showToast(`Максимум ${LIMITS.MAX_FISH_PER_SPOT} видов рыбы на точку`, true);
+      return;
+    }
+    if (!selectedFish.includes(val)) selectedFish.push(val);
+    $("customFishInput").value = "";
+    renderFishChips("fishChipGrid", selectedFish);
+  });
+
+  $("starPicker").querySelectorAll(".star-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      selectedRating = Number(btn.getAttribute("data-val"));
+      updateStarPickerUI();
+    });
+  });
+
+  function updateStarPickerUI() {
+    $("starPicker").querySelectorAll(".star-btn").forEach((btn) => {
+      btn.classList.toggle("active", Number(btn.getAttribute("data-val")) === selectedRating);
+    });
+  }
+
+  function openSpotModal(coords, spotToEdit = null) {
+    if (spotToEdit && !canManageSpot(spotToEdit)) {
+      showToast("Редактировать можно только свои точки", true);
+      return;
+    }
+    editingSpotId = spotToEdit ? spotToEdit.id : null;
+    pendingCoords = spotToEdit ? { lat: spotToEdit.lat, lng: spotToEdit.lng } : coords;
+
+    $("spotModalTitle").textContent = spotToEdit ? "Редактировать точку" : "Новая точка рыбалки";
+    $("fName").value = spotToEdit ? spotToEdit.name : "";
+    populateWaterSelect(spotToEdit ? spotToEdit.water : "Нева");
+    $("fTackle").value = spotToEdit ? spotToEdit.tackle : "Спиннинг";
+
+    const myExistingVote = spotToEdit && spotToEdit.ratings && spotToEdit.ratings[myUserId];
+    selectedRating = spotToEdit ? (myExistingVote || spotToEdit.rating) : 5;
+    editingInitialRating = spotToEdit ? selectedRating : null;
+    $("fRatingLabel").textContent = spotToEdit
+      ? `Ваша оценка места (сейчас средняя: ${formatRatingText(spotToEdit.ratingAvg)} ★)`
+      : "Ваша оценка места (1–5 ★)";
+    updateStarPickerUI();
+
+    $("initialCatchFields").style.display = spotToEdit ? "none" : "grid";
+    $("fCount").value = spotToEdit ? spotToEdit.fishCount : 0;
+    $("fWeight").value = spotToEdit && spotToEdit.weight ? spotToEdit.weight : "";
+
+    selectedFish = spotToEdit ? [...spotToEdit.fish] : [];
+    renderFishChips("fishChipGrid", selectedFish);
+    $("fNotes").value = spotToEdit ? spotToEdit.notes : "";
+    $("fCoordsLabel").textContent = `Координаты: ${pendingCoords.lat.toFixed(5)}, ${pendingCoords.lng.toFixed(5)}`;
+
+    $("spotModalBackdrop").classList.add("open");
+    setTimeout(() => $("fName").focus(), 50);
+  }
+
+  function closeSpotModal() {
+    $("spotModalBackdrop").classList.remove("open");
+    editingSpotId = null;
+    editingInitialRating = null;
+    pendingCoords = null;
+  }
+
+  $("closeSpotModalBtn").addEventListener("click", closeSpotModal);
+  $("cancelSpotModalBtn").addEventListener("click", closeSpotModal);
+
+  $("saveSpotBtn").addEventListener("click", async () => {
+    const name = $("fName").value.trim().slice(0, LIMITS.MAX_NAME_LEN);
+    if (name.length < 2) {
+      showToast("Введите название точки (от 2 символов)", true);
+      $("fName").focus();
+      return;
+    }
+
+    let water = $("fWaterSelect").value;
+    if (water === "__custom__") {
+      water = $("fWaterCustom").value.trim().slice(0, LIMITS.MAX_WATER_LEN);
+      if (!water) {
+        showToast("Укажите название водоема", true);
+        $("fWaterCustom").focus();
+        return;
+      }
+    }
+
+    if (pendingCoords) {
+      pendingCoords = { lat: pendingCoords.lat, lng: normalizeLng(pendingCoords.lng) };
+    }
+    if (!pendingCoords || !isValidCoords(pendingCoords.lat, pendingCoords.lng)) {
+      showToast("Некорректные координаты точки", true);
+      return;
+    }
+
+    if (!editingSpotId) {
+      const waitSec = checkCooldown(LAST_SPOT_TS_KEY, LIMITS.SPOT_COOLDOWN_MS);
+      if (waitSec > 0) {
+        showToast(`Антиспам: подождите ещё ${waitSec} сек. перед добавлением новой точки`, true);
+        return;
+      }
+    }
+
+    const tackle = $("fTackle").value;
+    const notes = $("fNotes").value.trim().slice(0, LIMITS.MAX_NOTES_LEN);
+    const cleanFish = [...new Set(selectedFish.map(f => String(f).trim().slice(0, LIMITS.MAX_FISH_NAME_LEN)).filter(Boolean))].slice(0, LIMITS.MAX_FISH_PER_SPOT);
+
+    if (!editingSpotId) {
+      const rawCount = parseInt($("fCount").value, 10) || 0;
+      const rawWeight = parseFloat($("fWeight").value) || 0;
+      if (rawCount < 0 || rawCount > LIMITS.MAX_TRIP_FISH_COUNT) {
+        showToast(`Количество рыб за один выезд: от 0 до ${LIMITS.MAX_TRIP_FISH_COUNT}`, true);
+        return;
+      }
+      if (rawWeight < 0 || rawWeight > LIMITS.MAX_TRIP_WEIGHT_KG) {
+        showToast(`Вес улова за один выезд: от 0 до ${LIMITS.MAX_TRIP_WEIGHT_KG} кг`, true);
+        return;
+      }
+    }
+
+    const saveBtn = $("saveSpotBtn");
+    saveBtn.disabled = true;
+    saveBtn.textContent = "Сохранение...";
+
+    try {
+      let spotObj;
+      if (editingSpotId) {
+        const existing = spots.find(s => s.id === editingSpotId);
+        if (!canManageSpot(existing)) {
+          showToast("Нельзя редактировать чужую точку", true);
+          closeSpotModal();
+          return;
+        }
+        const updatedRatings = { ...(existing.ratings || {}) };
+        if (selectedRating !== editingInitialRating || isMySpot(existing)) {
+          updatedRatings[myUserId] = selectedRating;
+        }
+        const rSum = computeRatingSummary(updatedRatings, selectedRating);
+        spotObj = {
+          ...existing,
+          name,
+          water,
+          lat: pendingCoords.lat,
+          lng: pendingCoords.lng,
+          rating: rSum.rating,
+          ratingAvg: rSum.ratingAvg,
+          ratingCount: rSum.ratingCount,
+          ratings: rSum.ratings,
+          tackle,
+          fish: cleanFish,
+          notes
+        };
+      } else {
+        const initialCount = Math.min(LIMITS.MAX_TRIP_FISH_COUNT, Math.max(0, parseInt($("fCount").value, 10) || 0));
+        const initialWeight = Math.round(Math.min(LIMITS.MAX_TRIP_WEIGHT_KG, Math.max(0, parseFloat($("fWeight").value) || 0)) * 100) / 100;
+        const firstTrip = {
+          id: genId("trip"),
+          ownerId: myUserId,
+          date: todayStr(),
+          count: initialCount,
+          weight: initialWeight,
+          fish: cleanFish,
+          tackle,
+          note: (notes || "Первый выезд / добавление точки").slice(0, LIMITS.MAX_TRIP_NOTE_LEN),
+          author: userNick.slice(0, LIMITS.MAX_NICK_LEN),
+          createdAt: Date.now()
+        };
+        const initRatings = { [myUserId]: selectedRating };
+        spotObj = {
+          id: genId("spot"),
+          ownerId: myUserId,
+          name,
+          water,
+          rating: selectedRating,
+          ratingAvg: selectedRating,
+          ratingCount: 1,
+          ratings: initRatings,
+          tackle,
+          fish: cleanFish,
+          notes,
+          author: userNick.slice(0, LIMITS.MAX_NICK_LEN),
+          lat: pendingCoords.lat,
+          lng: pendingCoords.lng,
+          fishCount: initialCount,
+          weight: initialWeight,
+          trips: [firstTrip],
+          createdAt: Date.now()
+        };
+      }
+
+      await saveSpotToDb(spotObj);
+      const wasEditing = Boolean(editingSpotId);
+      if (!wasEditing) markCooldown(LAST_SPOT_TS_KEY);
+      closeSpotModal();
+      await fetchSpots();
+      showToast(wasEditing ? "Точка обновлена у всех!" : "Точка добавлена на общую карту!");
+    } catch (err) {
+      console.error(err);
+      showToast("Не удалось сохранить в базу. Проверьте данные или правила Firebase.", true);
+    } finally {
+      saveBtn.disabled = false;
+      saveBtn.textContent = "Сохранить на общей карте";
+    }
+  });
+
+  // === Spot Detail Modal ===
+  function openDetailModal(spotId) {
+    const spot = spots.find(s => s.id === spotId);
+    if (!spot) return;
+    activeDetailSpotId = spotId;
+    renderDetailModal(spot);
+    $("detailModalBackdrop").classList.add("open");
+  }
+
+  function renderDetailModal(spot) {
+    const color = RATING_COLORS[spot.rating] || "#10b981";
+    const mine = isMySpot(spot);
+    const canManage = canManageSpot(spot);
+    const myVote = spot.ratings && spot.ratings[myUserId] ? Number(spot.ratings[myUserId]) : 0;
+
+    $("dTitle").textContent = spot.name;
+    $("dWater").textContent = `💧 ${spot.water} • добавил ${spot.author}${mine ? " (вы)" : ""}${isAdmin && !mine ? " • 🛡️ права админа" : ""}`;
+
+    $("deleteSpotBtn").style.display = canManage ? "inline-flex" : "none";
+    $("editSpotBtn").style.display = canManage ? "inline-flex" : "none";
+    $("foreignSpotHint").style.display = canManage ? "none" : "inline";
+
+    const yaLink = `https://yandex.ru/maps/?pt=${spot.lng.toFixed(6)},${spot.lat.toFixed(6)}&z=15&l=map`;
+
+    const fishHtml = spot.fish.length
+      ? spot.fish.map(f => `<span class="fish-tag">${escapeHtml(f)}</span>`).join("")
+      : `<span style="font-size:12px;color:var(--muted);">Виды рыбы пока не указаны</span>`;
+
+    const tripsHtml = spot.trips.length
+      ? spot.trips.map((t) => {
+          const allowDelTrip = canDeleteTrip(t);
+          const tripMine = isMyTrip(t);
+          return `
+          <div class="trip-item">
+            <div class="trip-head">
+              <span>📅 ${formatDateRu(t.date)} • 👤 ${escapeHtml(t.author || "Рыбак")}${tripMine ? " (вы)" : ""}</span>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <span>🎣 ${escapeHtml(t.tackle || spot.tackle)}</span>
+                ${allowDelTrip ? `<button class="btn btn-danger btn-xs" data-del-trip="${escapeHtml(t.id)}" title="${tripMine ? "Удалить мой выезд" : "Удалить запись (Админ)"}">✕</button>` : ""}
+              </div>
+            </div>
+            <div class="trip-catch">
+              🐟 Поймано: ${Number(t.count) || 0} шт.${t.weight ? ` (${t.weight} кг)` : ""}
+            </div>
+            ${Array.isArray(t.fish) && t.fish.length ? `<div class="fish-tags">${t.fish.map(f => `<span class="fish-tag">${escapeHtml(f)}</span>`).join("")}</div>` : ""}
+            ${t.note ? `<div style="font-size:12.5px;color:#cbd5e1;line-height:1.45;">${escapeHtml(t.note)}</div>` : ""}
+          </div>
+        `;
+        }).join("")
+      : `<div style="font-size:12.5px;color:var(--muted);">Записей о выездах пока нет.</div>`;
+
+    $("detailModalBody").innerHTML = `
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-val" style="color:${color};">${formatRatingText(spot.ratingAvg)} ★</div>
+          <div class="stat-lbl">Оценок: ${spot.ratingCount}</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">${spot.fishCount}</div>
+          <div class="stat-lbl">Всего рыб</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">${spot.weight ? spot.weight + " кг" : spot.trips.length}</div>
+          <div class="stat-lbl">${spot.weight ? "Общий вес" : "Выездов"}</div>
+        </div>
+      </div>
+
+      <div class="rate-box">
+        <div class="rate-box-head">
+          <span style="font-weight:700;color:var(--text);">⭐ Ваша оценка места</span>
+          <span class="rate-box-hint">${myVote ? `Вы поставили ${myVote} ★ (можно изменить)` : "Нажмите, чтобы оценить"}</span>
+        </div>
+        <div class="star-picker" id="detailRatePicker">
+          ${[1, 2, 3, 4, 5].map(v => `<button type="button" class="star-btn star-btn-sm ${myVote === v ? "active" : ""}" data-rate-val="${v}">${v} ★</button>`).join("")}
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Виды рыбы на точке</label>
+        <div class="fish-tags">${fishHtml}</div>
+      </div>
+
+      ${spot.notes ? `
+        <div class="section-card">
+          <div class="section-title" style="margin-bottom:5px;">📝 Описание места</div>
+          <div style="font-size:13px;line-height:1.5;color:#cbd5e1;white-space:pre-wrap;">${escapeHtml(spot.notes)}</div>
+        </div>
+      ` : ""}
+
+      <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; font-size:12px; color:var(--muted);">
+        <span>📍 ${spot.lat.toFixed(5)}, ${spot.lng.toFixed(5)}</span>
+        <div style="display:flex; gap:6px;">
+          <button class="btn btn-sm" id="copyCoordsBtn">📋 Координаты</button>
+          <a class="btn btn-sm" href="${yaLink}" target="_blank" rel="noopener" style="text-decoration:none;">🗺 Яндекс.Карты</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-title" style="margin-bottom:8px;">📓 Дневник выездов (${spot.trips.length})</div>
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          ${tripsHtml}
+        </div>
+      </div>
+    `;
+
+    const copyBtn = $("copyCoordsBtn");
+    if (copyBtn) {
+      copyBtn.addEventListener("click", () => {
+        const text = `${spot.lat.toFixed(6)}, ${spot.lng.toFixed(6)}`;
+        navigator.clipboard?.writeText(text).then(() => showToast("Координаты скопированы")).catch(() => showToast(text));
+      });
+    }
+
+    $("detailModalBody").querySelectorAll("[data-rate-val]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const val = Number(btn.getAttribute("data-rate-val"));
+        if (!(val >= 1 && val <= 5)) return;
+        const latest = spots.find(s => s.id === spot.id) || spot;
+        const updatedRatings = { ...(latest.ratings || {}), [myUserId]: val };
+        const rSum = computeRatingSummary(updatedRatings, val);
+        try {
+          await saveSpotToDb({
+            ...latest,
+            rating: rSum.rating,
+            ratingAvg: rSum.ratingAvg,
+            ratingCount: rSum.ratingCount,
+            ratings: rSum.ratings
+          });
+          await fetchSpots();
+          showToast(`Ваша оценка ${val} ★ учтена (средняя: ${formatRatingText(rSum.ratingAvg)} ★)`);
+        } catch (_) {
+          showToast("Не удалось сохранить оценку", true);
+        }
+      });
+    });
+
+    $("detailModalBody").querySelectorAll("[data-del-trip]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const tripId = btn.getAttribute("data-del-trip");
+        const targetTrip = spot.trips.find(t => t.id === tripId);
+        if (!targetTrip || !canDeleteTrip(targetTrip)) {
+          showToast("Удалять можно только свои выезды", true);
+          return;
+        }
+        const msg = isMyTrip(targetTrip)
+          ? "Удалить ваш выезд из дневника?"
+          : "Удалить эту запись из дневника выездов (Админ)?";
+        if (!confirm(msg)) return;
+        const updatedTrips = spot.trips.filter(t => t.id !== tripId);
+        const totalCatch = updatedTrips.reduce((sum, t) => sum + (Number(t.count) || 0), 0);
+        const totalWeight = Math.round(updatedTrips.reduce((sum, t) => sum + (Number(t.weight) || 0), 0) * 100) / 100;
+        try {
+          await saveSpotToDb({ ...spot, trips: updatedTrips, fishCount: totalCatch, weight: totalWeight });
+          await fetchSpots();
+          showToast("Запись выезда удалена");
+        } catch (_) {
+          showToast("Ошибка удаления записи", true);
+        }
+      });
+    });
+  }
+
+  function closeDetailModal() {
+    $("detailModalBackdrop").classList.remove("open");
+    activeDetailSpotId = null;
+  }
+
+  $("closeDetailModalBtn").addEventListener("click", closeDetailModal);
+
+  $("editSpotBtn").addEventListener("click", () => {
+    const spot = spots.find(s => s.id === activeDetailSpotId);
+    if (!spot || !canManageSpot(spot)) {
+      showToast("Редактировать можно только свои точки", true);
+      return;
+    }
+    closeDetailModal();
+    openSpotModal(null, spot);
+  });
+
+  $("deleteSpotBtn").addEventListener("click", async () => {
+    const spot = spots.find(s => s.id === activeDetailSpotId);
+    if (!spot) return;
+    if (!canManageSpot(spot)) {
+      showToast("Удалять можно только свои точки", true);
+      return;
+    }
+    const msg = isAdmin && !isMySpot(spot)
+      ? `Удалить точку «${spot.name}» (автор: ${spot.author}) как администратор?`
+      : `Удалить вашу точку «${spot.name}» с общей карты?`;
+    if (!confirm(msg)) return;
+    try {
+      await deleteSpotFromDb(spot.id);
+      closeDetailModal();
+      await fetchSpots();
+      showToast("Точка удалена");
+    } catch (err) {
+      showToast("Ошибка удаления точки", true);
+    }
+  });
+
+  // === Add Trip Modal ===
+  function updateTripStarPickerUI() {
+    $("tripStarPicker").querySelectorAll(".star-btn").forEach((btn) => {
+      btn.classList.toggle("active", Number(btn.getAttribute("data-val")) === tripSelectedRating);
+    });
+  }
+
+  $("tripStarPicker").querySelectorAll(".star-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      tripSelectedRating = Number(btn.getAttribute("data-val")) || 0;
+      updateTripStarPickerUI();
+    });
+  });
+
+  $("openAddTripBtn").addEventListener("click", () => {
+    const spot = spots.find(s => s.id === activeDetailSpotId);
+    if (!spot) return;
+    $("tDate").value = todayStr();
+    $("tTackle").value = spot.tackle || "Спиннинг";
+    $("tCount").value = 1;
+    $("tWeight").value = "";
+    $("tNote").value = "";
+    tripSelectedRating = (spot.ratings && spot.ratings[myUserId]) ? Number(spot.ratings[myUserId]) : 0;
+    updateTripStarPickerUI();
+    tripSelectedFish = [...spot.fish];
+    renderFishChips("tripFishChipGrid", tripSelectedFish);
+    $("tripModalBackdrop").classList.add("open");
+  });
+
+  $("tripAddCustomFishBtn").addEventListener("click", () => {
+    const val = $("tripCustomFishInput").value.trim().slice(0, LIMITS.MAX_FISH_NAME_LEN);
+    if (!val) return;
+    if (tripSelectedFish.length >= LIMITS.MAX_FISH_PER_SPOT && !tripSelectedFish.includes(val)) {
+      showToast(`Максимум ${LIMITS.MAX_FISH_PER_SPOT} видов рыбы`, true);
+      return;
+    }
+    if (!tripSelectedFish.includes(val)) tripSelectedFish.push(val);
+    $("tripCustomFishInput").value = "";
+    renderFishChips("tripFishChipGrid", tripSelectedFish);
+  });
+
+  function closeTripModal() {
+    $("tripModalBackdrop").classList.remove("open");
+  }
+  $("closeTripModalBtn").addEventListener("click", closeTripModal);
+  $("cancelTripModalBtn").addEventListener("click", closeTripModal);
+
+  $("saveTripBtn").addEventListener("click", async () => {
+    const spot = spots.find(s => s.id === activeDetailSpotId);
+    if (!spot) return;
+
+    const waitSec = checkCooldown(LAST_TRIP_TS_KEY, LIMITS.TRIP_COOLDOWN_MS);
+    if (waitSec > 0) {
+      showToast(`Антиспам: подождите ещё ${waitSec} сек. перед добавлением выезда`, true);
+      return;
+    }
+
+    const rawCount = parseInt($("tCount").value, 10) || 0;
+    const rawWeight = parseFloat($("tWeight").value) || 0;
+    if (rawCount < 0 || rawCount > LIMITS.MAX_TRIP_FISH_COUNT) {
+      showToast(`Количество рыб за один выезд: от 0 до ${LIMITS.MAX_TRIP_FISH_COUNT}`, true);
+      return;
+    }
+    if (rawWeight < 0 || rawWeight > LIMITS.MAX_TRIP_WEIGHT_KG) {
+      showToast(`Вес улова за один выезд: от 0 до ${LIMITS.MAX_TRIP_WEIGHT_KG} кг`, true);
+      return;
+    }
+
+    const count = Math.min(LIMITS.MAX_TRIP_FISH_COUNT, Math.max(0, rawCount));
+    const weight = Math.round(Math.min(LIMITS.MAX_TRIP_WEIGHT_KG, Math.max(0, rawWeight)) * 100) / 100;
+    const cleanTripFish = [...new Set(tripSelectedFish.map(f => String(f).trim().slice(0, LIMITS.MAX_FISH_NAME_LEN)).filter(Boolean))].slice(0, LIMITS.MAX_FISH_PER_SPOT);
+
+    const newTrip = {
+      id: genId("trip"),
+      ownerId: myUserId,
+      date: $("tDate").value || todayStr(),
+      tackle: $("tTackle").value,
+      count,
+      weight,
+      fish: cleanTripFish,
+      note: $("tNote").value.trim().slice(0, LIMITS.MAX_TRIP_NOTE_LEN),
+      author: userNick.slice(0, LIMITS.MAX_NICK_LEN),
+      createdAt: Date.now()
+    };
+
+    const updatedTrips = [newTrip, ...spot.trips];
+    const mergedFish = [...new Set([...spot.fish, ...cleanTripFish])].slice(0, LIMITS.MAX_FISH_PER_SPOT);
+    const totalCatch = updatedTrips.reduce((sum, t) => sum + (Number(t.count) || 0), 0);
+    const totalWeight = Math.round(updatedTrips.reduce((sum, t) => sum + (Number(t.weight) || 0), 0) * 100) / 100;
+
+    const updatedRatings = { ...(spot.ratings || {}) };
+    if (tripSelectedRating >= 1 && tripSelectedRating <= 5) {
+      updatedRatings[myUserId] = tripSelectedRating;
+    }
+    const rSum = computeRatingSummary(updatedRatings, spot.rating);
+
+    const updatedSpot = {
+      ...spot,
+      rating: rSum.rating,
+      ratingAvg: rSum.ratingAvg,
+      ratingCount: rSum.ratingCount,
+      ratings: rSum.ratings,
+      fish: mergedFish,
+      fishCount: totalCatch,
+      weight: totalWeight,
+      trips: updatedTrips
+    };
+
+    const btn = $("saveTripBtn");
+    btn.disabled = true;
+    btn.textContent = "Сохранение...";
+    try {
+      await saveSpotToDb(updatedSpot);
+      markCooldown(LAST_TRIP_TS_KEY);
+      closeTripModal();
+      await fetchSpots();
+      showToast("Выезд добавлен в общий дневник!");
+    } catch (err) {
+      showToast("Ошибка при сохранении выезда", true);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Сохранить выезд";
+    }
+  });
+
+  // === Nickname Modal ===
+  function updateNickUI() {
+    $("nickLabel").textContent = userNick;
+  }
+  updateNickUI();
+
+  $("nickBtn").addEventListener("click", () => {
+    $("nickInput").value = userNick;
+    $("nickModalBackdrop").classList.add("open");
+    setTimeout(() => $("nickInput").focus(), 50);
+  });
+
+  function closeNickModal() { $("nickModalBackdrop").classList.remove("open"); }
+  $("closeNickModalBtn").addEventListener("click", closeNickModal);
+  $("cancelNickModalBtn").addEventListener("click", closeNickModal);
+
+  $("saveNickBtn").addEventListener("click", () => {
+    const val = $("nickInput").value.trim();
+    if (!val) return;
+    userNick = val;
+    localStorage.setItem(NICK_STORAGE_KEY, userNick);
+    updateNickUI();
+    closeNickModal();
+    showToast("Ник сохранен: " + userNick);
+  });
+
+  // === Export / Import JSON ===
+  function exportBackup() {
+    const blob = new Blob([JSON.stringify(spots, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `rybalka_spb_backup_${todayStr()}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast("Резервная копия скачана");
+  }
+
+  $("adminExportBtn").addEventListener("click", exportBackup);
+
+  $("adminImportInput").addEventListener("change", async (e) => {
+    if (!isAdmin) return;
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const parsed = JSON.parse(text);
+      const list = Array.isArray(parsed) ? parsed : Object.values(parsed || {});
+      let imported = 0;
+      for (const raw of list) {
+        const s = normalizeSpot(raw.id || genId("spot"), raw);
+        if (s) {
+          await saveSpotToDb(s);
+          imported++;
+        }
+      }
+      await fetchSpots();
+      renderAdminPanel();
+      showToast(`Импортировано точек: ${imported}`);
+    } catch (err) {
+      showToast("Ошибка чтения JSON-файла", true);
+    } finally {
+      e.target.value = "";
+    }
+  });
+
+  // Close modals on backdrop click
+  ["spotModalBackdrop", "detailModalBackdrop", "tripModalBackdrop", "nickModalBackdrop", "adminLoginBackdrop", "adminPanelBackdrop"].forEach((id) => {
+    $(id).addEventListener("click", (e) => {
+      if (e.target === $(id)) $(id).classList.remove("open");
+    });
+  });
+
+  // Check ?admin=1 shortcut in URL
+  if (new URLSearchParams(window.location.search).get("admin") === "1") {
+    setTimeout(() => openAdminLogin(), 200);
+  }
+
+  // === Init ===
+  applyAdminUI();
+  loadLocalCache();
+  fetchSpots();
+  startRealtimeStream();
+  pollTimer = setInterval(() => {
+    if (document.visibilityState === "visible") fetchSpots();
+  }, 25000);
+})();
+</script>
+</body>
+</html>
