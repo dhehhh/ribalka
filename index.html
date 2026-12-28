@@ -225,23 +225,26 @@
 
     .sidebar-tabs {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      padding: 10px 12px 0;
-      gap: 6px;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 10px 10px 0;
+      gap: 5px;
       flex-shrink: 0;
     }
 
     .tab-btn {
-      padding: 9px 10px;
+      padding: 8px 6px;
       border: 1px solid transparent;
       border-radius: 10px;
       background: transparent;
       color: var(--muted);
       font-weight: 600;
-      font-size: 13px;
+      font-size: 12px;
       font-family: inherit;
       cursor: pointer;
       transition: 0.15s;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .tab-btn.active {
       background: var(--panel-2);
@@ -810,6 +813,198 @@
       font-size: 11px;
     }
 
+    /* Private Spots & Visibility Switcher */
+    .custom-marker.is-private {
+      position: relative;
+    }
+    .marker-pin.private-pin {
+      border-color: #d8b4fe;
+      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.45), 0 5px 14px rgba(0, 0, 0, 0.52);
+    }
+    .marker-lock-dot {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: #6d28d9;
+      border: 1.5px solid #f3e8ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      line-height: 1;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+      pointer-events: none;
+    }
+    .spot-card.private-card {
+      border-color: rgba(139, 92, 246, 0.48);
+      background: linear-gradient(180deg, rgba(139, 92, 246, 0.10), rgba(23, 35, 61, 0.96));
+    }
+    .spot-card.private-card:hover {
+      border-color: rgba(167, 139, 250, 0.8);
+    }
+    .private-chip {
+      background: rgba(139, 92, 246, 0.20);
+      border: 1px solid rgba(167, 139, 250, 0.45);
+      color: #ddd6fe;
+      padding: 3px 8px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .pill.private-pill.active {
+      background: rgba(139, 92, 246, 0.24);
+      border-color: #a78bfa;
+      color: #ede9fe;
+    }
+
+    .vis-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .vis-btn {
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0d1629;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .vis-btn.active-public {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: var(--accent);
+      color: #6ee7b7;
+    }
+    .vis-btn.active-private {
+      background: rgba(139, 92, 246, 0.24);
+      border-color: #a78bfa;
+      color: #ede9fe;
+    }
+    .vis-hint {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.4;
+      margin-top: 2px;
+    }
+
+    /* Auto-Weather Recording Box & Trip Weather Chip */
+    .auto-weather-box {
+      background: rgba(14, 165, 233, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.30);
+      border-radius: 10px;
+      padding: 9px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .auto-weather-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #e0f2fe;
+      cursor: pointer;
+      user-select: none;
+    }
+    .auto-weather-row input[type="checkbox"] {
+      width: 15px;
+      height: 15px;
+      accent-color: #38bdf8;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .auto-weather-preview {
+      font-size: 11.5px;
+      color: #7dd3fc;
+      padding-left: 23px;
+    }
+
+    .trip-weather-bar {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: rgba(56, 189, 248, 0.10);
+      border: 1px solid rgba(56, 189, 248, 0.26);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 11.5px;
+      color: #bae6fd;
+      width: fit-content;
+      max-width: 100%;
+    }
+    .trip-wind-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-weight: 600;
+    }
+
+    /* Fresh Reports Feed Cards */
+    .report-card {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .report-card:hover {
+      border-color: #3b578d;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    }
+    .report-card.private-card {
+      border-color: rgba(139, 92, 246, 0.48);
+      background: linear-gradient(180deg, rgba(139, 92, 246, 0.10), rgba(23, 35, 61, 0.96));
+    }
+    .report-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .report-date-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 7px;
+      background: rgba(59, 130, 246, 0.16);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.30);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .report-date-badge.today {
+      background: rgba(16, 185, 129, 0.20);
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.38);
+    }
+    .report-note {
+      font-size: 12px;
+      color: #cbd5e1;
+      line-height: 1.42;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
     /* MapLibre dark popup & controls */
     .maplibregl-popup-content {
       background: #111a2e !important;
@@ -1116,7 +1311,8 @@
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-tabs">
         <button class="tab-btn active" data-tab="spots">📍 Точки (<span id="spotsCountBadge">0</span>)</button>
-        <button class="tab-btn" data-tab="stats">📊 Статистика</button>
+        <button class="tab-btn" data-tab="reports">🔥 Отчёты (<span id="reportsCountBadge">0</span>)</button>
+        <button class="tab-btn" data-tab="stats">📊 Стат.</button>
       </div>
 
       <!-- Filters (shown on Spots tab) -->
@@ -1130,6 +1326,11 @@
             <option value="">Вся рыба</option>
           </select>
         </div>
+        <div class="rating-pills" id="scopeFilterRow">
+          <button class="pill active" data-scope="all">Все точки</button>
+          <button class="pill" data-scope="public">🌍 Общие</button>
+          <button class="pill private-pill" data-scope="private">🔒 Приватные (<span id="privateCountBadge">0</span>)</button>
+        </div>
         <div class="rating-pills" id="ratingFilterRow">
           <button class="pill active" data-min-rating="0">Все ★</button>
           <button class="pill" data-min-rating="3">3★+</button>
@@ -1138,12 +1339,23 @@
         </div>
       </div>
 
-      <!-- Spots List / Stats Body -->
+      <!-- Filters (shown on Fresh Reports tab) -->
+      <div class="sidebar-controls" id="reportsFilters" style="display:none;">
+        <input class="input" id="reportsSearchInput" type="text" placeholder="Поиск по отчетам: рыба, место, автор..." />
+        <div class="rating-pills" id="reportsFilterRow">
+          <button class="pill active" data-report-filter="all">Все</button>
+          <button class="pill" data-report-filter="7d">За 7 дней</button>
+          <button class="pill" data-report-filter="catch">🐟 С уловом</button>
+          <button class="pill private-pill" data-report-filter="private">🔒 Приватные</button>
+        </div>
+      </div>
+
+      <!-- Spots List / Reports Feed / Stats Body -->
       <div class="sidebar-body" id="sidebarBody"></div>
 
       <div class="sidebar-footer">
         <span style="font-size:11.5px;color:var(--muted);">🎣 Рыбалка СПб</span>
-        <span style="font-size:11px;color:var(--muted);">Общая база • Онлайн</span>
+        <button class="btn btn-xs" id="privateBackupFooterBtn" title="Экспорт и импорт ваших приватных точек">🔒 Бэкап</button>
       </div>
     </aside>
 
@@ -1260,6 +1472,15 @@
     </div>
     <div class="modal-body">
       <div class="field">
+        <label>Видимость точки</label>
+        <div class="vis-switch" id="spotVisSwitch">
+          <button type="button" class="vis-btn active-public" id="visPublicBtn">🌍 На общую карту</button>
+          <button type="button" class="vis-btn" id="visPrivateBtn">🔒 Только для меня</button>
+        </div>
+        <div class="vis-hint" id="spotVisHint">Точку увидят все рыбаки на общей карте.</div>
+      </div>
+
+      <div class="field">
         <label>Название точки * (до 80 символов)</label>
         <input class="input" id="fName" maxlength="80" placeholder="Например: Канонерский канал, бетонка у входа" />
       </div>
@@ -1308,6 +1529,14 @@
           <label>Общий вес (кг, до 500)</label>
           <input class="input" id="fWeight" type="number" min="0" max="500" step="0.1" placeholder="Например: 2.5" />
         </div>
+      </div>
+
+      <div class="auto-weather-box" id="spotAutoWeatherBox">
+        <label class="auto-weather-row">
+          <input type="checkbox" id="fAutoWeather" checked />
+          <span>🌤️ Автозапись погоды в первый выезд</span>
+        </label>
+        <div class="auto-weather-preview" id="spotAutoWeatherPreview">Определяем текущую погоду для этой точки...</div>
       </div>
 
       <div class="field">
@@ -1416,9 +1645,17 @@
           <button type="button" class="btn btn-sm" id="tripAddCustomFishBtn">＋</button>
         </div>
       </div>
+      <div class="auto-weather-box" id="tripAutoWeatherBox">
+        <label class="auto-weather-row">
+          <input type="checkbox" id="tAutoWeather" checked />
+          <span>🌤️ Автозапись текущей погоды и ветра</span>
+        </label>
+        <div class="auto-weather-preview" id="tripAutoWeatherPreview">Определяем текущую погоду для этой точки...</div>
+      </div>
+
       <div class="field">
         <label>Комментарий к выезду (до 500 симв.)</label>
-        <textarea class="textarea" id="tNote" maxlength="500" placeholder="Погода, приманка, время клева..."></textarea>
+        <textarea class="textarea" id="tNote" maxlength="500" placeholder="Приманка, глубина, время клева..."></textarea>
       </div>
     </div>
     <div class="modal-footer">
@@ -1428,17 +1665,31 @@
   </div>
 </div>
 
-<!-- Modal: Nickname -->
+<!-- Modal: Nickname & Private Spots Backup -->
 <div class="modal-backdrop" id="nickModalBackdrop">
-  <div class="modal" style="max-width:380px;">
+  <div class="modal" style="max-width:410px;">
     <div class="modal-header">
-      <div class="modal-title">Ваш ник на карте</div>
+      <div class="modal-title">👤 Профиль и секретные точки</div>
       <button class="btn btn-icon btn-sm" id="closeNickModalBtn">✕</button>
     </div>
     <div class="modal-body">
       <div class="field">
         <label>Имя / ник, который увидят другие рыбаки</label>
         <input class="input" id="nickInput" maxlength="28" placeholder="Например: Валера СПб" />
+      </div>
+
+      <div class="section-card" style="border-color:rgba(139, 92, 246, 0.4);">
+        <div class="section-title" style="margin-bottom:6px;">🔒 Приватные точки (<span id="nickPrivateCount">0</span>)</div>
+        <div style="font-size:11.5px;color:var(--muted);line-height:1.45;margin-bottom:10px;">
+          Секретные точки хранятся только в этом браузере. Сохраняйте бэкап, чтобы не потерять их при очистке кэша или переносе на телефон.
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-sm" id="exportPrivateBtn">⬇ Скачать секретные</button>
+          <label class="btn btn-sm" style="cursor:pointer;">
+            ⬆ Загрузить JSON
+            <input type="file" id="importPrivateInput" accept=".json" style="display:none;" />
+          </label>
+        </div>
       </div>
     </div>
     <div class="modal-footer">
@@ -1525,6 +1776,7 @@
   const DB_URL = "https://ribalka-spb-default-rtdb.firebaseio.com";
   const SPOTS_ENDPOINT = DB_URL + "/spots.json";
   const LOCAL_CACHE_KEY = "rybalka_spb_cache_v3";
+  const PRIVATE_SPOTS_KEY = "rybalka_spb_private_spots_v1";
   const NICK_STORAGE_KEY = "rybalka_spb_nick_v3";
   const UID_STORAGE_KEY = "rybalka_spb_uid_v1";
   const ADMIN_STORAGE_KEY = "rybalka_spb_adm_v1";
@@ -1606,10 +1858,14 @@
   };
 
   // === State ===
+  let publicSpots = [];
+  let privateSpots = [];
   let spots = [];
   let activeTab = "spots";
   let addMode = false;
   let editingSpotId = null;
+  let editingWasPrivate = false;
+  let spotIsPrivateForm = false;
   let pendingCoords = null;
   let activeDetailSpotId = null;
   let selectedRating = 5;
@@ -1621,6 +1877,12 @@
   let moveMarker = null;
   let moveTargetCoords = null;
   let minRatingFilter = 0;
+  let scopeFilter = "all";
+  let reportFilter = "all";
+  let reportsLimit = 40;
+  let lastWeatherData = null;
+  let spotModalWeather = null;
+  let tripModalWeather = null;
   let userNick = localStorage.getItem(NICK_STORAGE_KEY) || "Рыбак";
   let eventSource = null;
   let reconnectTimer = null;
@@ -1639,19 +1901,19 @@
   const $ = (id) => document.getElementById(id);
 
   function isMySpot(spot) {
-    return Boolean(spot && spot.ownerId && spot.ownerId === myUserId);
+    return Boolean(spot && (spot.isPrivate || (spot.ownerId && spot.ownerId === myUserId)));
   }
 
   function canManageSpot(spot) {
-    return Boolean(isAdmin || isMySpot(spot));
+    return Boolean((spot && spot.isPrivate) || isAdmin || isMySpot(spot));
   }
 
   function isMyTrip(trip) {
     return Boolean(trip && trip.ownerId && trip.ownerId === myUserId);
   }
 
-  function canDeleteTrip(trip) {
-    return Boolean(isAdmin || isMyTrip(trip));
+  function canDeleteTrip(trip, spot = null) {
+    return Boolean((spot && spot.isPrivate) || isAdmin || isMyTrip(trip));
   }
 
   function normalizeLng(lng) {
@@ -1783,6 +2045,7 @@
 
     return {
       id: raw.id || id,
+      isPrivate: Boolean(raw.isPrivate),
       ownerId: raw.ownerId ? String(raw.ownerId) : "",
       name: String(raw.name || "Без названия").slice(0, LIMITS.MAX_NAME_LEN),
       water: String(raw.water || "Водоем СПб").slice(0, LIMITS.MAX_WATER_LEN),
@@ -2523,12 +2786,128 @@
     $("wpUpdated").textContent = `Обновлено ${formatTimeHm(w.ts)}`;
   }
 
+  function buildTripWeatherSnapshot(w) {
+    if (!w || !Number.isFinite(Number(w.temp))) return null;
+    const wmo = decodeWmoWeather(w.code, w.isDay ?? 1);
+    const wind = getWindDirInfo(w.windDir ?? 0);
+    const mmHg = Number.isFinite(Number(w.pressureMm))
+      ? Math.round(Number(w.pressureMm))
+      : (Number.isFinite(Number(w.pressure)) ? Math.round(Number(w.pressure) * 0.750062) : null);
+    return {
+      temp: Math.round(Number(w.temp) * 10) / 10,
+      windSpeed: Number.isFinite(Number(w.windSpeed)) ? Math.round(Number(w.windSpeed) * 10) / 10 : null,
+      windDir: wind.deg,
+      windShort: wind.short,
+      windGusts: Number.isFinite(Number(w.windGusts)) ? Math.round(Number(w.windGusts) * 10) / 10 : null,
+      pressureMm: mmHg,
+      code: Number(w.code ?? 0),
+      isDay: Number(w.isDay ?? 1),
+      icon: wmo.icon,
+      text: wmo.text
+    };
+  }
+
+  function formatTripWeatherInline(tw) {
+    if (!tw) return "";
+    const parts = [`${tw.icon || "🌡️"} ${formatTempSigned(tw.temp)}`];
+    if (Number.isFinite(Number(tw.windSpeed))) {
+      parts.push(`${tw.windShort || ""} ${Number(tw.windSpeed).toFixed(1)} м/с`.trim());
+    }
+    if (Number.isFinite(Number(tw.pressureMm))) {
+      parts.push(`${Math.round(Number(tw.pressureMm))} мм`);
+    }
+    return parts.join(" • ");
+  }
+
+  const WEATHER_NOTE_RE = new RegExp("\\s*\\[Погода: ([^\\]]+)\\]\\s*$");
+
+  function extractTripWeather(trip) {
+    if (!trip) return null;
+    if (trip.weather && typeof trip.weather === "object" && Number.isFinite(Number(trip.weather.temp))) {
+      return { structured: buildTripWeatherSnapshot(trip.weather), rawText: null };
+    }
+    const note = String(trip.note || "");
+    const m = note.match(WEATHER_NOTE_RE);
+    if (m && m[1]) {
+      return { structured: null, rawText: m[1].trim() };
+    }
+    return null;
+  }
+
+  function getCleanTripNote(trip) {
+    const note = String(trip?.note || "");
+    return note.replace(WEATHER_NOTE_RE, "").trim();
+  }
+
+  function renderTripWeatherHtml(trip) {
+    const info = extractTripWeather(trip);
+    if (!info) return "";
+    if (info.structured) {
+      const tw = info.structured;
+      const wind = getWindDirInfo(tw.windDir ?? 0);
+      const windHtml = Number.isFinite(tw.windSpeed)
+        ? `<span class="trip-wind-mini" title="Ветер ${escapeHtml(wind.short)} (${wind.deg}°), дует ${escapeHtml(wind.from)}">
+            <svg style="width:11px;height:11px;transform:rotate(${wind.arrowDeg}deg);flex-shrink:0;" viewBox="0 0 24 24" fill="none"><path d="M12 3L19 20L12 16.2L5 20L12 3Z" fill="#38bdf8"/></svg>
+            ${escapeHtml(wind.short)} ${tw.windSpeed.toFixed(1)} м/с
+          </span>`
+        : "";
+      const pressHtml = Number.isFinite(tw.pressureMm) ? `<span>• ${tw.pressureMm} мм</span>` : "";
+      return `<div class="trip-weather-bar" title="Записанная погода на момент выезда: ${escapeHtml(tw.text || "")}">
+        <span>${tw.icon || "🌡️"} <b>${escapeHtml(formatTempSigned(tw.temp))}</b></span>
+        ${windHtml ? `<span>•</span>${windHtml}` : ""}
+        ${pressHtml}
+      </div>`;
+    }
+    if (info.rawText) {
+      return `<div class="trip-weather-bar" title="Записанная погода на момент выезда">${escapeHtml(info.rawText)}</div>`;
+    }
+    return "";
+  }
+
+  async function fetchPointWeather(lat, lng, timeoutMs = 4500) {
+    const cleanLat = Number(lat);
+    const cleanLng = normalizeLng(Number(lng));
+    if (!isValidCoords(cleanLat, cleanLng)) return null;
+
+    if (
+      lastWeatherData &&
+      (Date.now() - (lastWeatherData.ts || 0) < 15 * 60 * 1000) &&
+      approxDistKm(lastWeatherData.lat, lastWeatherData.lng, cleanLat, cleanLng) < 15
+    ) {
+      return buildTripWeatherSnapshot(lastWeatherData);
+    }
+
+    try {
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${cleanLat.toFixed(4)}&longitude=${cleanLng.toFixed(4)}&current=temperature_2m,apparent_temperature,is_day,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,surface_pressure&wind_speed_unit=ms&timezone=auto`;
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+      const res = await fetch(url, { signal: ctrl.signal, cache: "no-store" });
+      clearTimeout(timer);
+      if (!res.ok) return null;
+      const json = await res.json();
+      const cur = json && json.current;
+      if (!cur || !Number.isFinite(Number(cur.temperature_2m))) return null;
+      return buildTripWeatherSnapshot({
+        temp: Number(cur.temperature_2m),
+        isDay: Number(cur.is_day ?? 1),
+        code: Number(cur.weather_code ?? 0),
+        windSpeed: Number(cur.wind_speed_10m),
+        windDir: Number(cur.wind_direction_10m),
+        windGusts: Number(cur.wind_gusts_10m),
+        pressure: Number(cur.surface_pressure)
+      });
+    } catch (_) {
+      return lastWeatherData ? buildTripWeatherSnapshot(lastWeatherData) : null;
+    }
+  }
+
   function loadWeatherCache() {
     try {
       const raw = localStorage.getItem(WEATHER_CACHE_KEY);
       if (raw) {
         const cached = JSON.parse(raw);
         if (cached && Number.isFinite(cached.temp)) {
+          lastWeatherData = cached;
           renderWeatherUI(cached);
         }
       }
@@ -2568,6 +2947,7 @@
         ts: Date.now()
       };
 
+      lastWeatherData = data;
       lastWeatherCoords = { lat: cleanLat, lng: cleanLng };
       lastWeatherFetchTs = data.ts;
       renderWeatherUI(data);
@@ -3073,13 +3453,13 @@
   });
 
   function renderAdminPanel() {
-    const uniqueAuthors = new Set(spots.map(s => s.author)).size;
-    const totalTrips = spots.reduce((sum, s) => sum + s.trips.length, 0);
+    const uniqueAuthors = new Set(publicSpots.map(s => s.author)).size;
+    const totalTrips = publicSpots.reduce((sum, s) => sum + s.trips.length, 0);
 
     $("adminStatsGrid").innerHTML = `
       <div class="stat-box">
-        <div class="stat-val">${spots.length}</div>
-        <div class="stat-lbl">Всего точек</div>
+        <div class="stat-val">${publicSpots.length}</div>
+        <div class="stat-lbl">Общих точек</div>
       </div>
       <div class="stat-box">
         <div class="stat-val">${totalTrips}</div>
@@ -3092,7 +3472,7 @@
     `;
 
     const q = $("adminSearchInput").value.trim().toLowerCase();
-    const list = spots.filter(s => {
+    const list = publicSpots.filter(s => {
       if (!q) return true;
       return `${s.name} ${s.water} ${s.author} ${s.notes}`.toLowerCase().includes(q);
     });
@@ -3161,28 +3541,82 @@
 
   $("adminClearAllBtn").addEventListener("click", async () => {
     if (!isAdmin) return;
-    if (!spots.length) {
-      showToast("База уже пуста");
+    if (!publicSpots.length) {
+      showToast("Общая база уже пуста");
       return;
     }
-    if (!confirm(`ВНИМАНИЕ! Удалить ВСЕ ${spots.length} точек с общей карты? Это действие нельзя отменить.`)) return;
+    if (!confirm(`ВНИМАНИЕ! Удалить ВСЕ ${publicSpots.length} общих точек с карты? Ваши приватные точки останутся нетронутыми.`)) return;
     const check = prompt("Для подтверждения введите слово УДАЛИТЬ:");
     if (check !== "УДАЛИТЬ") {
       showToast("Очистка отменена");
       return;
     }
     try {
-      const ids = spots.map(s => s.id);
+      const ids = publicSpots.map(s => s.id);
       for (const sid of ids) {
         await deleteSpotFromDb(sid);
       }
       await fetchSpots();
       renderAdminPanel();
-      showToast(`Удалено точек: ${ids.length}`);
+      showToast(`Удалено общих точек: ${ids.length}`);
     } catch (_) {
       showToast("Не удалось очистить базу", true);
     }
   });
+
+  // === Private Spots Storage (Local Only — Never Sent to Firebase) ===
+  function rebuildMergedSpots() {
+    const privMap = new Map();
+    privateSpots.forEach((s) => privMap.set(s.id, { ...s, isPrivate: true }));
+    const merged = [...privMap.values()];
+    publicSpots.forEach((s) => {
+      if (!privMap.has(s.id)) merged.push({ ...s, isPrivate: false });
+    });
+    merged.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    spots = merged;
+  }
+
+  function savePrivateSpots() {
+    try {
+      localStorage.setItem(PRIVATE_SPOTS_KEY, JSON.stringify(privateSpots));
+    } catch (err) {
+      console.error("Failed to save private spots:", err);
+      showToast("Не удалось сохранить приватную точку в браузере", true);
+    }
+  }
+
+  function loadPrivateSpots() {
+    try {
+      const raw = localStorage.getItem(PRIVATE_SPOTS_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          privateSpots = parsed
+            .map((item) => normalizeSpot(item?.id || genId("priv"), { ...item, isPrivate: true }))
+            .filter(Boolean);
+        }
+      }
+    } catch (_) {
+      privateSpots = [];
+    }
+    rebuildMergedSpots();
+  }
+
+  function upsertPrivateSpot(spotObj) {
+    const norm = normalizeSpot(spotObj.id || genId("priv"), { ...spotObj, isPrivate: true, ownerId: myUserId });
+    if (!norm) return;
+    const idx = privateSpots.findIndex((s) => s.id === norm.id);
+    if (idx >= 0) privateSpots[idx] = norm;
+    else privateSpots.unshift(norm);
+    savePrivateSpots();
+    rebuildMergedSpots();
+  }
+
+  function deletePrivateSpotLocal(spotId) {
+    privateSpots = privateSpots.filter((s) => s.id !== spotId);
+    savePrivateSpots();
+    rebuildMergedSpots();
+  }
 
   // === Firebase RTDB Sync (REST + SSE Real-Time) ===
   function saveLocalCache(list) {
@@ -3195,7 +3629,8 @@
       if (raw) {
         const parsed = JSON.parse(raw);
         if (Array.isArray(parsed)) {
-          spots = parsed;
+          publicSpots = parsed.map((s) => ({ ...s, isPrivate: false }));
+          rebuildMergedSpots();
           renderAll();
         }
       }
@@ -3207,8 +3642,9 @@
       const res = await fetch(SPOTS_ENDPOINT, { cache: "no-store" });
       if (!res.ok) throw new Error("HTTP " + res.status);
       const data = await res.json();
-      spots = parseSpotsObject(data);
-      saveLocalCache(spots);
+      publicSpots = parseSpotsObject(data).map((s) => ({ ...s, isPrivate: false }));
+      saveLocalCache(publicSpots);
+      rebuildMergedSpots();
       setStatus("online", "Онлайн • Общая карта");
       renderAll();
       if (activeDetailSpotId) {
@@ -3245,8 +3681,9 @@
           const payload = JSON.parse(e.data);
           setStatus("online", "Онлайн • Общая карта");
           if (payload.path === "/") {
-            spots = parseSpotsObject(payload.data);
-            saveLocalCache(spots);
+            publicSpots = parseSpotsObject(payload.data).map((s) => ({ ...s, isPrivate: false }));
+            saveLocalCache(publicSpots);
+            rebuildMergedSpots();
             renderAll();
             if (activeDetailSpotId) {
               const cur = spots.find(s => s.id === activeDetailSpotId);
@@ -3287,14 +3724,49 @@
     }
   }
 
+  function preparePublicPayload(spotObj, foldWeatherIntoNote = false) {
+    const clone = JSON.parse(JSON.stringify(spotObj));
+    delete clone.isPrivate;
+    if (foldWeatherIntoNote && Array.isArray(clone.trips)) {
+      clone.trips = clone.trips.map((t) => {
+        if (t && t.weather && typeof t.weather === "object") {
+          const wText = formatTripWeatherInline(t.weather);
+          const cleanNote = getCleanTripNote(t);
+          if (wText) {
+            const tag = `[Погода: ${wText}]`;
+            const maxBase = Math.max(0, LIMITS.MAX_TRIP_NOTE_LEN - tag.length - 1);
+            t.note = cleanNote ? `${cleanNote.slice(0, maxBase)} ${tag}` : tag;
+          }
+          delete t.weather;
+        }
+        return t;
+      });
+    }
+    return clone;
+  }
+
   async function saveSpotToDb(spotObj) {
+    const primary = preparePublicPayload(spotObj, false);
     const res = await fetch(`${DB_URL}/spots/${encodeURIComponent(spotObj.id)}.json`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(spotObj)
+      body: JSON.stringify(primary)
     });
-    if (!res.ok) throw new Error("HTTP " + res.status);
-    return await res.json();
+    if (res.ok) return await res.json();
+
+    if (res.status === 401 || res.status === 403 || res.status === 400) {
+      const hasWeatherKey = Array.isArray(spotObj.trips) && spotObj.trips.some((t) => t && t.weather);
+      if (hasWeatherKey) {
+        const fallbackPayload = preparePublicPayload(spotObj, true);
+        const res2 = await fetch(`${DB_URL}/spots/${encodeURIComponent(spotObj.id)}.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(fallbackPayload)
+        });
+        if (res2.ok) return await res2.json();
+      }
+    }
+    throw new Error("HTTP " + res.status);
   }
 
   async function deleteSpotFromDb(spotId) {
@@ -3302,6 +3774,29 @@
       method: "DELETE"
     });
     if (!res.ok) throw new Error("HTTP " + res.status);
+  }
+
+  async function persistSpot(spotObj, wasPrivate = false) {
+    if (spotObj.isPrivate) {
+      if (!wasPrivate && publicSpots.some((s) => s.id === spotObj.id)) {
+        await deleteSpotFromDb(spotObj.id);
+        publicSpots = publicSpots.filter((s) => s.id !== spotObj.id);
+        saveLocalCache(publicSpots);
+      }
+      upsertPrivateSpot(spotObj);
+      renderAll();
+      if (activeDetailSpotId === spotObj.id) {
+        const cur = spots.find((s) => s.id === spotObj.id);
+        if (cur) renderDetailModal(cur);
+      }
+      return;
+    }
+
+    await saveSpotToDb(spotObj);
+    if (wasPrivate) {
+      deletePrivateSpotLocal(spotObj.id);
+    }
+    await fetchSpots();
   }
 
   $("refreshBtn").addEventListener("click", () => {
@@ -3330,6 +3825,8 @@
     const fish = $("fishFilter").value;
 
     return spots.filter((s) => {
+      if (scopeFilter === "public" && s.isPrivate) return false;
+      if (scopeFilter === "private" && !s.isPrivate) return false;
       if ((s.ratingAvg ?? s.rating) < minRatingFilter) return false;
       if (water && s.water !== water) return false;
       if (fish && !s.fish.includes(fish)) return false;
@@ -3367,14 +3864,15 @@
       const rTxt = formatRatingText(spot.ratingAvg);
       const isDecimal = rTxt.includes(".");
       const el = document.createElement("div");
-      el.className = "custom-marker";
-      el.innerHTML = `<div class="marker-pin${isDecimal ? " decimal-rating" : ""}" style="background:${color};"><span>${isDecimal ? rTxt : rTxt + "★"}</span></div>`;
+      el.className = "custom-marker" + (spot.isPrivate ? " is-private" : "");
+      el.innerHTML = `<div class="marker-pin${isDecimal ? " decimal-rating" : ""}${spot.isPrivate ? " private-pin" : ""}" style="background:${color};"><span>${isDecimal ? rTxt : rTxt + "★"}</span></div>${spot.isPrivate ? `<span class="marker-lock-dot" title="Приватная точка">🔒</span>` : ""}`;
 
       el.addEventListener("mouseenter", () => {
         if (moveMode) return;
+        const privTag = spot.isPrivate ? `<span style="color:#c4b5fd;font-weight:700;">🔒 Приватная • </span>` : "";
         hoverPopup
           .setLngLat([spot.lng, spot.lat])
-          .setHTML(`<b>${escapeHtml(spot.name)}</b><br>${escapeHtml(spot.water)} • ★ ${rTxt}${spot.ratingCount > 1 ? ` (${spot.ratingCount})` : ""} • 🐟 ${spot.fishCount} шт.`)
+          .setHTML(`${privTag}<b>${escapeHtml(spot.name)}</b><br>${escapeHtml(spot.water)} • ★ ${rTxt}${spot.ratingCount > 1 ? ` (${spot.ratingCount})` : ""} • 🐟 ${spot.fishCount} шт.`)
           .addTo(map);
       });
 
@@ -3401,14 +3899,17 @@
     const body = $("sidebarBody");
     if (filtered.length === 0) {
       const hasAny = spots.length > 0;
+      const isPrivEmpty = scopeFilter === "private" && privateSpots.length === 0;
       body.innerHTML = `
         <div class="empty-state">
-          <div class="empty-state-icon">${hasAny ? "🔍" : "🗺️"}</div>
-          <h3>${hasAny ? "Ничего не найдено" : "На общей карте пока нет точек"}</h3>
-          <p>${hasAny
-            ? "Попробуйте сбросить фильтры или изменить поисковый запрос."
-            : "Нажмите «＋ Добавить точку» сверху или кликните правой кнопкой мыши по любому водоему Санкт-Петербурга."}</p>
-          ${!hasAny ? `<button class="btn btn-primary btn-sm" id="emptyAddBtn">＋ Поставить первую точку</button>` : ""}
+          <div class="empty-state-icon">${isPrivEmpty ? "🔒" : (hasAny ? "🔍" : "🗺️")}</div>
+          <h3>${isPrivEmpty ? "Приватных точек пока нет" : (hasAny ? "Ничего не найдено" : "На общей карте пока нет точек")}</h3>
+          <p>${isPrivEmpty
+            ? "Поставьте точку на карте и выберите режим «🔒 Только для меня» — она будет видна только вам на этом устройстве."
+            : (hasAny
+              ? "Попробуйте сбросить фильтры или изменить поисковый запрос."
+              : "Нажмите «＋ Добавить точку» сверху или кликните правой кнопкой мыши по любому водоему Санкт-Петербурга.")}</p>
+          ${(!hasAny || isPrivEmpty) ? `<button class="btn btn-primary btn-sm" id="emptyAddBtn">＋ Поставить точку</button>` : ""}
         </div>`;
       const emptyBtn = $("emptyAddBtn");
       if (emptyBtn) emptyBtn.addEventListener("click", () => setAddMode(true));
@@ -3418,12 +3919,14 @@
     body.innerHTML = filtered.map((s) => {
       const color = RATING_COLORS[s.rating] || "#10b981";
       const fishHtml = s.fish.slice(0, 5).map(f => `<span class="fish-tag">${escapeHtml(f)}</span>`).join("");
-      const mineBadge = isMySpot(s) ? `<span class="meta-chip" style="border-color:#10b98166;color:#6ee7b7;">Моя точка</span>` : "";
+      const badgeHtml = s.isPrivate
+        ? `<span class="private-chip">🔒 Приватная</span>`
+        : (isMySpot(s) ? `<span class="meta-chip" style="border-color:#10b98166;color:#6ee7b7;">Моя точка</span>` : "");
       return `
-        <div class="spot-card" data-spot-id="${escapeHtml(s.id)}">
+        <div class="spot-card${s.isPrivate ? " private-card" : ""}" data-spot-id="${escapeHtml(s.id)}">
           <div class="spot-card-top">
             <div>
-              <div class="spot-name">${escapeHtml(s.name)}</div>
+              <div class="spot-name">${s.isPrivate ? "🔒 " : ""}${escapeHtml(s.name)}</div>
               <div class="spot-water">💧 ${escapeHtml(s.water)}</div>
             </div>
             <div class="rating-badge" style="background:${color}22; color:${color}; border:1px solid ${color}55;" title="Средняя оценка (голосов: ${s.ratingCount})">
@@ -3433,8 +3936,8 @@
           <div class="spot-meta">
             <span class="meta-chip">🐟 ${s.fishCount} шт.${s.weight ? ` • ${s.weight} кг` : ""}</span>
             <span class="meta-chip">🎣 ${escapeHtml(s.tackle)}</span>
-            <span class="meta-chip">👤 ${escapeHtml(s.author)}</span>
-            ${mineBadge}
+            ${!s.isPrivate ? `<span class="meta-chip">👤 ${escapeHtml(s.author)}</span>` : ""}
+            ${badgeHtml}
           </div>
           ${fishHtml ? `<div class="fish-tags">${fishHtml}</div>` : ""}
         </div>`;
@@ -3451,6 +3954,133 @@
         }
       });
     });
+  }
+
+  function getAllReportEntries() {
+    const entries = [];
+    spots.forEach((spot) => {
+      (spot.trips || []).forEach((trip) => {
+        const dateStr = String(trip.date || "").slice(0, 10) || "1970-01-01";
+        entries.push({
+          spot,
+          trip,
+          dateStr,
+          createdAt: Number(trip.createdAt) || Number(spot.createdAt) || 0
+        });
+      });
+    });
+    entries.sort((a, b) => {
+      if (a.dateStr !== b.dateStr) return b.dateStr.localeCompare(a.dateStr);
+      return b.createdAt - a.createdAt;
+    });
+    return entries;
+  }
+
+  function formatRelativeDateLabel(isoDate) {
+    const today = todayStr();
+    if (isoDate === today) return { text: "Сегодня", isToday: true };
+    const dYest = new Date();
+    dYest.setDate(dYest.getDate() - 1);
+    const yest = `${dYest.getFullYear()}-${String(dYest.getMonth() + 1).padStart(2, "0")}-${String(dYest.getDate()).padStart(2, "0")}`;
+    if (isoDate === yest) return { text: "Вчера", isToday: true };
+    return { text: formatDateRu(isoDate), isToday: false };
+  }
+
+  function renderReportsFeed() {
+    const body = $("sidebarBody");
+    const allEntries = getAllReportEntries();
+    const q = $("reportsSearchInput").value.trim().toLowerCase();
+
+    const weekCutoff = new Date();
+    weekCutoff.setDate(weekCutoff.getDate() - 7);
+    const weekCutoffStr = `${weekCutoff.getFullYear()}-${String(weekCutoff.getMonth() + 1).padStart(2, "0")}-${String(weekCutoff.getDate()).padStart(2, "0")}`;
+
+    const filtered = allEntries.filter(({ spot, trip, dateStr }) => {
+      if (reportFilter === "7d" && dateStr < weekCutoffStr) return false;
+      if (reportFilter === "catch" && !((Number(trip.count) || 0) > 0 || (Number(trip.weight) || 0) > 0)) return false;
+      if (reportFilter === "private" && !spot.isPrivate) return false;
+      if (q) {
+        const cleanNote = getCleanTripNote(trip);
+        const fishJoined = Array.isArray(trip.fish) ? trip.fish.join(" ") : "";
+        const hay = `${spot.name} ${spot.water} ${trip.author || ""} ${trip.tackle || ""} ${fishJoined} ${cleanNote}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    if (filtered.length === 0) {
+      body.innerHTML = `
+        <div class="empty-state">
+          <div class="empty-state-icon">🔥</div>
+          <h3>${allEntries.length ? "По фильтру отчётов нет" : "Свежих отчётов пока нет"}</h3>
+          <p>${allEntries.length
+            ? "Попробуйте выбрать «Все» или очистить строку поиска."
+            : "Добавьте новую точку или запишите выезд в карточке любого места — отчёт сразу появится в этой ленте."}</p>
+        </div>`;
+      return;
+    }
+
+    const visible = filtered.slice(0, reportsLimit);
+    const cardsHtml = visible.map(({ spot, trip, dateStr }) => {
+      const dt = formatRelativeDateLabel(dateStr);
+      const count = Number(trip.count) || 0;
+      const weight = Number(trip.weight) || 0;
+      const catchLine = (count > 0 || weight > 0)
+        ? `<div class="trip-catch">🐟 Поймано: ${count} шт.${weight ? ` (${weight} кг)` : ""}</div>`
+        : `<div style="font-size:12px;color:var(--muted);font-weight:600;">🔍 Разведка / без улова</div>`;
+      const fishTags = Array.isArray(trip.fish) && trip.fish.length
+        ? `<div class="fish-tags">${trip.fish.slice(0, 5).map(f => `<span class="fish-tag">${escapeHtml(f)}</span>`).join("")}</div>`
+        : "";
+      const weatherHtml = renderTripWeatherHtml(trip);
+      const cleanNote = getCleanTripNote(trip);
+      const noteHtml = cleanNote ? `<div class="report-note">${escapeHtml(cleanNote)}</div>` : "";
+
+      return `
+        <div class="report-card${spot.isPrivate ? " private-card" : ""}" data-report-spot="${escapeHtml(spot.id)}">
+          <div class="report-top">
+            <div style="min-width:0;">
+              <div class="spot-name">${spot.isPrivate ? "🔒 " : ""}${escapeHtml(spot.name)}</div>
+              <div class="spot-water">💧 ${escapeHtml(spot.water)}</div>
+            </div>
+            <span class="report-date-badge${dt.isToday ? " today" : ""}">${escapeHtml(dt.text)}</span>
+          </div>
+          <div class="spot-meta">
+            <span class="meta-chip">👤 ${escapeHtml(trip.author || spot.author)}</span>
+            <span class="meta-chip">🎣 ${escapeHtml(trip.tackle || spot.tackle)}</span>
+            ${spot.isPrivate ? `<span class="private-chip">🔒 Секретная</span>` : ""}
+          </div>
+          ${catchLine}
+          ${weatherHtml}
+          ${fishTags}
+          ${noteHtml}
+        </div>`;
+    }).join("");
+
+    const moreBtnHtml = filtered.length > reportsLimit
+      ? `<button class="btn btn-sm" id="loadMoreReportsBtn" style="width:100%;">Показать ещё (${filtered.length - reportsLimit})</button>`
+      : "";
+
+    body.innerHTML = cardsHtml + moreBtnHtml;
+
+    body.querySelectorAll("[data-report-spot]").forEach((card) => {
+      card.addEventListener("click", () => {
+        const id = card.getAttribute("data-report-spot");
+        const spot = spots.find(x => x.id === id);
+        if (spot) {
+          map.flyTo({ center: [spot.lng, spot.lat], zoom: Math.max(map.getZoom(), 14), duration: 700 });
+          if (window.innerWidth <= 820) $("sidebar").classList.remove("open");
+          openDetailModal(spot.id);
+        }
+      });
+    });
+
+    const moreBtn = $("loadMoreReportsBtn");
+    if (moreBtn) {
+      moreBtn.addEventListener("click", () => {
+        reportsLimit += 40;
+        renderReportsFeed();
+      });
+    }
   }
 
   function renderStats() {
@@ -3476,7 +4106,7 @@
       <div class="stats-grid">
         <div class="stat-box">
           <div class="stat-val">${totalSpots}</div>
-          <div class="stat-lbl">Точек</div>
+          <div class="stat-lbl">Точек${privateSpots.length ? ` (🔒${privateSpots.length})` : ""}</div>
         </div>
         <div class="stat-box">
           <div class="stat-val">${totalFish}</div>
@@ -3491,10 +4121,10 @@
       <div class="section-card">
         <div class="section-title">🏆 Топ-3 места СПб</div>
         ${topSpots.length ? topSpots.map((s, idx) => `
-          <div class="spot-card" style="margin-bottom:8px;" data-stat-spot="${escapeHtml(s.id)}">
+          <div class="spot-card${s.isPrivate ? " private-card" : ""}" style="margin-bottom:8px;" data-stat-spot="${escapeHtml(s.id)}">
             <div class="spot-card-top">
               <div>
-                <div class="spot-name">${idx + 1}. ${escapeHtml(s.name)}</div>
+                <div class="spot-name">${idx + 1}. ${s.isPrivate ? "🔒 " : ""}${escapeHtml(s.name)}</div>
                 <div class="spot-water">${escapeHtml(s.water)} • 🐟 ${s.fishCount} шт.</div>
               </div>
               <div class="rating-badge" style="background:#10b98122;color:#34d399;border:1px solid #10b98155;">${formatRatingText(s.ratingAvg)} ★</div>
@@ -3529,13 +4159,24 @@
   function renderAll() {
     updateFilterOptions();
     const filtered = getFilteredSpots();
+    const allReportsCount = spots.reduce((sum, s) => sum + (s.trips ? s.trips.length : 0), 0);
     $("spotsCountBadge").textContent = filtered.length;
+    $("reportsCountBadge").textContent = allReportsCount;
+    $("privateCountBadge").textContent = privateSpots.length;
+    if ($("nickPrivateCount")) $("nickPrivateCount").textContent = privateSpots.length;
+
     renderMarkers(filtered);
     if (activeTab === "spots") {
       $("spotsFilters").style.display = "flex";
+      $("reportsFilters").style.display = "none";
       renderSpotsList(filtered);
+    } else if (activeTab === "reports") {
+      $("spotsFilters").style.display = "none";
+      $("reportsFilters").style.display = "flex";
+      renderReportsFeed();
     } else {
       $("spotsFilters").style.display = "none";
+      $("reportsFilters").style.display = "none";
       renderStats();
     }
   }
@@ -3546,6 +4187,7 @@
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
       activeTab = btn.getAttribute("data-tab");
+      if (activeTab === "reports") reportsLimit = 40;
       renderAll();
     });
   });
@@ -3554,12 +4196,36 @@
   $("waterFilter").addEventListener("change", renderAll);
   $("fishFilter").addEventListener("change", renderAll);
 
+  $("scopeFilterRow").querySelectorAll(".pill").forEach((pill) => {
+    pill.addEventListener("click", () => {
+      $("scopeFilterRow").querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+      pill.classList.add("active");
+      scopeFilter = pill.getAttribute("data-scope") || "all";
+      renderAll();
+    });
+  });
+
   $("ratingFilterRow").querySelectorAll(".pill").forEach((pill) => {
     pill.addEventListener("click", () => {
       $("ratingFilterRow").querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
       pill.classList.add("active");
       minRatingFilter = Number(pill.getAttribute("data-min-rating")) || 0;
       renderAll();
+    });
+  });
+
+  $("reportsSearchInput").addEventListener("input", () => {
+    reportsLimit = 40;
+    if (activeTab === "reports") renderReportsFeed();
+  });
+
+  $("reportsFilterRow").querySelectorAll(".pill").forEach((pill) => {
+    pill.addEventListener("click", () => {
+      $("reportsFilterRow").querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+      pill.classList.add("active");
+      reportFilter = pill.getAttribute("data-report-filter") || "all";
+      reportsLimit = 40;
+      if (activeTab === "reports") renderReportsFeed();
     });
   });
 
@@ -3638,13 +4304,48 @@
     });
   }
 
+  function updateSpotVisUI() {
+    $("visPublicBtn").classList.toggle("active-public", !spotIsPrivateForm);
+    $("visPrivateBtn").classList.toggle("active-private", spotIsPrivateForm);
+    if (spotIsPrivateForm) {
+      $("spotVisHint").textContent = "🔒 Хранится только на вашем устройстве — другие рыбаки не увидят эту точку.";
+      $("saveSpotBtn").textContent = "🔒 Сохранить приватно";
+    } else {
+      $("spotVisHint").textContent = "🌍 Точку увидят все рыбаки на общей карте.";
+      $("saveSpotBtn").textContent = "Сохранить на общей карте";
+    }
+  }
+
+  $("visPublicBtn").addEventListener("click", () => {
+    spotIsPrivateForm = false;
+    updateSpotVisUI();
+  });
+  $("visPrivateBtn").addEventListener("click", () => {
+    spotIsPrivateForm = true;
+    updateSpotVisUI();
+  });
+
+  function updateSpotWeatherPreviewText() {
+    if (!$("fAutoWeather").checked) {
+      $("spotAutoWeatherPreview").textContent = "Погода не будет записана в первый выезд.";
+      return;
+    }
+    $("spotAutoWeatherPreview").textContent = spotModalWeather
+      ? `Запишется: ${formatTripWeatherInline(spotModalWeather)}`
+      : "Загружаем текущую погоду для этой точки...";
+  }
+  $("fAutoWeather").addEventListener("change", updateSpotWeatherPreviewText);
+
   function openSpotModal(coords, spotToEdit = null) {
     if (spotToEdit && !canManageSpot(spotToEdit)) {
       showToast("Редактировать можно только свои точки", true);
       return;
     }
     editingSpotId = spotToEdit ? spotToEdit.id : null;
+    editingWasPrivate = Boolean(spotToEdit && spotToEdit.isPrivate);
+    spotIsPrivateForm = spotToEdit ? Boolean(spotToEdit.isPrivate) : (scopeFilter === "private");
     pendingCoords = spotToEdit ? { lat: spotToEdit.lat, lng: spotToEdit.lng } : coords;
+    updateSpotVisUI();
 
     $("spotModalTitle").textContent = spotToEdit ? "Редактировать точку" : "Новая точка рыбалки";
     $("fName").value = spotToEdit ? spotToEdit.name : "";
@@ -3660,8 +4361,21 @@
     updateStarPickerUI();
 
     $("initialCatchFields").style.display = spotToEdit ? "none" : "grid";
+    $("spotAutoWeatherBox").style.display = spotToEdit ? "none" : "flex";
     $("fCount").value = spotToEdit ? spotToEdit.fishCount : 0;
     $("fWeight").value = spotToEdit && spotToEdit.weight ? spotToEdit.weight : "";
+
+    if (!spotToEdit) {
+      $("fAutoWeather").checked = true;
+      spotModalWeather = lastWeatherData ? buildTripWeatherSnapshot(lastWeatherData) : null;
+      updateSpotWeatherPreviewText();
+      fetchPointWeather(pendingCoords.lat, pendingCoords.lng).then((tw) => {
+        if (tw) {
+          spotModalWeather = tw;
+          updateSpotWeatherPreviewText();
+        }
+      });
+    }
 
     selectedFish = spotToEdit ? [...spotToEdit.fish] : [];
     renderFishChips("fishChipGrid", selectedFish);
@@ -3675,8 +4389,10 @@
   function closeSpotModal() {
     $("spotModalBackdrop").classList.remove("open");
     editingSpotId = null;
+    editingWasPrivate = false;
     editingInitialRating = null;
     pendingCoords = null;
+    spotModalWeather = null;
   }
 
   $("closeSpotModalBtn").addEventListener("click", closeSpotModal);
@@ -3708,10 +4424,16 @@
       return;
     }
 
-    if (!editingSpotId) {
+    if (!editingSpotId && !spotIsPrivateForm) {
       const waitSec = checkCooldown(LAST_SPOT_TS_KEY, LIMITS.SPOT_COOLDOWN_MS);
       if (waitSec > 0) {
         showToast(`Антиспам: подождите ещё ${waitSec} сек. перед добавлением новой точки`, true);
+        return;
+      }
+    }
+
+    if (editingSpotId && !editingWasPrivate && spotIsPrivateForm) {
+      if (!confirm("Перенести эту точку в приватные? Она будет удалена с общей карты и сохранится только на вашем устройстве.")) {
         return;
       }
     }
@@ -3753,6 +4475,7 @@
         const rSum = computeRatingSummary(updatedRatings, selectedRating);
         spotObj = {
           ...existing,
+          isPrivate: spotIsPrivateForm,
           name,
           water,
           lat: pendingCoords.lat,
@@ -3768,6 +4491,10 @@
       } else {
         const initialCount = Math.min(LIMITS.MAX_TRIP_FISH_COUNT, Math.max(0, parseInt($("fCount").value, 10) || 0));
         const initialWeight = Math.round(Math.min(LIMITS.MAX_TRIP_WEIGHT_KG, Math.max(0, parseFloat($("fWeight").value) || 0)) * 100) / 100;
+        let recordedWeather = null;
+        if ($("fAutoWeather").checked) {
+          recordedWeather = spotModalWeather || await fetchPointWeather(pendingCoords.lat, pendingCoords.lng, 3500);
+        }
         const firstTrip = {
           id: genId("trip"),
           ownerId: myUserId,
@@ -3780,9 +4507,12 @@
           author: userNick.slice(0, LIMITS.MAX_NICK_LEN),
           createdAt: Date.now()
         };
+        if (recordedWeather) firstTrip.weather = recordedWeather;
+
         const initRatings = { [myUserId]: selectedRating };
         spotObj = {
-          id: genId("spot"),
+          id: genId(spotIsPrivateForm ? "priv" : "spot"),
+          isPrivate: spotIsPrivateForm,
           ownerId: myUserId,
           name,
           water,
@@ -3803,18 +4533,23 @@
         };
       }
 
-      await saveSpotToDb(spotObj);
       const wasEditing = Boolean(editingSpotId);
-      if (!wasEditing) markCooldown(LAST_SPOT_TS_KEY);
+      const wasPriv = editingWasPrivate;
+      const nowPriv = spotIsPrivateForm;
+      await persistSpot(spotObj, wasPriv);
+      if (!wasEditing && !nowPriv) markCooldown(LAST_SPOT_TS_KEY);
       closeSpotModal();
-      await fetchSpots();
-      showToast(wasEditing ? "Точка обновлена у всех!" : "Точка добавлена на общую карту!");
+      if (nowPriv) {
+        showToast(wasEditing ? "🔒 Приватная точка обновлена" : "🔒 Приватная точка сохранена только у вас!");
+      } else {
+        showToast(wasEditing ? "Точка обновлена на общей карте!" : "Точка добавлена на общую карту!");
+      }
     } catch (err) {
       console.error(err);
       showToast("Не удалось сохранить в базу. Проверьте данные или правила Firebase.", true);
     } finally {
       saveBtn.disabled = false;
-      saveBtn.textContent = "Сохранить на общей карте";
+      updateSpotVisUI();
     }
   });
 
@@ -3833,8 +4568,10 @@
     const canManage = canManageSpot(spot);
     const myVote = spot.ratings && spot.ratings[myUserId] ? Number(spot.ratings[myUserId]) : 0;
 
-    $("dTitle").textContent = spot.name;
-    $("dWater").textContent = `💧 ${spot.water} • добавил ${spot.author}${mine ? " (вы)" : ""}${isAdmin && !mine ? " • 🛡️ права админа" : ""}`;
+    $("dTitle").textContent = (spot.isPrivate ? "🔒 " : "") + spot.name;
+    $("dWater").textContent = spot.isPrivate
+      ? `💧 ${spot.water} • 🔒 Приватная точка (видна только вам)`
+      : `💧 ${spot.water} • добавил ${spot.author}${mine ? " (вы)" : ""}${isAdmin && !mine ? " • 🛡️ права админа" : ""}`;
 
     $("deleteSpotBtn").style.display = canManage ? "inline-flex" : "none";
     $("editSpotBtn").style.display = canManage ? "inline-flex" : "none";
@@ -3848,22 +4585,25 @@
 
     const tripsHtml = spot.trips.length
       ? spot.trips.map((t) => {
-          const allowDelTrip = canDeleteTrip(t);
+          const allowDelTrip = canDeleteTrip(t, spot);
           const tripMine = isMyTrip(t);
+          const weatherBar = renderTripWeatherHtml(t);
+          const cleanNote = getCleanTripNote(t);
           return `
           <div class="trip-item">
             <div class="trip-head">
               <span>📅 ${formatDateRu(t.date)} • 👤 ${escapeHtml(t.author || "Рыбак")}${tripMine ? " (вы)" : ""}</span>
               <div style="display:flex;align-items:center;gap:6px;">
                 <span>🎣 ${escapeHtml(t.tackle || spot.tackle)}</span>
-                ${allowDelTrip ? `<button class="btn btn-danger btn-xs" data-del-trip="${escapeHtml(t.id)}" title="${tripMine ? "Удалить мой выезд" : "Удалить запись (Админ)"}">✕</button>` : ""}
+                ${allowDelTrip ? `<button class="btn btn-danger btn-xs" data-del-trip="${escapeHtml(t.id)}" title="${tripMine || spot.isPrivate ? "Удалить выезд" : "Удалить запись (Админ)"}">✕</button>` : ""}
               </div>
             </div>
             <div class="trip-catch">
               🐟 Поймано: ${Number(t.count) || 0} шт.${t.weight ? ` (${t.weight} кг)` : ""}
             </div>
+            ${weatherBar}
             ${Array.isArray(t.fish) && t.fish.length ? `<div class="fish-tags">${t.fish.map(f => `<span class="fish-tag">${escapeHtml(f)}</span>`).join("")}</div>` : ""}
-            ${t.note ? `<div style="font-size:12.5px;color:#cbd5e1;line-height:1.45;">${escapeHtml(t.note)}</div>` : ""}
+            ${cleanNote ? `<div style="font-size:12.5px;color:#cbd5e1;line-height:1.45;">${escapeHtml(cleanNote)}</div>` : ""}
           </div>
         `;
         }).join("")
@@ -3939,14 +4679,13 @@
         const updatedRatings = { ...(latest.ratings || {}), [myUserId]: val };
         const rSum = computeRatingSummary(updatedRatings, val);
         try {
-          await saveSpotToDb({
+          await persistSpot({
             ...latest,
             rating: rSum.rating,
             ratingAvg: rSum.ratingAvg,
             ratingCount: rSum.ratingCount,
             ratings: rSum.ratings
-          });
-          await fetchSpots();
+          }, Boolean(latest.isPrivate));
           showToast(`Ваша оценка ${val} ★ учтена (средняя: ${formatRatingText(rSum.ratingAvg)} ★)`);
         } catch (_) {
           showToast("Не удалось сохранить оценку", true);
@@ -3958,11 +4697,11 @@
       btn.addEventListener("click", async () => {
         const tripId = btn.getAttribute("data-del-trip");
         const targetTrip = spot.trips.find(t => t.id === tripId);
-        if (!targetTrip || !canDeleteTrip(targetTrip)) {
+        if (!targetTrip || !canDeleteTrip(targetTrip, spot)) {
           showToast("Удалять можно только свои выезды", true);
           return;
         }
-        const msg = isMyTrip(targetTrip)
+        const msg = (isMyTrip(targetTrip) || spot.isPrivate)
           ? "Удалить ваш выезд из дневника?"
           : "Удалить эту запись из дневника выездов (Админ)?";
         if (!confirm(msg)) return;
@@ -3970,8 +4709,7 @@
         const totalCatch = updatedTrips.reduce((sum, t) => sum + (Number(t.count) || 0), 0);
         const totalWeight = Math.round(updatedTrips.reduce((sum, t) => sum + (Number(t.weight) || 0), 0) * 100) / 100;
         try {
-          await saveSpotToDb({ ...spot, trips: updatedTrips, fishCount: totalCatch, weight: totalWeight });
-          await fetchSpots();
+          await persistSpot({ ...spot, trips: updatedTrips, fishCount: totalCatch, weight: totalWeight }, Boolean(spot.isPrivate));
           showToast("Запись выезда удалена");
         } catch (_) {
           showToast("Ошибка удаления записи", true);
@@ -4004,15 +4742,24 @@
       showToast("Удалять можно только свои точки", true);
       return;
     }
-    const msg = isAdmin && !isMySpot(spot)
-      ? `Удалить точку «${spot.name}» (автор: ${spot.author}) как администратор?`
-      : `Удалить вашу точку «${spot.name}» с общей карты?`;
+    const msg = spot.isPrivate
+      ? `Удалить вашу приватную точку «${spot.name}»?`
+      : (isAdmin && !isMySpot(spot)
+        ? `Удалить точку «${spot.name}» (автор: ${spot.author}) как администратор?`
+        : `Удалить вашу точку «${spot.name}» с общей карты?`);
     if (!confirm(msg)) return;
     try {
-      await deleteSpotFromDb(spot.id);
-      closeDetailModal();
-      await fetchSpots();
-      showToast("Точка удалена");
+      if (spot.isPrivate) {
+        deletePrivateSpotLocal(spot.id);
+        closeDetailModal();
+        renderAll();
+        showToast("Приватная точка удалена");
+      } else {
+        await deleteSpotFromDb(spot.id);
+        closeDetailModal();
+        await fetchSpots();
+        showToast("Точка удалена");
+      }
     } catch (err) {
       showToast("Ошибка удаления точки", true);
     }
@@ -4032,6 +4779,26 @@
     });
   });
 
+  function updateTripWeatherPreviewText() {
+    const isToday = ($("tDate").value || todayStr()) === todayStr();
+    if (!$("tAutoWeather").checked) {
+      $("tripAutoWeatherPreview").textContent = isToday
+        ? "Погода не будет записана в этот выезд."
+        : "Для прошедших дат текущая погода отключена (можно включить вручную).";
+      return;
+    }
+    $("tripAutoWeatherPreview").textContent = tripModalWeather
+      ? `Запишется: ${formatTripWeatherInline(tripModalWeather)}`
+      : "Загружаем текущую погоду для этой точки...";
+  }
+
+  $("tAutoWeather").addEventListener("change", updateTripWeatherPreviewText);
+  $("tDate").addEventListener("change", () => {
+    const isToday = ($("tDate").value || todayStr()) === todayStr();
+    $("tAutoWeather").checked = isToday;
+    updateTripWeatherPreviewText();
+  });
+
   $("openAddTripBtn").addEventListener("click", () => {
     const spot = spots.find(s => s.id === activeDetailSpotId);
     if (!spot) return;
@@ -4040,6 +4807,15 @@
     $("tCount").value = 1;
     $("tWeight").value = "";
     $("tNote").value = "";
+    $("tAutoWeather").checked = true;
+    tripModalWeather = lastWeatherData ? buildTripWeatherSnapshot(lastWeatherData) : null;
+    updateTripWeatherPreviewText();
+    fetchPointWeather(spot.lat, spot.lng).then((tw) => {
+      if (tw) {
+        tripModalWeather = tw;
+        updateTripWeatherPreviewText();
+      }
+    });
     tripSelectedRating = (spot.ratings && spot.ratings[myUserId]) ? Number(spot.ratings[myUserId]) : 0;
     updateTripStarPickerUI();
     tripSelectedFish = [...spot.fish];
@@ -4069,10 +4845,12 @@
     const spot = spots.find(s => s.id === activeDetailSpotId);
     if (!spot) return;
 
-    const waitSec = checkCooldown(LAST_TRIP_TS_KEY, LIMITS.TRIP_COOLDOWN_MS);
-    if (waitSec > 0) {
-      showToast(`Антиспам: подождите ещё ${waitSec} сек. перед добавлением выезда`, true);
-      return;
+    if (!spot.isPrivate) {
+      const waitSec = checkCooldown(LAST_TRIP_TS_KEY, LIMITS.TRIP_COOLDOWN_MS);
+      if (waitSec > 0) {
+        showToast(`Антиспам: подождите ещё ${waitSec} сек. перед добавлением выезда`, true);
+        return;
+      }
     }
 
     const rawCount = parseInt($("tCount").value, 10) || 0;
@@ -4090,52 +4868,61 @@
     const weight = Math.round(Math.min(LIMITS.MAX_TRIP_WEIGHT_KG, Math.max(0, rawWeight)) * 100) / 100;
     const cleanTripFish = [...new Set(tripSelectedFish.map(f => String(f).trim().slice(0, LIMITS.MAX_FISH_NAME_LEN)).filter(Boolean))].slice(0, LIMITS.MAX_FISH_PER_SPOT);
 
-    const newTrip = {
-      id: genId("trip"),
-      ownerId: myUserId,
-      date: $("tDate").value || todayStr(),
-      tackle: $("tTackle").value,
-      count,
-      weight,
-      fish: cleanTripFish,
-      note: $("tNote").value.trim().slice(0, LIMITS.MAX_TRIP_NOTE_LEN),
-      author: userNick.slice(0, LIMITS.MAX_NICK_LEN),
-      createdAt: Date.now()
-    };
-
-    const updatedTrips = [newTrip, ...spot.trips];
-    const mergedFish = [...new Set([...spot.fish, ...cleanTripFish])].slice(0, LIMITS.MAX_FISH_PER_SPOT);
-    const totalCatch = updatedTrips.reduce((sum, t) => sum + (Number(t.count) || 0), 0);
-    const totalWeight = Math.round(updatedTrips.reduce((sum, t) => sum + (Number(t.weight) || 0), 0) * 100) / 100;
-
-    const updatedRatings = { ...(spot.ratings || {}) };
-    if (tripSelectedRating >= 1 && tripSelectedRating <= 5) {
-      updatedRatings[myUserId] = tripSelectedRating;
-    }
-    const rSum = computeRatingSummary(updatedRatings, spot.rating);
-
-    const updatedSpot = {
-      ...spot,
-      rating: rSum.rating,
-      ratingAvg: rSum.ratingAvg,
-      ratingCount: rSum.ratingCount,
-      ratings: rSum.ratings,
-      fish: mergedFish,
-      fishCount: totalCatch,
-      weight: totalWeight,
-      trips: updatedTrips
-    };
-
     const btn = $("saveTripBtn");
     btn.disabled = true;
     btn.textContent = "Сохранение...";
+
     try {
-      await saveSpotToDb(updatedSpot);
-      markCooldown(LAST_TRIP_TS_KEY);
+      let recordedWeather = null;
+      if ($("tAutoWeather").checked) {
+        recordedWeather = tripModalWeather || await fetchPointWeather(spot.lat, spot.lng, 3500);
+      }
+
+      const newTrip = {
+        id: genId("trip"),
+        ownerId: myUserId,
+        date: $("tDate").value || todayStr(),
+        tackle: $("tTackle").value,
+        count,
+        weight,
+        fish: cleanTripFish,
+        note: $("tNote").value.trim().slice(0, LIMITS.MAX_TRIP_NOTE_LEN),
+        author: userNick.slice(0, LIMITS.MAX_NICK_LEN),
+        createdAt: Date.now()
+      };
+      if (recordedWeather) newTrip.weather = recordedWeather;
+
+      const updatedTrips = [newTrip, ...spot.trips];
+      const mergedFish = [...new Set([...spot.fish, ...cleanTripFish])].slice(0, LIMITS.MAX_FISH_PER_SPOT);
+      const totalCatch = updatedTrips.reduce((sum, t) => sum + (Number(t.count) || 0), 0);
+      const totalWeight = Math.round(updatedTrips.reduce((sum, t) => sum + (Number(t.weight) || 0), 0) * 100) / 100;
+
+      const updatedRatings = { ...(spot.ratings || {}) };
+      if (tripSelectedRating >= 1 && tripSelectedRating <= 5) {
+        updatedRatings[myUserId] = tripSelectedRating;
+      }
+      const rSum = computeRatingSummary(updatedRatings, spot.rating);
+
+      const updatedSpot = {
+        ...spot,
+        rating: rSum.rating,
+        ratingAvg: rSum.ratingAvg,
+        ratingCount: rSum.ratingCount,
+        ratings: rSum.ratings,
+        fish: mergedFish,
+        fishCount: totalCatch,
+        weight: totalWeight,
+        trips: updatedTrips
+      };
+
+      await persistSpot(updatedSpot, Boolean(spot.isPrivate));
+      if (!spot.isPrivate) markCooldown(LAST_TRIP_TS_KEY);
       closeTripModal();
-      await fetchSpots();
-      showToast("Выезд добавлен в общий дневник!");
+      showToast(spot.isPrivate
+        ? (recordedWeather ? "🔒 Выезд и погода сохранены приватно!" : "🔒 Выезд сохранён в приватную точку!")
+        : (recordedWeather ? "Выезд с погодой добавлен в дневник!" : "Выезд добавлен в общий дневник!"));
     } catch (err) {
+      console.error(err);
       showToast("Ошибка при сохранении выезда", true);
     } finally {
       btn.disabled = false;
@@ -4149,11 +4936,14 @@
   }
   updateNickUI();
 
-  $("nickBtn").addEventListener("click", () => {
+  function openNickModal() {
     $("nickInput").value = userNick;
+    $("nickPrivateCount").textContent = privateSpots.length;
     $("nickModalBackdrop").classList.add("open");
     setTimeout(() => $("nickInput").focus(), 50);
-  });
+  }
+  $("nickBtn").addEventListener("click", openNickModal);
+  $("privateBackupFooterBtn").addEventListener("click", openNickModal);
 
   function closeNickModal() { $("nickModalBackdrop").classList.remove("open"); }
   $("closeNickModalBtn").addEventListener("click", closeNickModal);
@@ -4169,16 +4959,55 @@
     showToast("Ник сохранен: " + userNick);
   });
 
+  $("exportPrivateBtn").addEventListener("click", () => {
+    if (!privateSpots.length) {
+      showToast("Приватных точек пока нет", true);
+      return;
+    }
+    const blob = new Blob([JSON.stringify(privateSpots, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `rybalka_spb_private_${todayStr()}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast(`Скачано приватных точек: ${privateSpots.length}`);
+  });
+
+  $("importPrivateInput").addEventListener("change", async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const parsed = JSON.parse(text);
+      const list = Array.isArray(parsed) ? parsed : Object.values(parsed || {});
+      let added = 0;
+      for (const raw of list) {
+        const s = normalizeSpot(raw?.id || genId("priv"), { ...raw, isPrivate: true, ownerId: myUserId });
+        if (s) {
+          upsertPrivateSpot(s);
+          added++;
+        }
+      }
+      renderAll();
+      showToast(`Загружено приватных точек: ${added}`);
+    } catch (_) {
+      showToast("Ошибка чтения JSON-файла", true);
+    } finally {
+      e.target.value = "";
+    }
+  });
+
   // === Export / Import JSON ===
   function exportBackup() {
-    const blob = new Blob([JSON.stringify(spots, null, 2)], { type: "application/json" });
+    const blob = new Blob([JSON.stringify(publicSpots, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
     a.download = `rybalka_spb_backup_${todayStr()}.json`;
     a.click();
     URL.revokeObjectURL(url);
-    showToast("Резервная копия скачана");
+    showToast("Резервная копия общей базы скачана");
   }
 
   $("adminExportBtn").addEventListener("click", exportBackup);
@@ -4222,6 +5051,7 @@
   }
 
   // === Init ===
+  loadPrivateSpots();
   applyAdminUI();
   loadLocalCache();
   loadWeatherCache();
