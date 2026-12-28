@@ -1005,6 +1005,172 @@
       overflow: hidden;
     }
 
+    /* Cross-Device Sync UI */
+    .pill.mine-pill.active {
+      background: rgba(14, 165, 233, 0.22);
+      border-color: #38bdf8;
+      color: #e0f2fe;
+    }
+    .sync-card {
+      background: linear-gradient(180deg, rgba(14, 165, 233, 0.10), rgba(23, 35, 61, 0.96));
+      border: 1px solid rgba(56, 189, 248, 0.40);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .sync-status-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 9px;
+      border-radius: 8px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      color: #6ee7b7;
+      line-height: 1.35;
+    }
+    .sync-status-line.syncing {
+      background: rgba(59, 130, 246, 0.15);
+      border-color: rgba(59, 130, 246, 0.35);
+      color: #93c5fd;
+    }
+    .sync-status-line.warn {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: rgba(245, 158, 11, 0.38);
+      color: #fcd34d;
+    }
+    .sync-code-input {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px;
+      letter-spacing: 0.02em;
+      color: #bae6fd;
+      background: #09101f;
+    }
+    .sync-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .sync-divider {
+      height: 1px;
+      background: rgba(56, 189, 248, 0.22);
+      margin: 2px 0;
+    }
+    .sync-rules-box {
+      background: #09101f;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 9px;
+      padding: 9px 10px;
+      font-size: 11px;
+      color: #fde68a;
+      display: none;
+      flex-direction: column;
+      gap: 7px;
+      line-height: 1.45;
+    }
+    .sync-rules-box.visible { display: flex; }
+    .sync-rules-pre {
+      background: #050a14;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 7px 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10.5px;
+      color: #cbd5e1;
+      overflow-x: auto;
+      white-space: pre;
+    }
+    .sync-check-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.5px;
+      color: #cbd5e1;
+      cursor: pointer;
+      user-select: none;
+    }
+    .sync-check-row input[type="checkbox"] {
+      width: 14px;
+      height: 14px;
+      accent-color: #38bdf8;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Admin View: Other Users' Hidden/Private Spots */
+    .custom-marker.is-foreign-private {
+      position: relative;
+    }
+    .marker-pin.foreign-private-pin {
+      border-color: #f9a8d4;
+      box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.48), 0 5px 14px rgba(0, 0, 0, 0.55);
+    }
+    .marker-spy-dot {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #be185d;
+      border: 1.5px solid #fce7f3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9.5px;
+      line-height: 1;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+      pointer-events: none;
+    }
+    .spot-card.foreign-private-card,
+    .report-card.foreign-private-card {
+      border-color: rgba(236, 72, 153, 0.50);
+      background: linear-gradient(180deg, rgba(236, 72, 153, 0.11), rgba(23, 35, 61, 0.96));
+    }
+    .spot-card.foreign-private-card:hover,
+    .report-card.foreign-private-card:hover {
+      border-color: rgba(244, 114, 182, 0.85);
+    }
+    .foreign-private-chip {
+      background: rgba(236, 72, 153, 0.20);
+      border: 1px solid rgba(244, 114, 182, 0.50);
+      color: #fbcfe8;
+      padding: 3px 8px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .pill.foreign-priv-pill.active {
+      background: rgba(236, 72, 153, 0.24);
+      border-color: #f472b6;
+      color: #fce7f3;
+    }
+    .map-pill-btn.spy-admin {
+      border-color: rgba(236, 72, 153, 0.55);
+      color: #fbcfe8;
+    }
+    .map-pill-btn.spy-admin.active {
+      border-color: #f472b6;
+      background: rgba(219, 39, 119, 0.30);
+      color: #fff;
+    }
+    .admin-spot-row.foreign-row {
+      border-color: rgba(236, 72, 153, 0.42);
+      background: linear-gradient(90deg, rgba(236, 72, 153, 0.09), rgba(13, 22, 41, 0.98));
+    }
+    .stats-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    @media (max-width: 520px) {
+      .stats-grid-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+
     /* MapLibre dark popup & controls */
     .maplibregl-popup-content {
       background: #111a2e !important;
@@ -1296,7 +1462,7 @@
       <button class="btn btn-admin btn-sm" id="adminPanelBtn" style="display:none;" title="Открыть админ-панель">
         🛡️ <span class="btn-label-hide-sm">Админ</span>
       </button>
-      <button class="btn btn-sm" id="nickBtn" title="Изменить ник автора">
+      <button class="btn btn-sm" id="nickBtn" title="Профиль и синхронизация между устройствами">
         👤 <span id="nickLabel">Рыбак</span>
       </button>
       <button class="btn btn-primary" id="addSpotModeBtn">
@@ -1327,9 +1493,11 @@
           </select>
         </div>
         <div class="rating-pills" id="scopeFilterRow">
-          <button class="pill active" data-scope="all">Все точки</button>
+          <button class="pill active" data-scope="all">Все</button>
+          <button class="pill mine-pill" data-scope="mine">👤 Мои (<span id="mySpotsCountBadge">0</span>)</button>
           <button class="pill" data-scope="public">🌍 Общие</button>
           <button class="pill private-pill" data-scope="private">🔒 Приватные (<span id="privateCountBadge">0</span>)</button>
+          <button class="pill foreign-priv-pill" id="foreignPrivateScopePill" data-scope="foreign_private" style="display:none;">🕵️ Чужие скрытые (<span id="foreignPrivateCountBadge">0</span>)</button>
         </div>
         <div class="rating-pills" id="ratingFilterRow">
           <button class="pill active" data-min-rating="0">Все ★</button>
@@ -1344,9 +1512,11 @@
         <input class="input" id="reportsSearchInput" type="text" placeholder="Поиск по отчетам: рыба, место, автор..." />
         <div class="rating-pills" id="reportsFilterRow">
           <button class="pill active" data-report-filter="all">Все</button>
-          <button class="pill" data-report-filter="7d">За 7 дней</button>
+          <button class="pill" data-report-filter="7d">7 дней</button>
+          <button class="pill mine-pill" data-report-filter="mine">👤 Мои</button>
           <button class="pill" data-report-filter="catch">🐟 С уловом</button>
           <button class="pill private-pill" data-report-filter="private">🔒 Приватные</button>
+          <button class="pill foreign-priv-pill" id="foreignPrivateReportPill" data-report-filter="foreign_private" style="display:none;">🕵️ Чужие скрытые</button>
         </div>
       </div>
 
@@ -1355,7 +1525,7 @@
 
       <div class="sidebar-footer">
         <span style="font-size:11.5px;color:var(--muted);">🎣 Рыбалка СПб</span>
-        <button class="btn btn-xs" id="privateBackupFooterBtn" title="Экспорт и импорт ваших приватных точек">🔒 Бэкап</button>
+        <button class="btn btn-xs" id="privateBackupFooterBtn" title="Синхронизация профиля между устройствами и бэкап">📱 Устройства</button>
       </div>
     </aside>
 
@@ -1438,6 +1608,7 @@
         <button class="map-pill-btn" id="layerNoLabelsBtn">🌊 Без подписей</button>
         <button class="map-pill-btn depth-btn active" id="toggleDepthBtn" title="Показать или скрыть карту глубин Невы">⚓ Глубины</button>
         <button class="map-pill-btn sat-admin" id="layerSatBtn" style="display:none;">🛰 Спутник</button>
+        <button class="map-pill-btn spy-admin" id="toggleForeignPrivateBtn" style="display:none;" title="Показать или скрыть чужие скрытые точки (только админ)">🕵️ Скрытые (<span id="mapForeignPrivCount">0</span>)</button>
         <button class="map-pill-btn" id="locateBtn" title="Найти мое местоположение">🧭 Где я</button>
         <button class="map-pill-btn" id="refreshBtn" title="Обновить данные с сервера">🔄 Обновить</button>
       </div>
@@ -1665,11 +1836,11 @@
   </div>
 </div>
 
-<!-- Modal: Nickname & Private Spots Backup -->
+<!-- Modal: Profile, Cross-Device Sync & Private Backup -->
 <div class="modal-backdrop" id="nickModalBackdrop">
-  <div class="modal" style="max-width:410px;">
+  <div class="modal" style="max-width:480px;">
     <div class="modal-header">
-      <div class="modal-title">👤 Профиль и секретные точки</div>
+      <div class="modal-title">👤 Профиль и синхронизация</div>
       <button class="btn btn-icon btn-sm" id="closeNickModalBtn">✕</button>
     </div>
     <div class="modal-body">
@@ -1678,10 +1849,66 @@
         <input class="input" id="nickInput" maxlength="28" placeholder="Например: Валера СПб" />
       </div>
 
+      <!-- Cross-Device Sync Card -->
+      <div class="sync-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <div class="section-title" style="margin-bottom:0;">📱 Доступ с разных устройств</div>
+          <span style="font-size:11px;color:#7dd3fc;font-weight:600;">Ваших точек: <span id="syncMySpotsCount">0</span></span>
+        </div>
+        <div style="font-size:11.5px;color:var(--muted);line-height:1.45;">
+          Откройте свою секретную ссылку на телефоне или вставьте код профиля — все ваши <b>общие</b> и <b>приватные</b> точки будут доступны для просмотра и редактирования на обоих устройствах.
+        </div>
+
+        <div class="sync-status-line syncing" id="syncStatusLine">⏳ Проверка облачного сейфа...</div>
+
+        <div class="sync-rules-box" id="syncRulesBox">
+          <div>⚠️ <b>Общие точки уже синхронизируются по коду!</b> Чтобы приватные точки тоже автоматически переносились через зашифрованное облако, добавьте в <b>Firebase → Realtime Database → Rules</b> узел <code>private_vaults</code>:</div>
+          <pre class="sync-rules-pre" id="syncRulesPre">"private_vaults": {
+  ".read": true,
+  "$vaultId": {
+    ".write": true
+  }
+}</pre>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-xs" id="copyFirebaseRuleBtn">📋 Скопировать правило</button>
+            <button type="button" class="btn btn-xs" id="retryVaultSyncBtn">🔄 Проверить снова</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Ваш секретный ключ профиля (никому не передавайте)</label>
+          <div style="display:flex;gap:6px;">
+            <input class="input sync-code-input" id="syncCodeDisplay" type="password" readonly />
+            <button type="button" class="btn btn-sm" id="toggleSyncCodeVisBtn" title="Показать / скрыть код">👁️</button>
+          </div>
+        </div>
+
+        <div class="sync-actions-row">
+          <button type="button" class="btn btn-primary btn-sm" id="copySyncLinkBtn">🔗 Ссылка для 2-го устройства</button>
+          <button type="button" class="btn btn-sm" id="copySyncCodeBtn">📋 Копировать код</button>
+          <button type="button" class="btn btn-sm" id="syncNowBtn">🔄 Синхр.</button>
+        </div>
+
+        <div class="sync-divider"></div>
+
+        <div class="field">
+          <label>Подключить профиль с другого устройства</label>
+          <div style="display:flex;gap:6px;">
+            <input class="input sync-code-input" id="syncImportInput" placeholder="Вставьте код RYB1-... или ссылку синхронизации" />
+            <button type="button" class="btn btn-sm" id="applySyncCodeBtn" style="border-color:#38bdf8;color:#bae6fd;">Подключить</button>
+          </div>
+          <label class="sync-check-row" style="margin-top:3px;">
+            <input type="checkbox" id="syncMergeLocalChk" checked />
+            <span>Объединить локальные приватные точки этого устройства с новым профилем</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Manual Private Backup Card -->
       <div class="section-card" style="border-color:rgba(139, 92, 246, 0.4);">
-        <div class="section-title" style="margin-bottom:6px;">🔒 Приватные точки (<span id="nickPrivateCount">0</span>)</div>
+        <div class="section-title" style="margin-bottom:6px;">🔒 Приватные точки (<span id="nickPrivateCount">0</span>) — ручной бэкап</div>
         <div style="font-size:11.5px;color:var(--muted);line-height:1.45;margin-bottom:10px;">
-          Секретные точки хранятся только в этом браузере. Сохраняйте бэкап, чтобы не потерять их при очистке кэша или переносе на телефон.
+          Секретные точки шифруются прямо в браузере (AES-256) перед отправкой в облако. Дополнительно вы всегда можете сохранить их в JSON-файл.
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button type="button" class="btn btn-sm" id="exportPrivateBtn">⬇ Скачать секретные</button>
@@ -1694,7 +1921,33 @@
     </div>
     <div class="modal-footer">
       <button class="btn" id="cancelNickModalBtn">Отмена</button>
-      <button class="btn btn-primary" id="saveNickBtn">Сохранить</button>
+      <button class="btn btn-primary" id="saveNickBtn">Сохранить ник</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Confirm Incoming Sync Link (#sync=...) -->
+<div class="modal-backdrop" id="syncLinkConfirmBackdrop">
+  <div class="modal" style="max-width:420px;">
+    <div class="modal-header">
+      <div class="modal-title">📱 Подключение профиля</div>
+      <button class="btn btn-icon btn-sm" id="closeSyncConfirmBtn">✕</button>
+    </div>
+    <div class="modal-body">
+      <div style="font-size:13px;line-height:1.5;color:#e2e8f0;" id="syncConfirmText">
+        Подключить профиль рыбака с другого устройства?
+      </div>
+      <div style="font-size:12px;color:var(--muted);line-height:1.45;">
+        После подключения вы сможете просматривать, редактировать и удалять свои общие и приватные точки на этом устройстве.
+      </div>
+      <label class="sync-check-row">
+        <input type="checkbox" id="syncConfirmMergeChk" checked />
+        <span>Сохранить и объединить приватные точки, уже созданные на этом устройстве</span>
+      </label>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" id="cancelSyncConfirmBtn">Отмена</button>
+      <button class="btn btn-primary" id="confirmSyncLinkBtn">🔗 Подключить</button>
     </div>
   </div>
 </div>
@@ -1733,30 +1986,52 @@
       <div class="admin-banner">
         <div>
           <div style="font-weight:700;font-size:13.5px;color:#ede9fe;">Режим администратора активен</div>
-          <div style="font-size:11.5px;color:#c4b5fd;margin-top:2px;">Доступны слой «Спутник», редактирование и удаление любых точек и выездов.</div>
+          <div style="font-size:11.5px;color:#c4b5fd;margin-top:2px;">Доступны слой «Спутник», просмотр чужих скрытых точек и полное управление базой.</div>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button class="btn btn-admin btn-sm" id="adminToggleSatBtn">🛰 Включить Спутник</button>
+          <button class="btn btn-sm" id="adminToggleForeignPrivBtn" style="border-color:rgba(236,72,153,0.55);color:#fbcfe8;">🕵️ Чужие скрытые: ВКЛ</button>
           <button class="btn btn-danger btn-sm" id="adminLogoutBtn">Выйти</button>
         </div>
       </div>
 
-      <div class="stats-grid" id="adminStatsGrid"></div>
+      <div class="sync-rules-box" id="adminVaultRulesBox">
+        <div>⚠️ <b>Чтобы админ мог видеть чужие скрытые точки</b>, в <b>Firebase → Realtime Database → Rules</b> должно стоять <code>".read": true</code> прямо на узле <code>private_vaults</code>:</div>
+        <pre class="sync-rules-pre" id="adminVaultRulesPre">"private_vaults": {
+  ".read": true,
+  "$vaultId": {
+    ".write": true
+  }
+}</pre>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-xs" id="copyAdminVaultRuleBtn">📋 Скопировать правило</button>
+          <button type="button" class="btn btn-xs" id="retryAdminVaultBtn">🔄 Проверить снова</button>
+        </div>
+      </div>
+
+      <div class="stats-grid-4" id="adminStatsGrid"></div>
 
       <div class="section-card">
         <div class="section-title">⚙️ Инструменты базы данных</div>
         <div style="display:flex; flex-wrap:wrap; gap:8px;">
-          <button class="btn btn-sm" id="adminExportBtn">⬇ Скачать бэкап JSON</button>
+          <button class="btn btn-sm" id="adminExportBtn">⬇ Скачать общую базу</button>
+          <button class="btn btn-sm" id="adminExportForeignBtn" style="border-color:rgba(236,72,153,0.45);color:#fbcfe8;">⬇ Чужие скрытые JSON</button>
+          <button class="btn btn-sm" id="adminRefreshForeignBtn">🔄 Обновить скрытые</button>
           <label class="btn btn-sm" style="cursor:pointer;">
             ⬆ Импорт JSON в базу
             <input type="file" id="adminImportInput" accept=".json" style="display:none;" />
           </label>
-          <button class="btn btn-danger btn-sm" id="adminClearAllBtn">🔥 Удалить ВСЕ точки</button>
+          <button class="btn btn-danger btn-sm" id="adminClearAllBtn">🔥 Удалить ВСЕ общие</button>
         </div>
       </div>
 
       <div class="field">
-        <label>Модерация всех точек на карте</label>
+        <label>Просмотр и модерация точек</label>
+        <div class="rating-pills" id="adminTabRow" style="margin-bottom:4px;">
+          <button type="button" class="pill active" data-adm-tab="all">Все (<span id="admTabAllCnt">0</span>)</button>
+          <button type="button" class="pill" data-adm-tab="public">🌍 Общие (<span id="admTabPublicCnt">0</span>)</button>
+          <button type="button" class="pill foreign-priv-pill" data-adm-tab="foreign">🕵️ Чужие скрытые (<span id="admTabForeignCnt">0</span>)</button>
+        </div>
         <input class="input" id="adminSearchInput" type="text" placeholder="Фильтр по названию, автору или водоему..." />
       </div>
 
@@ -1777,9 +2052,12 @@
   const SPOTS_ENDPOINT = DB_URL + "/spots.json";
   const LOCAL_CACHE_KEY = "rybalka_spb_cache_v3";
   const PRIVATE_SPOTS_KEY = "rybalka_spb_private_spots_v1";
+  const PRIVATE_DELETED_KEY = "rybalka_spb_private_deleted_v1";
   const NICK_STORAGE_KEY = "rybalka_spb_nick_v3";
   const UID_STORAGE_KEY = "rybalka_spb_uid_v1";
+  const SYNC_SECRET_KEY = "rybalka_spb_sync_secret_v1";
   const ADMIN_STORAGE_KEY = "rybalka_spb_adm_v1";
+  const ADMIN_SHOW_PRIV_KEY = "rybalka_spb_adm_show_priv_v1";
   const LAST_SPOT_TS_KEY = "rybalka_spb_last_spot_ts";
   const LAST_TRIP_TS_KEY = "rybalka_spb_last_trip_ts";
   const WEATHER_CACHE_KEY = "rybalka_spb_weather_v1";
@@ -1816,10 +2094,28 @@
     return h1.toString(16).padStart(8, "0") + h2.toString(16).padStart(8, "0");
   }
 
+  function generateRandomSecret(byteLen = 16) {
+    const arr = new Uint8Array(byteLen);
+    if (window.crypto && crypto.getRandomValues) {
+      crypto.getRandomValues(arr);
+    } else {
+      for (let i = 0; i < byteLen; i++) arr[i] = Math.floor(Math.random() * 256);
+    }
+    let bin = "";
+    for (let i = 0; i < arr.length; i++) bin += String.fromCharCode(arr[i]);
+    return btoa(bin).split("+").join("-").split("/").join("_").replace(/=+$/, "");
+  }
+
   let myUserId = localStorage.getItem(UID_STORAGE_KEY);
   if (!myUserId) {
     myUserId = "u_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 10);
     try { localStorage.setItem(UID_STORAGE_KEY, myUserId); } catch (_) {}
+  }
+
+  let syncSecret = localStorage.getItem(SYNC_SECRET_KEY);
+  if (!syncSecret || syncSecret.length < 12) {
+    syncSecret = generateRandomSecret(16);
+    try { localStorage.setItem(SYNC_SECRET_KEY, syncSecret); } catch (_) {}
   }
 
   let isAdmin = localStorage.getItem(ADMIN_STORAGE_KEY) === ADMIN_PASS_HASH;
@@ -1860,7 +2156,12 @@
   // === State ===
   let publicSpots = [];
   let privateSpots = [];
+  let foreignPrivateSpots = [];
   let spots = [];
+  let showForeignPrivateOnMap = localStorage.getItem(ADMIN_SHOW_PRIV_KEY) !== "0";
+  let adminPanelTab = "all";
+  let adminVaultStatus = "idle";
+  let adminVaultFetchInFlight = false;
   let activeTab = "spots";
   let addMode = false;
   let editingSpotId = null;
@@ -1883,6 +2184,12 @@
   let lastWeatherData = null;
   let spotModalWeather = null;
   let tripModalWeather = null;
+  let deletedPrivateIds = {};
+  let vaultSyncInFlight = false;
+  let vaultSyncPendingPush = false;
+  let vaultSyncState = "idle";
+  let vaultLastSyncedTs = 0;
+  let pendingIncomingSync = null;
   let userNick = localStorage.getItem(NICK_STORAGE_KEY) || "Рыбак";
   let eventSource = null;
   let reconnectTimer = null;
@@ -1901,11 +2208,13 @@
   const $ = (id) => document.getElementById(id);
 
   function isMySpot(spot) {
-    return Boolean(spot && (spot.isPrivate || (spot.ownerId && spot.ownerId === myUserId)));
+    if (!spot || spot.isForeignPrivate) return false;
+    return Boolean(spot.isPrivate || (spot.ownerId && spot.ownerId === myUserId));
   }
 
   function canManageSpot(spot) {
-    return Boolean((spot && spot.isPrivate) || isAdmin || isMySpot(spot));
+    if (!spot || spot.isForeignPrivate) return false;
+    return Boolean(spot.isPrivate || isAdmin || isMySpot(spot));
   }
 
   function isMyTrip(trip) {
@@ -1913,7 +2222,12 @@
   }
 
   function canDeleteTrip(trip, spot = null) {
+    if (spot && spot.isForeignPrivate) return false;
     return Boolean((spot && spot.isPrivate) || isAdmin || isMyTrip(trip));
+  }
+
+  function findAnySpotById(spotId) {
+    return spots.find((s) => s.id === spotId) || foreignPrivateSpots.find((s) => s.id === spotId) || null;
   }
 
   function normalizeLng(lng) {
@@ -2062,7 +2376,8 @@
       fishCount: totalCatch,
       weight: Math.round(totalWeight * 100) / 100,
       trips,
-      createdAt: Number(raw.createdAt) || Date.now()
+      createdAt: Number(raw.createdAt) || Date.now(),
+      updatedAt: Number(raw.updatedAt) || Number(raw.createdAt) || Date.now()
     };
   }
 
@@ -3341,18 +3656,73 @@
     btn.textContent = activeLayerKey === "sat" ? "🗺 Вернуть схему" : "🛰 Включить Спутник";
   }
 
+  function updateForeignPrivateToggleUI() {
+    const mapBtn = $("toggleForeignPrivateBtn");
+    const panelBtn = $("adminToggleForeignPrivBtn");
+    const cnt = foreignPrivateSpots.length;
+    if ($("mapForeignPrivCount")) $("mapForeignPrivCount").textContent = cnt;
+    if (mapBtn) {
+      mapBtn.style.display = isAdmin ? "inline-flex" : "none";
+      mapBtn.classList.toggle("active", isAdmin && showForeignPrivateOnMap);
+    }
+    if (panelBtn) {
+      panelBtn.textContent = showForeignPrivateOnMap
+        ? `🕵️ Скрытые на карте: ВКЛ (${cnt})`
+        : `🕵️ Скрытые на карте: ВЫКЛ (${cnt})`;
+    }
+  }
+
+  function toggleForeignPrivateVisibility() {
+    if (!isAdmin) return;
+    showForeignPrivateOnMap = !showForeignPrivateOnMap;
+    try { localStorage.setItem(ADMIN_SHOW_PRIV_KEY, showForeignPrivateOnMap ? "1" : "0"); } catch (_) {}
+    rebuildMergedSpots();
+    updateForeignPrivateToggleUI();
+    renderAll();
+    if (showForeignPrivateOnMap) {
+      fetchForeignPrivateSpots(false);
+      showToast(`🕵️ Показ чужих скрытых точек включен (${foreignPrivateSpots.length})`);
+    } else {
+      if (scopeFilter === "foreign_private") {
+        scopeFilter = "all";
+        $("scopeFilterRow").querySelectorAll(".pill").forEach((p) => p.classList.toggle("active", p.getAttribute("data-scope") === "all"));
+        renderAll();
+      }
+      showToast("Чужие скрытые точки убраны с карты");
+    }
+  }
+
   function applyAdminUI() {
     $("adminPanelBtn").style.display = isAdmin ? "inline-flex" : "none";
     $("layerSatBtn").style.display = isAdmin ? "inline-flex" : "none";
+    if ($("foreignPrivateScopePill")) $("foreignPrivateScopePill").style.display = isAdmin ? "inline-flex" : "none";
+    if ($("foreignPrivateReportPill")) $("foreignPrivateReportPill").style.display = isAdmin ? "inline-flex" : "none";
+
     if (!isAdmin) {
       if (activeLayerKey === "sat") switchBaseLayer("clean");
       removeAdminSatLayer();
+      foreignPrivateSpots = [];
+      adminVaultStatus = "idle";
+      if (scopeFilter === "foreign_private") {
+        scopeFilter = "all";
+        $("scopeFilterRow").querySelectorAll(".pill").forEach((p) => p.classList.toggle("active", p.getAttribute("data-scope") === "all"));
+      }
+      if (reportFilter === "foreign_private") {
+        reportFilter = "all";
+        $("reportsFilterRow").querySelectorAll(".pill").forEach((p) => p.classList.toggle("active", p.getAttribute("data-report-filter") === "all"));
+      }
+      rebuildMergedSpots();
+    } else {
+      rebuildMergedSpots();
+      fetchForeignPrivateSpots(false);
     }
     updateAdminSatToggleLabel();
+    updateForeignPrivateToggleUI();
     renderAll();
     if (activeDetailSpotId) {
-      const cur = spots.find(s => s.id === activeDetailSpotId);
-      if (cur) renderDetailModal(cur);
+      const cur = findAnySpotById(activeDetailSpotId);
+      if (cur && (!cur.isForeignPrivate || isAdmin)) renderDetailModal(cur);
+      else closeDetailModal();
     }
     if ($("adminPanelBackdrop").classList.contains("open")) {
       if (isAdmin) renderAdminPanel();
@@ -3423,6 +3793,7 @@
     }
     renderAdminPanel();
     $("adminPanelBackdrop").classList.add("open");
+    fetchForeignPrivateSpots(false);
   }
 
   function closeAdminPanel() {
@@ -3452,18 +3823,69 @@
     showToast("Вы вышли из админ-панели");
   });
 
+  $("toggleForeignPrivateBtn").addEventListener("click", toggleForeignPrivateVisibility);
+  $("adminToggleForeignPrivBtn").addEventListener("click", toggleForeignPrivateVisibility);
+  $("adminRefreshForeignBtn").addEventListener("click", () => fetchForeignPrivateSpots(true));
+  $("retryAdminVaultBtn").addEventListener("click", () => fetchForeignPrivateSpots(true));
+  $("copyAdminVaultRuleBtn").addEventListener("click", () => {
+    const txt = $("adminVaultRulesPre").textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(() => showToast("📋 Правило private_vaults скопировано!")).catch(() => prompt("Скопируйте вручную:", txt));
+    } else {
+      prompt("Скопируйте вручную:", txt);
+    }
+  });
+  $("adminExportForeignBtn").addEventListener("click", () => {
+    if (!isAdmin) return;
+    if (!foreignPrivateSpots.length) {
+      showToast("Чужих скрытых точек пока не найдено", true);
+      return;
+    }
+    const blob = new Blob([JSON.stringify(foreignPrivateSpots, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `rybalka_spb_foreign_private_${todayStr()}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast(`Скачано чужих скрытых точек: ${foreignPrivateSpots.length}`);
+  });
+
+  $("adminTabRow").querySelectorAll(".pill").forEach((pill) => {
+    pill.addEventListener("click", () => {
+      $("adminTabRow").querySelectorAll(".pill").forEach((p) => p.classList.remove("active"));
+      pill.classList.add("active");
+      adminPanelTab = pill.getAttribute("data-adm-tab") || "all";
+      if (isAdmin) renderAdminPanel();
+    });
+  });
+
   function renderAdminPanel() {
-    const uniqueAuthors = new Set(publicSpots.map(s => s.author)).size;
-    const totalTrips = publicSpots.reduce((sum, s) => sum + s.trips.length, 0);
+    updateForeignPrivateToggleUI();
+    if ($("adminVaultRulesBox")) {
+      $("adminVaultRulesBox").classList.toggle("visible", adminVaultStatus === "rules_needed");
+    }
+
+    const combinedForStats = [...publicSpots, ...foreignPrivateSpots];
+    const uniqueAuthors = new Set(combinedForStats.map(s => s.author)).size;
+    const totalTrips = combinedForStats.reduce((sum, s) => sum + s.trips.length, 0);
+
+    $("admTabPublicCnt").textContent = publicSpots.length;
+    $("admTabForeignCnt").textContent = foreignPrivateSpots.length;
+    $("admTabAllCnt").textContent = publicSpots.length + foreignPrivateSpots.length;
 
     $("adminStatsGrid").innerHTML = `
       <div class="stat-box">
         <div class="stat-val">${publicSpots.length}</div>
         <div class="stat-lbl">Общих точек</div>
       </div>
+      <div class="stat-box" style="border-color:rgba(236,72,153,0.45);">
+        <div class="stat-val" style="color:#f472b6;">${foreignPrivateSpots.length}</div>
+        <div class="stat-lbl">Чужих скрытых</div>
+      </div>
       <div class="stat-box">
         <div class="stat-val">${totalTrips}</div>
-        <div class="stat-lbl">Записей выездов</div>
+        <div class="stat-lbl">Выездов</div>
       </div>
       <div class="stat-box">
         <div class="stat-val">${uniqueAuthors}</div>
@@ -3471,38 +3893,62 @@
       </div>
     `;
 
+    let sourceList;
+    if (adminPanelTab === "public") sourceList = publicSpots;
+    else if (adminPanelTab === "foreign") sourceList = foreignPrivateSpots;
+    else sourceList = [...foreignPrivateSpots, ...publicSpots].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
     const q = $("adminSearchInput").value.trim().toLowerCase();
-    const list = publicSpots.filter(s => {
+    const list = sourceList.filter(s => {
       if (!q) return true;
-      return `${s.name} ${s.water} ${s.author} ${s.notes}`.toLowerCase().includes(q);
+      return `${s.name} ${s.water} ${s.author} ${s.notes} ${(s.fish || []).join(" ")}`.toLowerCase().includes(q);
     });
 
     const container = $("adminSpotsList");
     if (!list.length) {
-      container.innerHTML = `<div style="font-size:12.5px;color:var(--muted);text-align:center;padding:16px;">Точек не найдено.</div>`;
+      let emptyMsg = "Точек не найдено.";
+      if (adminPanelTab === "foreign" && !foreignPrivateSpots.length) {
+        emptyMsg = adminVaultStatus === "rules_needed"
+          ? "Доступ к узлу private_vaults закрыт правилами Firebase (см. подсказку выше)."
+          : "Чужих скрытых точек пока нет в облаке (или они ещё не синхронизировались).";
+      }
+      container.innerHTML = `<div style="font-size:12.5px;color:var(--muted);text-align:center;padding:16px;">${emptyMsg}</div>`;
       return;
     }
 
-    container.innerHTML = list.map((s) => `
-      <div class="admin-spot-row">
+    container.innerHTML = list.map((s) => {
+      const isForeign = Boolean(s.isForeignPrivate);
+      return `
+      <div class="admin-spot-row${isForeign ? " foreign-row" : ""}">
         <div class="admin-spot-info">
-          <div style="font-size:13.5px;font-weight:700;">${escapeHtml(s.name)} <span style="color:#fbbf24;">${formatRatingText(s.ratingAvg)}★ (${s.ratingCount})</span></div>
+          <div style="font-size:13.5px;font-weight:700;">
+            ${isForeign ? `<span style="color:#f472b6;">🕵️ Скрытая:</span> ` : ""}${escapeHtml(s.name)}
+            <span style="color:#fbbf24;">${formatRatingText(s.ratingAvg)}★ (${s.ratingCount})</span>
+          </div>
           <div style="font-size:11.5px;color:var(--muted);margin-top:2px;">
             💧 ${escapeHtml(s.water)} • 👤 ${escapeHtml(s.author)} • 🐟 ${s.fishCount} шт. • выездов: ${s.trips.length}
           </div>
         </div>
         <div class="admin-spot-actions">
           <button class="btn btn-xs" data-adm-goto="${escapeHtml(s.id)}" title="Показать на карте">📍</button>
-          <button class="btn btn-xs" data-adm-edit="${escapeHtml(s.id)}" title="Редактировать">✏</button>
-          <button class="btn btn-danger btn-xs" data-adm-del="${escapeHtml(s.id)}" title="Удалить">🗑</button>
+          ${!isForeign ? `<button class="btn btn-xs" data-adm-edit="${escapeHtml(s.id)}" title="Редактировать">✏</button>` : ""}
+          ${!isForeign ? `<button class="btn btn-danger btn-xs" data-adm-del="${escapeHtml(s.id)}" title="Удалить">🗑</button>` : ""}
         </div>
       </div>
-    `).join("");
+    `;
+    }).join("");
 
     container.querySelectorAll("[data-adm-goto]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const spot = spots.find(x => x.id === btn.getAttribute("data-adm-goto"));
+        const spot = findAnySpotById(btn.getAttribute("data-adm-goto"));
         if (!spot) return;
+        if (spot.isForeignPrivate && !showForeignPrivateOnMap) {
+          showForeignPrivateOnMap = true;
+          try { localStorage.setItem(ADMIN_SHOW_PRIV_KEY, "1"); } catch (_) {}
+          rebuildMergedSpots();
+          updateForeignPrivateToggleUI();
+          renderAll();
+        }
         closeAdminPanel();
         map.flyTo({ center: [spot.lng, spot.lat], zoom: 15, duration: 700 });
         openDetailModal(spot.id);
@@ -3512,7 +3958,7 @@
     container.querySelectorAll("[data-adm-edit]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const spot = spots.find(x => x.id === btn.getAttribute("data-adm-edit"));
-        if (!spot) return;
+        if (!spot || spot.isForeignPrivate) return;
         closeAdminPanel();
         openSpotModal(null, spot);
       });
@@ -3521,7 +3967,7 @@
     container.querySelectorAll("[data-adm-del]").forEach((btn) => {
       btn.addEventListener("click", async () => {
         const spot = spots.find(x => x.id === btn.getAttribute("data-adm-del"));
-        if (!spot) return;
+        if (!spot || spot.isForeignPrivate) return;
         if (!confirm(`Удалить точку «${spot.name}» (автор: ${spot.author}) с общей карты?`)) return;
         try {
           await deleteSpotFromDb(spot.id);
@@ -3564,21 +4010,310 @@
     }
   });
 
-  // === Private Spots Storage (Local Only — Never Sent to Firebase) ===
+  // === Private Spots Storage + End-to-End Encrypted Cross-Device Cloud Sync ===
+  const TOMBSTONE_TTL_MS = 90 * 24 * 60 * 60 * 1000;
+
+  function utf8ToBase64Url(str) {
+    const bytes = new TextEncoder().encode(String(str));
+    let bin = "";
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).split("+").join("-").split("/").join("_").replace(/=+$/, "");
+  }
+
+  function base64UrlToUtf8(b64url) {
+    let b64 = String(b64url || "").split("-").join("+").split("_").join("/");
+    while (b64.length % 4) b64 += "=";
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+
+  function bytesToBase64(bytes) {
+    let bin = "";
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+
+  function base64ToBytes(b64) {
+    const bin = atob(String(b64 || ""));
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return bytes;
+  }
+
+  function getSyncCode() {
+    const payload = { u: myUserId, k: syncSecret, n: userNick.slice(0, LIMITS.MAX_NICK_LEN) };
+    return "RYB1-" + utf8ToBase64Url(JSON.stringify(payload));
+  }
+
+  function buildSyncUrl() {
+    const base = window.location.href.split("#")[0];
+    return `${base}#sync=${encodeURIComponent(getSyncCode())}`;
+  }
+
+  const SYNC_HASH_RE = new RegExp("[#&?]sync=([^&\\s]+)", "i");
+  const SYNC_CODE_RE = new RegExp("RYB1-[A-Za-z0-9_-]+");
+  const SYNC_UID_RE = new RegExp("^[a-zA-Z0-9_-]+$");
+
+  function parseSyncInput(rawInput) {
+    let text = String(rawInput || "").trim();
+    if (!text) return null;
+    const hashMatch = text.match(SYNC_HASH_RE);
+    if (hashMatch && hashMatch[1]) {
+      try { text = decodeURIComponent(hashMatch[1]); } catch (_) { text = hashMatch[1]; }
+    }
+    const codeMatch = text.match(SYNC_CODE_RE);
+    if (!codeMatch) return null;
+    try {
+      const jsonStr = base64UrlToUtf8(codeMatch[0].slice(5));
+      const obj = JSON.parse(jsonStr);
+      if (!obj || typeof obj.u !== "string" || typeof obj.k !== "string") return null;
+      const uid = obj.u.trim();
+      const key = obj.k.trim();
+      if (uid.length < 4 || uid.length > 80 || key.length < 12 || key.length > 120) return null;
+      if (!SYNC_UID_RE.test(uid)) return null;
+      const nick = typeof obj.n === "string" ? obj.n.trim().slice(0, LIMITS.MAX_NICK_LEN) : "";
+      return { uid, key, nick };
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function hasWebCrypto() {
+    return Boolean(window.crypto && crypto.subtle && typeof crypto.subtle.digest === "function");
+  }
+
+  async function sha256Bytes(text) {
+    const data = new TextEncoder().encode(String(text));
+    const buf = await crypto.subtle.digest("SHA-256", data);
+    return new Uint8Array(buf);
+  }
+
+  async function deriveVaultId(uid, secret) {
+    const bytes = await sha256Bytes(`rybalka_spb_vault_id_v1::${uid}::${secret}`);
+    let hex = "";
+    for (let i = 0; i < 16; i++) hex += bytes[i].toString(16).padStart(2, "0");
+    return "v_" + hex;
+  }
+
+  async function deriveVaultAesKey(uid, secret) {
+    const keyMaterial = await sha256Bytes(`rybalka_spb_aes_key_v1::${secret}::${uid}`);
+    return await crypto.subtle.importKey("raw", keyMaterial, { name: "AES-GCM" }, false, ["encrypt", "decrypt"]);
+  }
+
+  async function encryptVaultPayload(plainObj, uid, secret) {
+    const aesKey = await deriveVaultAesKey(uid, secret);
+    const iv = new Uint8Array(12);
+    crypto.getRandomValues(iv);
+    const encoded = new TextEncoder().encode(JSON.stringify(plainObj));
+    const cipherBuf = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, aesKey, encoded);
+    return {
+      v: 1,
+      alg: "AES-GCM",
+      iv: bytesToBase64(iv),
+      ct: bytesToBase64(new Uint8Array(cipherBuf)),
+      updatedAt: Date.now()
+    };
+  }
+
+  async function decryptVaultPayload(encObj, uid, secret) {
+    if (!encObj || encObj.alg !== "AES-GCM" || !encObj.iv || !encObj.ct) return null;
+    const aesKey = await deriveVaultAesKey(uid, secret);
+    const iv = base64ToBytes(encObj.iv);
+    const ct = base64ToBytes(encObj.ct);
+    const plainBuf = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, aesKey, ct);
+    const jsonStr = new TextDecoder().decode(plainBuf);
+    return JSON.parse(jsonStr);
+  }
+
+  async function deriveAdminVaultAesKey() {
+    const keyMaterial = await sha256Bytes(`rybalka_spb_adm_vault_v1::${ADMIN_PASS_HASH}::78`);
+    return await crypto.subtle.importKey("raw", keyMaterial, { name: "AES-GCM" }, false, ["encrypt", "decrypt"]);
+  }
+
+  async function encryptForAdmin(plainObj) {
+    const aesKey = await deriveAdminVaultAesKey();
+    const iv = new Uint8Array(12);
+    crypto.getRandomValues(iv);
+    const encoded = new TextEncoder().encode(JSON.stringify(plainObj));
+    const cipherBuf = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, aesKey, encoded);
+    return {
+      v: 1,
+      alg: "AES-GCM",
+      iv: bytesToBase64(iv),
+      ct: bytesToBase64(new Uint8Array(cipherBuf))
+    };
+  }
+
+  async function decryptForAdmin(admObj) {
+    if (!admObj || admObj.alg !== "AES-GCM" || !admObj.iv || !admObj.ct) return null;
+    const aesKey = await deriveAdminVaultAesKey();
+    const iv = base64ToBytes(admObj.iv);
+    const ct = base64ToBytes(admObj.ct);
+    const plainBuf = await crypto.subtle.decrypt({ name: "AES-GCM", iv }, aesKey, ct);
+    const jsonStr = new TextDecoder().decode(plainBuf);
+    return JSON.parse(jsonStr);
+  }
+
+  async function fetchForeignPrivateSpots(showFeedback = false) {
+    if (!isAdmin) {
+      foreignPrivateSpots = [];
+      adminVaultStatus = "idle";
+      return false;
+    }
+    if (!hasWebCrypto()) {
+      adminVaultStatus = "error";
+      if (showFeedback) showToast("Просмотр зашифрованных скрытых точек доступен по HTTPS", true);
+      return false;
+    }
+    if (adminVaultFetchInFlight) return false;
+    adminVaultFetchInFlight = true;
+
+    try {
+      const res = await fetch(`${DB_URL}/private_vaults.json`, { cache: "no-store" });
+      if (res.status === 401 || res.status === 403) {
+        adminVaultStatus = "rules_needed";
+        foreignPrivateSpots = [];
+        rebuildMergedSpots();
+        updateForeignPrivateToggleUI();
+        renderAll();
+        if ($("adminPanelBackdrop").classList.contains("open")) renderAdminPanel();
+        if (showFeedback) showToast("Откройте .read на узле private_vaults в Firebase (подсказка в Админ-панели)", true);
+        return false;
+      }
+      if (!res.ok) throw new Error("HTTP " + res.status);
+
+      const allVaults = await res.json();
+      const myVaultId = await deriveVaultId(myUserId, syncSecret);
+      const myPrivateIdSet = new Set(privateSpots.map((s) => s.id));
+      const collected = [];
+      const seenSpotIds = new Set();
+
+      if (allVaults && typeof allVaults === "object") {
+        for (const [vaultId, vaultData] of Object.entries(allVaults)) {
+          if (!vaultData || vaultId === myVaultId) continue;
+          if (!vaultData.adm || !vaultData.adm.ct) continue;
+          try {
+            const plain = await decryptForAdmin(vaultData.adm);
+            if (!plain || !Array.isArray(plain.spots)) continue;
+            if (plain.ownerId && plain.ownerId === myUserId) continue;
+            const ownerNick = String(plain.nick || "Рыбак").slice(0, LIMITS.MAX_NICK_LEN);
+            for (const raw of plain.spots) {
+              const norm = normalizeSpot(raw?.id || genId("fpriv"), { ...raw, isPrivate: true });
+              if (!norm) continue;
+              if (myPrivateIdSet.has(norm.id) || seenSpotIds.has(norm.id)) continue;
+              if (norm.ownerId && norm.ownerId === myUserId) continue;
+              seenSpotIds.add(norm.id);
+              collected.push({
+                ...norm,
+                isPrivate: true,
+                isForeignPrivate: true,
+                author: norm.author || ownerNick,
+                vaultId
+              });
+            }
+          } catch (decErr) {
+            console.warn("Skip unreadable admin vault:", vaultId, decErr);
+          }
+        }
+      }
+
+      collected.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      foreignPrivateSpots = collected;
+      adminVaultStatus = "ok";
+      rebuildMergedSpots();
+      updateForeignPrivateToggleUI();
+      renderAll();
+      if ($("adminPanelBackdrop").classList.contains("open")) renderAdminPanel();
+      if (activeDetailSpotId) {
+        const cur = findAnySpotById(activeDetailSpotId);
+        if (cur) renderDetailModal(cur);
+      }
+      if (showFeedback) showToast(`🕵️ Загружено чужих скрытых точек: ${collected.length}`);
+      return true;
+    } catch (err) {
+      console.error("Fetch foreign private spots failed:", err);
+      adminVaultStatus = "error";
+      if (showFeedback) showToast("Ошибка загрузки чужих скрытых точек", true);
+      return false;
+    } finally {
+      adminVaultFetchInFlight = false;
+    }
+  }
+
+  function updateSyncStatusUI() {
+    const line = $("syncStatusLine");
+    const rulesBox = $("syncRulesBox");
+    if (!line || !rulesBox) return;
+
+    rulesBox.classList.remove("visible");
+    if (vaultSyncState === "syncing") {
+      line.className = "sync-status-line syncing";
+      line.textContent = "⏳ Синхронизация зашифрованного сейфа...";
+    } else if (vaultSyncState === "synced") {
+      line.className = "sync-status-line";
+      const timeTxt = vaultLastSyncedTs ? ` (${formatTimeHm(vaultLastSyncedTs)})` : "";
+      line.textContent = `☁️ Облако активно${timeTxt} • общие и приватные точки синхронизируются`;
+    } else if (vaultSyncState === "rules_needed") {
+      line.className = "sync-status-line warn";
+      line.textContent = "⚠️ Общие точки синхронизируются • для облака приватных откройте private_vaults";
+      rulesBox.classList.add("visible");
+    } else if (vaultSyncState === "no_https") {
+      line.className = "sync-status-line warn";
+      line.textContent = "⚠️ Шифрование облака доступно только по HTTPS (на сайте GitHub Pages)";
+    } else if (vaultSyncState === "error") {
+      line.className = "sync-status-line warn";
+      line.textContent = "⚠️ Нет связи с облаком • приватные точки сохранены локально";
+    } else {
+      line.className = "sync-status-line syncing";
+      line.textContent = "☁️ Готово к синхронизации";
+    }
+  }
+
   function rebuildMergedSpots() {
-    const privMap = new Map();
-    privateSpots.forEach((s) => privMap.set(s.id, { ...s, isPrivate: true }));
-    const merged = [...privMap.values()];
-    publicSpots.forEach((s) => {
-      if (!privMap.has(s.id)) merged.push({ ...s, isPrivate: false });
+    const usedIds = new Set();
+    const merged = [];
+    privateSpots.forEach((s) => {
+      if (!usedIds.has(s.id)) {
+        usedIds.add(s.id);
+        merged.push({ ...s, isPrivate: true, isForeignPrivate: false });
+      }
     });
+    publicSpots.forEach((s) => {
+      if (!usedIds.has(s.id)) {
+        usedIds.add(s.id);
+        merged.push({ ...s, isPrivate: false, isForeignPrivate: false });
+      }
+    });
+    if (isAdmin && showForeignPrivateOnMap) {
+      foreignPrivateSpots.forEach((s) => {
+        if (!usedIds.has(s.id)) {
+          usedIds.add(s.id);
+          merged.push({ ...s, isPrivate: true, isForeignPrivate: true });
+        }
+      });
+    }
     merged.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
     spots = merged;
+  }
+
+  function pruneDeletedMap(mapObj) {
+    const out = {};
+    const cutoff = Date.now() - TOMBSTONE_TTL_MS;
+    if (mapObj && typeof mapObj === "object") {
+      for (const [k, ts] of Object.entries(mapObj)) {
+        const n = Number(ts);
+        if (k && Number.isFinite(n) && n > cutoff) out[k] = n;
+      }
+    }
+    return out;
   }
 
   function savePrivateSpots() {
     try {
       localStorage.setItem(PRIVATE_SPOTS_KEY, JSON.stringify(privateSpots));
+      localStorage.setItem(PRIVATE_DELETED_KEY, JSON.stringify(pruneDeletedMap(deletedPrivateIds)));
     } catch (err) {
       console.error("Failed to save private spots:", err);
       showToast("Не удалось сохранить приватную точку в браузере", true);
@@ -3599,12 +4334,25 @@
     } catch (_) {
       privateSpots = [];
     }
+    try {
+      const rawDel = localStorage.getItem(PRIVATE_DELETED_KEY);
+      if (rawDel) deletedPrivateIds = pruneDeletedMap(JSON.parse(rawDel));
+    } catch (_) {
+      deletedPrivateIds = {};
+    }
     rebuildMergedSpots();
   }
 
   function upsertPrivateSpot(spotObj) {
-    const norm = normalizeSpot(spotObj.id || genId("priv"), { ...spotObj, isPrivate: true, ownerId: myUserId });
+    const now = Date.now();
+    const norm = normalizeSpot(spotObj.id || genId("priv"), {
+      ...spotObj,
+      isPrivate: true,
+      ownerId: myUserId,
+      updatedAt: Number(spotObj.updatedAt) || now
+    });
     if (!norm) return;
+    if (deletedPrivateIds[norm.id]) delete deletedPrivateIds[norm.id];
     const idx = privateSpots.findIndex((s) => s.id === norm.id);
     if (idx >= 0) privateSpots[idx] = norm;
     else privateSpots.unshift(norm);
@@ -3614,8 +4362,213 @@
 
   function deletePrivateSpotLocal(spotId) {
     privateSpots = privateSpots.filter((s) => s.id !== spotId);
+    deletedPrivateIds[spotId] = Date.now();
     savePrivateSpots();
     rebuildMergedSpots();
+  }
+
+  function mergeVaultData(localSpots, localDeleted, remoteSpots, remoteDeleted) {
+    const mergedDeleted = pruneDeletedMap({ ...(remoteDeleted || {}), ...(localDeleted || {}) });
+    if (remoteDeleted && localDeleted) {
+      for (const k of Object.keys(mergedDeleted)) {
+        mergedDeleted[k] = Math.max(Number(remoteDeleted[k]) || 0, Number(localDeleted[k]) || 0);
+      }
+    }
+
+    const byId = new Map();
+    const consider = (rawSpot) => {
+      const norm = normalizeSpot(rawSpot?.id || genId("priv"), { ...rawSpot, isPrivate: true, ownerId: myUserId });
+      if (!norm) return;
+      const spotTs = norm.updatedAt || norm.createdAt || 0;
+      if (mergedDeleted[norm.id] && mergedDeleted[norm.id] >= spotTs) return;
+
+      const prev = byId.get(norm.id);
+      if (!prev) {
+        byId.set(norm.id, norm);
+        return;
+      }
+      const prevTs = prev.updatedAt || prev.createdAt || 0;
+      if (spotTs > prevTs) {
+        byId.set(norm.id, norm);
+      } else if (spotTs === prevTs && (norm.trips?.length || 0) > (prev.trips?.length || 0)) {
+        byId.set(norm.id, norm);
+      }
+    };
+
+    (remoteSpots || []).forEach(consider);
+    (localSpots || []).forEach(consider);
+
+    const mergedList = [...byId.values()].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    return { spots: mergedList, deleted: mergedDeleted };
+  }
+
+  function vaultFingerprint(spotsArr, delObj) {
+    const sKey = (spotsArr || [])
+      .map((s) => `${s.id}:${s.updatedAt || s.createdAt || 0}:${s.trips?.length || 0}:${s.name}`)
+      .sort()
+      .join("|");
+    const dKey = Object.entries(delObj || {})
+      .sort((a, b) => a[0].localeCompare(b[0]))
+      .map(([k, v]) => `${k}:${v}`)
+      .join("|");
+    return sKey + "###" + dKey;
+  }
+
+  async function syncPrivateVault(opts = {}) {
+    const { pushLocal = false, showFeedback = false } = opts;
+    if (!hasWebCrypto()) {
+      vaultSyncState = "no_https";
+      updateSyncStatusUI();
+      if (showFeedback) showToast("Облачное шифрование доступно на HTTPS-сайте (GitHub Pages)", true);
+      return false;
+    }
+    if (vaultSyncInFlight) {
+      if (pushLocal) vaultSyncPendingPush = true;
+      return false;
+    }
+
+    vaultSyncInFlight = true;
+    vaultSyncState = "syncing";
+    updateSyncStatusUI();
+
+    try {
+      const vaultId = await deriveVaultId(myUserId, syncSecret);
+      const vaultUrl = `${DB_URL}/private_vaults/${encodeURIComponent(vaultId)}.json`;
+
+      const res = await fetch(vaultUrl, { cache: "no-store" });
+      if (res.status === 401 || res.status === 403) {
+        vaultSyncState = "rules_needed";
+        updateSyncStatusUI();
+        if (showFeedback) showToast("Нужно добавить правило private_vaults в Firebase (подсказка в окне профиля)", true);
+        return false;
+      }
+      if (!res.ok) throw new Error("GET vault HTTP " + res.status);
+
+      const remoteEnc = await res.json();
+      let remotePlain = null;
+      if (remoteEnc && remoteEnc.ct) {
+        try {
+          remotePlain = await decryptVaultPayload(remoteEnc, myUserId, syncSecret);
+        } catch (decErr) {
+          console.warn("Vault decrypt failed:", decErr);
+        }
+      }
+
+      const remoteSpots = Array.isArray(remotePlain?.spots) ? remotePlain.spots : [];
+      const remoteDeleted = (remotePlain && typeof remotePlain.deleted === "object") ? remotePlain.deleted : {};
+      const merged = mergeVaultData(privateSpots, deletedPrivateIds, remoteSpots, remoteDeleted);
+
+      const beforeLocalFp = vaultFingerprint(privateSpots, deletedPrivateIds);
+      const remoteFp = vaultFingerprint(remoteSpots, remoteDeleted);
+      const mergedFp = vaultFingerprint(merged.spots, merged.deleted);
+
+      if (remotePlain?.nick && userNick === "Рыбак" && remotePlain.nick !== "Рыбак") {
+        userNick = String(remotePlain.nick).slice(0, LIMITS.MAX_NICK_LEN);
+        try { localStorage.setItem(NICK_STORAGE_KEY, userNick); } catch (_) {}
+        updateNickUI();
+      }
+
+      privateSpots = merged.spots;
+      deletedPrivateIds = merged.deleted;
+      savePrivateSpots();
+      rebuildMergedSpots();
+
+      const needsAdminUpgrade = Boolean(remoteEnc && !remoteEnc.adm && privateSpots.length > 0);
+      const shouldPush = pushLocal || needsAdminUpgrade || (mergedFp !== remoteFp) || (!remoteEnc && (privateSpots.length > 0 || Object.keys(deletedPrivateIds).length > 0));
+      if (shouldPush) {
+        const encrypted = await encryptVaultPayload({
+          v: 1,
+          nick: userNick,
+          spots: privateSpots,
+          deleted: deletedPrivateIds,
+          updatedAt: Date.now()
+        }, myUserId, syncSecret);
+
+        encrypted.adm = await encryptForAdmin({
+          v: 1,
+          ownerId: myUserId,
+          nick: userNick,
+          spots: privateSpots,
+          updatedAt: Date.now()
+        });
+
+        const putRes = await fetch(vaultUrl, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(encrypted)
+        });
+        if (putRes.status === 401 || putRes.status === 403) {
+          vaultSyncState = "rules_needed";
+          updateSyncStatusUI();
+          if (showFeedback) showToast("Нужно открыть запись в private_vaults в правилах Firebase", true);
+          return false;
+        }
+        if (!putRes.ok) throw new Error("PUT vault HTTP " + putRes.status);
+      }
+
+      vaultSyncState = "synced";
+      vaultLastSyncedTs = Date.now();
+      updateSyncStatusUI();
+
+      if (beforeLocalFp !== mergedFp || showFeedback) {
+        renderAll();
+        if (activeDetailSpotId) {
+          const cur = spots.find((s) => s.id === activeDetailSpotId);
+          if (cur) renderDetailModal(cur);
+          else closeDetailModal();
+        }
+      }
+      if (showFeedback) showToast("☁️ Профиль и точки синхронизированы!");
+      return true;
+    } catch (err) {
+      console.error("Private vault sync failed:", err);
+      vaultSyncState = "error";
+      updateSyncStatusUI();
+      if (showFeedback) showToast("Не удалось связаться с облаком синхронизации", true);
+      return false;
+    } finally {
+      vaultSyncInFlight = false;
+      if (vaultSyncPendingPush) {
+        vaultSyncPendingPush = false;
+        setTimeout(() => syncPrivateVault({ pushLocal: true, showFeedback: false }), 250);
+      }
+    }
+  }
+
+  async function applySyncedProfile(parsed, { mergeLocalPrivate = true } = {}) {
+    if (!parsed || !parsed.uid || !parsed.key) return false;
+    const oldPrivateCopy = mergeLocalPrivate ? [...privateSpots] : [];
+
+    myUserId = parsed.uid;
+    syncSecret = parsed.key;
+    try {
+      localStorage.setItem(UID_STORAGE_KEY, myUserId);
+      localStorage.setItem(SYNC_SECRET_KEY, syncSecret);
+    } catch (_) {}
+
+    if (parsed.nick) {
+      userNick = parsed.nick;
+      try { localStorage.setItem(NICK_STORAGE_KEY, userNick); } catch (_) {}
+      updateNickUI();
+    }
+
+    if (mergeLocalPrivate) {
+      privateSpots = oldPrivateCopy.map((s) => ({ ...s, isPrivate: true, ownerId: myUserId }));
+    } else {
+      privateSpots = [];
+      deletedPrivateIds = {};
+    }
+    savePrivateSpots();
+    rebuildMergedSpots();
+    renderAll();
+
+    if ($("syncCodeDisplay")) {
+      $("syncCodeDisplay").value = getSyncCode();
+    }
+    await syncPrivateVault({ pushLocal: mergeLocalPrivate && oldPrivateCopy.length > 0, showFeedback: false });
+    renderAll();
+    showToast(`✅ Профиль «${userNick}» подключён на этом устройстве!`);
+    return true;
   }
 
   // === Firebase RTDB Sync (REST + SSE Real-Time) ===
@@ -3727,6 +4680,7 @@
   function preparePublicPayload(spotObj, foldWeatherIntoNote = false) {
     const clone = JSON.parse(JSON.stringify(spotObj));
     delete clone.isPrivate;
+    delete clone.updatedAt;
     if (foldWeatherIntoNote && Array.isArray(clone.trips)) {
       clone.trips = clone.trips.map((t) => {
         if (t && t.weather && typeof t.weather === "object") {
@@ -3783,24 +4737,28 @@
         publicSpots = publicSpots.filter((s) => s.id !== spotObj.id);
         saveLocalCache(publicSpots);
       }
-      upsertPrivateSpot(spotObj);
+      upsertPrivateSpot({ ...spotObj, updatedAt: Date.now() });
       renderAll();
       if (activeDetailSpotId === spotObj.id) {
         const cur = spots.find((s) => s.id === spotObj.id);
         if (cur) renderDetailModal(cur);
       }
+      syncPrivateVault({ pushLocal: true, showFeedback: false });
       return;
     }
 
     await saveSpotToDb(spotObj);
     if (wasPrivate) {
       deletePrivateSpotLocal(spotObj.id);
+      syncPrivateVault({ pushLocal: true, showFeedback: false });
     }
     await fetchSpots();
   }
 
   $("refreshBtn").addEventListener("click", () => {
     fetchSpots(true);
+    syncPrivateVault({ pushLocal: false, showFeedback: false });
+    if (isAdmin) fetchForeignPrivateSpots(false);
     const c = map.getCenter();
     fetchWeather(c.lat, c.lng, false);
   });
@@ -3808,6 +4766,8 @@
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "visible") {
       fetchSpots();
+      syncPrivateVault({ pushLocal: false, showFeedback: false });
+      if (isAdmin) fetchForeignPrivateSpots(false);
       if (!eventSource || eventSource.readyState === EventSource.CLOSED) {
         startRealtimeStream();
       }
@@ -3825,8 +4785,10 @@
     const fish = $("fishFilter").value;
 
     return spots.filter((s) => {
-      if (scopeFilter === "public" && s.isPrivate) return false;
-      if (scopeFilter === "private" && !s.isPrivate) return false;
+      if (scopeFilter === "mine" && !isMySpot(s)) return false;
+      if (scopeFilter === "public" && (s.isPrivate || s.isForeignPrivate)) return false;
+      if (scopeFilter === "private" && !(s.isPrivate && !s.isForeignPrivate)) return false;
+      if (scopeFilter === "foreign_private" && !s.isForeignPrivate) return false;
       if ((s.ratingAvg ?? s.rating) < minRatingFilter) return false;
       if (water && s.water !== water) return false;
       if (fish && !s.fish.includes(fish)) return false;
@@ -3863,13 +4825,21 @@
       const color = RATING_COLORS[spot.rating] || "#10b981";
       const rTxt = formatRatingText(spot.ratingAvg);
       const isDecimal = rTxt.includes(".");
+      const isForeignPriv = Boolean(spot.isForeignPrivate);
+      const isOwnPriv = Boolean(spot.isPrivate && !isForeignPriv);
       const el = document.createElement("div");
-      el.className = "custom-marker" + (spot.isPrivate ? " is-private" : "");
-      el.innerHTML = `<div class="marker-pin${isDecimal ? " decimal-rating" : ""}${spot.isPrivate ? " private-pin" : ""}" style="background:${color};"><span>${isDecimal ? rTxt : rTxt + "★"}</span></div>${spot.isPrivate ? `<span class="marker-lock-dot" title="Приватная точка">🔒</span>` : ""}`;
+      el.className = "custom-marker" + (isForeignPriv ? " is-foreign-private" : (isOwnPriv ? " is-private" : ""));
+      const pinExtraCls = isForeignPriv ? " foreign-private-pin" : (isOwnPriv ? " private-pin" : "");
+      const cornerBadge = isForeignPriv
+        ? `<span class="marker-spy-dot" title="Чужая скрытая точка (${escapeHtml(spot.author)})">🕵️</span>`
+        : (isOwnPriv ? `<span class="marker-lock-dot" title="Приватная точка">🔒</span>` : "");
+      el.innerHTML = `<div class="marker-pin${isDecimal ? " decimal-rating" : ""}${pinExtraCls}" style="background:${color};"><span>${isDecimal ? rTxt : rTxt + "★"}</span></div>${cornerBadge}`;
 
       el.addEventListener("mouseenter", () => {
         if (moveMode) return;
-        const privTag = spot.isPrivate ? `<span style="color:#c4b5fd;font-weight:700;">🔒 Приватная • </span>` : "";
+        const privTag = isForeignPriv
+          ? `<span style="color:#f472b6;font-weight:700;">🕵️ Скрытая (${escapeHtml(spot.author)}) • </span>`
+          : (isOwnPriv ? `<span style="color:#c4b5fd;font-weight:700;">🔒 Приватная • </span>` : "");
         hoverPopup
           .setLngLat([spot.lng, spot.lat])
           .setHTML(`${privTag}<b>${escapeHtml(spot.name)}</b><br>${escapeHtml(spot.water)} • ★ ${rTxt}${spot.ratingCount > 1 ? ` (${spot.ratingCount})` : ""} • 🐟 ${spot.fishCount} шт.`)
@@ -3919,14 +4889,20 @@
     body.innerHTML = filtered.map((s) => {
       const color = RATING_COLORS[s.rating] || "#10b981";
       const fishHtml = s.fish.slice(0, 5).map(f => `<span class="fish-tag">${escapeHtml(f)}</span>`).join("");
-      const badgeHtml = s.isPrivate
-        ? `<span class="private-chip">🔒 Приватная</span>`
-        : (isMySpot(s) ? `<span class="meta-chip" style="border-color:#10b98166;color:#6ee7b7;">Моя точка</span>` : "");
+      const isForeignPriv = Boolean(s.isForeignPrivate);
+      const isOwnPriv = Boolean(s.isPrivate && !isForeignPriv);
+      const cardCls = isForeignPriv ? " foreign-private-card" : (isOwnPriv ? " private-card" : "");
+      const titlePrefix = isForeignPriv ? "🕵️ " : (isOwnPriv ? "🔒 " : "");
+      const badgeHtml = isForeignPriv
+        ? `<span class="foreign-private-chip">🕵️ Скрытая</span>`
+        : (isOwnPriv
+          ? `<span class="private-chip">🔒 Приватная</span>`
+          : (isMySpot(s) ? `<span class="meta-chip" style="border-color:#10b98166;color:#6ee7b7;">Моя точка</span>` : ""));
       return `
-        <div class="spot-card${s.isPrivate ? " private-card" : ""}" data-spot-id="${escapeHtml(s.id)}">
+        <div class="spot-card${cardCls}" data-spot-id="${escapeHtml(s.id)}">
           <div class="spot-card-top">
             <div>
-              <div class="spot-name">${s.isPrivate ? "🔒 " : ""}${escapeHtml(s.name)}</div>
+              <div class="spot-name">${titlePrefix}${escapeHtml(s.name)}</div>
               <div class="spot-water">💧 ${escapeHtml(s.water)}</div>
             </div>
             <div class="rating-badge" style="background:${color}22; color:${color}; border:1px solid ${color}55;" title="Средняя оценка (голосов: ${s.ratingCount})">
@@ -3936,7 +4912,7 @@
           <div class="spot-meta">
             <span class="meta-chip">🐟 ${s.fishCount} шт.${s.weight ? ` • ${s.weight} кг` : ""}</span>
             <span class="meta-chip">🎣 ${escapeHtml(s.tackle)}</span>
-            ${!s.isPrivate ? `<span class="meta-chip">👤 ${escapeHtml(s.author)}</span>` : ""}
+            ${(!isOwnPriv) ? `<span class="meta-chip">👤 ${escapeHtml(s.author)}</span>` : ""}
             ${badgeHtml}
           </div>
           ${fishHtml ? `<div class="fish-tags">${fishHtml}</div>` : ""}
@@ -3997,8 +4973,10 @@
 
     const filtered = allEntries.filter(({ spot, trip, dateStr }) => {
       if (reportFilter === "7d" && dateStr < weekCutoffStr) return false;
+      if (reportFilter === "mine" && !(isMyTrip(trip) || isMySpot(spot))) return false;
       if (reportFilter === "catch" && !((Number(trip.count) || 0) > 0 || (Number(trip.weight) || 0) > 0)) return false;
-      if (reportFilter === "private" && !spot.isPrivate) return false;
+      if (reportFilter === "private" && !(spot.isPrivate && !spot.isForeignPrivate)) return false;
+      if (reportFilter === "foreign_private" && !spot.isForeignPrivate) return false;
       if (q) {
         const cleanNote = getCleanTripNote(trip);
         const fishJoined = Array.isArray(trip.fish) ? trip.fish.join(" ") : "";
@@ -4035,11 +5013,13 @@
       const cleanNote = getCleanTripNote(trip);
       const noteHtml = cleanNote ? `<div class="report-note">${escapeHtml(cleanNote)}</div>` : "";
 
+      const rForeign = Boolean(spot.isForeignPrivate);
+      const rOwnPriv = Boolean(spot.isPrivate && !rForeign);
       return `
-        <div class="report-card${spot.isPrivate ? " private-card" : ""}" data-report-spot="${escapeHtml(spot.id)}">
+        <div class="report-card${rForeign ? " foreign-private-card" : (rOwnPriv ? " private-card" : "")}" data-report-spot="${escapeHtml(spot.id)}">
           <div class="report-top">
             <div style="min-width:0;">
-              <div class="spot-name">${spot.isPrivate ? "🔒 " : ""}${escapeHtml(spot.name)}</div>
+              <div class="spot-name">${rForeign ? "🕵️ " : (rOwnPriv ? "🔒 " : "")}${escapeHtml(spot.name)}</div>
               <div class="spot-water">💧 ${escapeHtml(spot.water)}</div>
             </div>
             <span class="report-date-badge${dt.isToday ? " today" : ""}">${escapeHtml(dt.text)}</span>
@@ -4047,7 +5027,7 @@
           <div class="spot-meta">
             <span class="meta-chip">👤 ${escapeHtml(trip.author || spot.author)}</span>
             <span class="meta-chip">🎣 ${escapeHtml(trip.tackle || spot.tackle)}</span>
-            ${spot.isPrivate ? `<span class="private-chip">🔒 Секретная</span>` : ""}
+            ${rForeign ? `<span class="foreign-private-chip">🕵️ Чужая скрытая</span>` : (rOwnPriv ? `<span class="private-chip">🔒 Секретная</span>` : "")}
           </div>
           ${catchLine}
           ${weatherHtml}
@@ -4160,10 +5140,15 @@
     updateFilterOptions();
     const filtered = getFilteredSpots();
     const allReportsCount = spots.reduce((sum, s) => sum + (s.trips ? s.trips.length : 0), 0);
+    const mySpotsTotal = spots.filter((s) => isMySpot(s)).length;
     $("spotsCountBadge").textContent = filtered.length;
     $("reportsCountBadge").textContent = allReportsCount;
+    $("mySpotsCountBadge").textContent = mySpotsTotal;
     $("privateCountBadge").textContent = privateSpots.length;
+    if ($("foreignPrivateCountBadge")) $("foreignPrivateCountBadge").textContent = foreignPrivateSpots.length;
+    if ($("mapForeignPrivCount")) $("mapForeignPrivCount").textContent = foreignPrivateSpots.length;
     if ($("nickPrivateCount")) $("nickPrivateCount").textContent = privateSpots.length;
+    if ($("syncMySpotsCount")) $("syncMySpotsCount").textContent = mySpotsTotal;
 
     renderMarkers(filtered);
     if (activeTab === "spots") {
@@ -4555,7 +5540,7 @@
 
   // === Spot Detail Modal ===
   function openDetailModal(spotId) {
-    const spot = spots.find(s => s.id === spotId);
+    const spot = findAnySpotById(spotId);
     if (!spot) return;
     activeDetailSpotId = spotId;
     renderDetailModal(spot);
@@ -4564,18 +5549,26 @@
 
   function renderDetailModal(spot) {
     const color = RATING_COLORS[spot.rating] || "#10b981";
+    const isForeignPriv = Boolean(spot.isForeignPrivate);
+    const isOwnPriv = Boolean(spot.isPrivate && !isForeignPriv);
     const mine = isMySpot(spot);
     const canManage = canManageSpot(spot);
     const myVote = spot.ratings && spot.ratings[myUserId] ? Number(spot.ratings[myUserId]) : 0;
 
-    $("dTitle").textContent = (spot.isPrivate ? "🔒 " : "") + spot.name;
-    $("dWater").textContent = spot.isPrivate
-      ? `💧 ${spot.water} • 🔒 Приватная точка (видна только вам)`
-      : `💧 ${spot.water} • добавил ${spot.author}${mine ? " (вы)" : ""}${isAdmin && !mine ? " • 🛡️ права админа" : ""}`;
+    $("dTitle").textContent = (isForeignPriv ? "🕵️ " : (isOwnPriv ? "🔒 " : "")) + spot.name;
+    $("dWater").textContent = isForeignPriv
+      ? `💧 ${spot.water} • 🕵️ Скрытая точка игрока ${spot.author} (видна только админу)`
+      : (isOwnPriv
+        ? `💧 ${spot.water} • 🔒 Приватная точка (видна только вам)`
+        : `💧 ${spot.water} • добавил ${spot.author}${mine ? " (вы)" : ""}${isAdmin && !mine ? " • 🛡️ права админа" : ""}`);
 
     $("deleteSpotBtn").style.display = canManage ? "inline-flex" : "none";
     $("editSpotBtn").style.display = canManage ? "inline-flex" : "none";
+    $("openAddTripBtn").style.display = isForeignPriv ? "none" : "inline-flex";
     $("foreignSpotHint").style.display = canManage ? "none" : "inline";
+    $("foreignSpotHint").textContent = isForeignPriv
+      ? "🕵️ Чужая скрытая точка (режим просмотра админа)"
+      : "🔒 Чужую точку нельзя удалить";
 
     const yaLink = `https://yandex.ru/maps/?pt=${spot.lng.toFixed(6)},${spot.lat.toFixed(6)}&z=15&l=map`;
 
@@ -4625,6 +5618,7 @@
         </div>
       </div>
 
+      ${!isForeignPriv ? `
       <div class="rate-box">
         <div class="rate-box-head">
           <span style="font-weight:700;color:var(--text);">⭐ Ваша оценка места</span>
@@ -4633,7 +5627,7 @@
         <div class="star-picker" id="detailRatePicker">
           ${[1, 2, 3, 4, 5].map(v => `<button type="button" class="star-btn star-btn-sm ${myVote === v ? "active" : ""}" data-rate-val="${v}">${v} ★</button>`).join("")}
         </div>
-      </div>
+      </div>` : ""}
 
       <div class="field">
         <label>Виды рыбы на точке</label>
@@ -4753,6 +5747,7 @@
         deletePrivateSpotLocal(spot.id);
         closeDetailModal();
         renderAll();
+        syncPrivateVault({ pushLocal: true, showFeedback: false });
         showToast("Приватная точка удалена");
       } else {
         await deleteSpotFromDb(spot.id);
@@ -4801,7 +5796,7 @@
 
   $("openAddTripBtn").addEventListener("click", () => {
     const spot = spots.find(s => s.id === activeDetailSpotId);
-    if (!spot) return;
+    if (!spot || spot.isForeignPrivate) return;
     $("tDate").value = todayStr();
     $("tTackle").value = spot.tackle || "Спиннинг";
     $("tCount").value = 1;
@@ -4939,8 +5934,16 @@
   function openNickModal() {
     $("nickInput").value = userNick;
     $("nickPrivateCount").textContent = privateSpots.length;
+    $("syncMySpotsCount").textContent = spots.filter((s) => isMySpot(s)).length;
+    $("syncCodeDisplay").value = getSyncCode();
+    $("syncCodeDisplay").type = "password";
+    $("toggleSyncCodeVisBtn").textContent = "👁️";
+    $("syncImportInput").value = "";
+    updateSyncStatusUI();
     $("nickModalBackdrop").classList.add("open");
-    setTimeout(() => $("nickInput").focus(), 50);
+    if (vaultSyncState === "idle" || vaultSyncState === "error") {
+      syncPrivateVault({ pushLocal: false, showFeedback: false });
+    }
   }
   $("nickBtn").addEventListener("click", openNickModal);
   $("privateBackupFooterBtn").addEventListener("click", openNickModal);
@@ -4950,14 +5953,137 @@
   $("cancelNickModalBtn").addEventListener("click", closeNickModal);
 
   $("saveNickBtn").addEventListener("click", () => {
-    const val = $("nickInput").value.trim();
+    const val = $("nickInput").value.trim().slice(0, LIMITS.MAX_NICK_LEN);
     if (!val) return;
     userNick = val;
     localStorage.setItem(NICK_STORAGE_KEY, userNick);
     updateNickUI();
+    $("syncCodeDisplay").value = getSyncCode();
+    syncPrivateVault({ pushLocal: true, showFeedback: false });
     closeNickModal();
     showToast("Ник сохранен: " + userNick);
   });
+
+  $("toggleSyncCodeVisBtn").addEventListener("click", () => {
+    const inp = $("syncCodeDisplay");
+    const isHidden = inp.type === "password";
+    inp.type = isHidden ? "text" : "password";
+    $("toggleSyncCodeVisBtn").textContent = isHidden ? "🙈" : "👁️";
+    if (isHidden) {
+      inp.focus();
+      inp.select();
+    }
+  });
+
+  function copyTextHelper(text, okMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => showToast(okMsg)).catch(() => {
+        prompt("Скопируйте вручную:", text);
+      });
+    } else {
+      prompt("Скопируйте вручную:", text);
+    }
+  }
+
+  $("copySyncLinkBtn").addEventListener("click", () => {
+    copyTextHelper(buildSyncUrl(), "🔗 Секретная ссылка скопирована! Откройте её на 2-м устройстве.");
+  });
+
+  $("copySyncCodeBtn").addEventListener("click", () => {
+    copyTextHelper(getSyncCode(), "📋 Код профиля скопирован!");
+  });
+
+  $("syncNowBtn").addEventListener("click", () => {
+    syncPrivateVault({ pushLocal: false, showFeedback: true });
+    fetchSpots(false);
+  });
+
+  $("retryVaultSyncBtn").addEventListener("click", () => {
+    syncPrivateVault({ pushLocal: privateSpots.length > 0, showFeedback: true });
+  });
+
+  $("copyFirebaseRuleBtn").addEventListener("click", () => {
+    copyTextHelper($("syncRulesPre").textContent, "📋 Правило private_vaults скопировано!");
+  });
+
+  $("applySyncCodeBtn").addEventListener("click", async () => {
+    const raw = $("syncImportInput").value.trim();
+    const parsed = parseSyncInput(raw);
+    if (!parsed) {
+      showToast("Неверный формат кода. Вставьте код RYB1-... или полную ссылку синхронизации.", true);
+      $("syncImportInput").focus();
+      return;
+    }
+    if (parsed.uid === myUserId && parsed.key === syncSecret) {
+      showToast("Это устройство уже подключено к этому профилю");
+      await syncPrivateVault({ pushLocal: false, showFeedback: true });
+      return;
+    }
+    const label = parsed.nick ? `«${parsed.nick}»` : "с другого устройства";
+    if (!confirm(`Подключить профиль ${label} на этом устройстве? Ваши права на редактирование точек и приватный сейф синхронизируются.`)) {
+      return;
+    }
+    const btn = $("applySyncCodeBtn");
+    btn.disabled = true;
+    btn.textContent = "Подкл...";
+    try {
+      await applySyncedProfile(parsed, { mergeLocalPrivate: $("syncMergeLocalChk").checked });
+      $("syncImportInput").value = "";
+      $("syncMySpotsCount").textContent = spots.filter((s) => isMySpot(s)).length;
+      $("nickPrivateCount").textContent = privateSpots.length;
+      $("nickInput").value = userNick;
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Подключить";
+    }
+  });
+
+  function closeSyncConfirmModal() {
+    $("syncLinkConfirmBackdrop").classList.remove("open");
+    pendingIncomingSync = null;
+  }
+  $("closeSyncConfirmBtn").addEventListener("click", closeSyncConfirmModal);
+  $("cancelSyncConfirmBtn").addEventListener("click", closeSyncConfirmModal);
+  $("confirmSyncLinkBtn").addEventListener("click", async () => {
+    if (!pendingIncomingSync) return;
+    const data = pendingIncomingSync;
+    const mergeLocal = $("syncConfirmMergeChk").checked;
+    const btn = $("confirmSyncLinkBtn");
+    btn.disabled = true;
+    btn.textContent = "Подключение...";
+    try {
+      await applySyncedProfile(data, { mergeLocalPrivate: mergeLocal });
+      closeSyncConfirmModal();
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "🔗 Подключить";
+    }
+  });
+
+  function checkIncomingSyncHash() {
+    const rawHash = window.location.hash || "";
+    if (!rawHash.includes("sync=")) return;
+    const parsed = parseSyncInput(rawHash);
+    try {
+      history.replaceState(null, "", window.location.pathname + window.location.search);
+    } catch (_) {
+      window.location.hash = "";
+    }
+    if (!parsed) {
+      showToast("Ссылка синхронизации повреждена", true);
+      return;
+    }
+    if (parsed.uid === myUserId && parsed.key === syncSecret) {
+      showToast("Это устройство уже подключено к этому профилю");
+      syncPrivateVault({ pushLocal: false, showFeedback: false });
+      return;
+    }
+    pendingIncomingSync = parsed;
+    const nickPart = parsed.nick ? ` <b>${escapeHtml(parsed.nick)}</b>` : "";
+    $("syncConfirmText").innerHTML = `Подключить профиль${nickPart} с другого устройства на этом браузере?`;
+    $("syncConfirmMergeChk").checked = true;
+    $("syncLinkConfirmBackdrop").classList.add("open");
+  }
 
   $("exportPrivateBtn").addEventListener("click", () => {
     if (!privateSpots.length) {
@@ -4983,13 +6109,14 @@
       const list = Array.isArray(parsed) ? parsed : Object.values(parsed || {});
       let added = 0;
       for (const raw of list) {
-        const s = normalizeSpot(raw?.id || genId("priv"), { ...raw, isPrivate: true, ownerId: myUserId });
+        const s = normalizeSpot(raw?.id || genId("priv"), { ...raw, isPrivate: true, ownerId: myUserId, updatedAt: Date.now() });
         if (s) {
           upsertPrivateSpot(s);
           added++;
         }
       }
       renderAll();
+      syncPrivateVault({ pushLocal: true, showFeedback: false });
       showToast(`Загружено приватных точек: ${added}`);
     } catch (_) {
       showToast("Ошибка чтения JSON-файла", true);
@@ -5039,7 +6166,7 @@
   });
 
   // Close modals on backdrop click
-  ["spotModalBackdrop", "detailModalBackdrop", "tripModalBackdrop", "nickModalBackdrop", "adminLoginBackdrop", "adminPanelBackdrop"].forEach((id) => {
+  ["spotModalBackdrop", "detailModalBackdrop", "tripModalBackdrop", "nickModalBackdrop", "syncLinkConfirmBackdrop", "adminLoginBackdrop", "adminPanelBackdrop"].forEach((id) => {
     $(id).addEventListener("click", (e) => {
       if (e.target === $(id)) $(id).classList.remove("open");
     });
@@ -5056,11 +6183,19 @@
   loadLocalCache();
   loadWeatherCache();
   fetchSpots();
+  syncPrivateVault({ pushLocal: false, showFeedback: false });
+  checkIncomingSyncHash();
   fetchWeather(59.9386, 30.3141, false);
   startRealtimeStream();
   pollTimer = setInterval(() => {
     if (document.visibilityState === "visible") fetchSpots();
   }, 25000);
+  setInterval(() => {
+    if (document.visibilityState === "visible") {
+      syncPrivateVault({ pushLocal: false, showFeedback: false });
+      if (isAdmin) fetchForeignPrivateSpots(false);
+    }
+  }, 45000);
   setInterval(() => {
     if (document.visibilityState === "visible") {
       const c = map.getCenter();
