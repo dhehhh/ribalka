@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Рыбалка СПб — Общая карта водоемов и уловов</title>
+  <title>Рыбалка — Общая карта водоемов и уловов</title>
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" crossorigin="" />
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" crossorigin=""></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1171,308 +1171,6 @@
       .stats-grid-4 { grid-template-columns: repeat(2, 1fr); }
     }
 
-    /* Fish Best-Spots Finder & Ranking UI */
-    .btn-fish-finder {
-      background: rgba(14, 165, 233, 0.16);
-      border-color: rgba(56, 189, 248, 0.48);
-      color: #bae6fd;
-      font-weight: 700;
-    }
-    .btn-fish-finder:hover {
-      background: rgba(14, 165, 233, 0.28);
-      border-color: #38bdf8;
-      color: #fff;
-    }
-    .btn-fish-finder.active {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.28), rgba(14, 165, 233, 0.28));
-      border-color: #34d399;
-      color: #ecfdf5;
-      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.22);
-    }
-
-    .quick-fish-row {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      overflow-x: auto;
-      padding-bottom: 2px;
-      scrollbar-width: thin;
-    }
-    .quick-fish-pill {
-      padding: 4px 9px;
-      border-radius: 999px;
-      border: 1px solid rgba(56, 189, 248, 0.30);
-      background: rgba(14, 165, 233, 0.08);
-      color: #bae6fd;
-      font-size: 11.5px;
-      font-weight: 600;
-      font-family: inherit;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: 0.14s;
-      flex-shrink: 0;
-    }
-    .quick-fish-pill:hover {
-      background: rgba(14, 165, 233, 0.20);
-      border-color: #38bdf8;
-    }
-    .quick-fish-pill.active {
-      background: rgba(16, 185, 129, 0.24);
-      border-color: #34d399;
-      color: #ecfdf5;
-    }
-
-    .fish-rank-banner {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(14, 165, 233, 0.14));
-      border: 1px solid rgba(52, 211, 153, 0.45);
-      border-radius: 12px;
-      padding: 10px 11px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-    .fish-rank-banner-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .fish-rank-banner-title {
-      font-size: 13px;
-      font-weight: 800;
-      color: #ecfdf5;
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      min-width: 0;
-    }
-    .fish-rank-summary {
-      font-size: 11.5px;
-      color: #bae6fd;
-      line-height: 1.4;
-    }
-    .fish-rank-sorts {
-      display: flex;
-      gap: 5px;
-      overflow-x: auto;
-      padding-bottom: 1px;
-    }
-    .fish-rank-sorts .pill {
-      padding: 4px 8px;
-      font-size: 11px;
-    }
-
-    .fish-suggest-bar {
-      background: rgba(14, 165, 233, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.40);
-      border-radius: 10px;
-      padding: 8px 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 12px;
-      color: #e0f2fe;
-    }
-
-    .spot-card.rank-top-1 {
-      border-color: rgba(250, 204, 21, 0.65);
-      box-shadow: 0 0 0 1px rgba(250, 204, 21, 0.22), 0 6px 18px rgba(0, 0, 0, 0.28);
-    }
-    .spot-card.rank-top-2 {
-      border-color: rgba(203, 213, 225, 0.55);
-    }
-    .spot-card.rank-top-3 {
-      border-color: rgba(251, 146, 60, 0.55);
-    }
-
-    .rank-medal {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 2px 7px;
-      border-radius: 7px;
-      font-size: 11px;
-      font-weight: 800;
-      margin-right: 5px;
-      vertical-align: middle;
-    }
-    .rank-medal.r1 {
-      background: rgba(250, 204, 21, 0.22);
-      border: 1px solid rgba(250, 204, 21, 0.60);
-      color: #fde047;
-    }
-    .rank-medal.r2 {
-      background: rgba(203, 213, 225, 0.18);
-      border: 1px solid rgba(203, 213, 225, 0.52);
-      color: #e2e8f0;
-    }
-    .rank-medal.r3 {
-      background: rgba(251, 146, 60, 0.20);
-      border: 1px solid rgba(251, 146, 60, 0.55);
-      color: #fdba74;
-    }
-    .rank-medal.rn {
-      background: rgba(56, 189, 248, 0.15);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      color: #7dd3fc;
-    }
-
-    .fish-bite-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-      background: rgba(16, 185, 129, 0.11);
-      border: 1px solid rgba(16, 185, 129, 0.30);
-      border-radius: 8px;
-      padding: 5px 8px;
-      font-size: 11.5px;
-      color: #a7f3d0;
-      line-height: 1.35;
-    }
-    .fish-bite-bar.weak {
-      background: rgba(148, 163, 184, 0.08);
-      border-color: rgba(148, 163, 184, 0.25);
-      color: var(--muted);
-    }
-    .bite-index-pill {
-      margin-left: auto;
-      background: rgba(250, 204, 21, 0.16);
-      border: 1px solid rgba(250, 204, 21, 0.42);
-      color: #fde047;
-      padding: 1px 6px;
-      border-radius: 6px;
-      font-size: 10.5px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-    .fish-tag.fish-tag-match {
-      background: rgba(250, 204, 21, 0.20);
-      border-color: rgba(250, 204, 21, 0.58);
-      color: #fef08a;
-    }
-    .fish-tag.clickable {
-      cursor: pointer;
-      transition: 0.14s;
-    }
-    .fish-tag.clickable:hover {
-      background: rgba(16, 185, 129, 0.28);
-      border-color: #34d399;
-      color: #fff;
-    }
-
-    /* Map Marker Rank Badges for Top Fish Spots */
-    .custom-marker.is-ranked { position: relative; }
-    .marker-pin.rank-1-pin {
-      border-color: #fde047;
-      box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.45), 0 6px 18px rgba(0, 0, 0, 0.58);
-    }
-    .marker-pin.rank-2-pin {
-      border-color: #e2e8f0;
-      box-shadow: 0 0 0 3px rgba(203, 213, 225, 0.38), 0 5px 15px rgba(0, 0, 0, 0.52);
-    }
-    .marker-pin.rank-3-pin {
-      border-color: #fdba74;
-      box-shadow: 0 0 0 3px rgba(251, 146, 60, 0.38), 0 5px 15px rgba(0, 0, 0, 0.52);
-    }
-    .marker-rank-badge {
-      position: absolute;
-      top: -9px;
-      left: -8px;
-      min-width: 21px;
-      height: 18px;
-      padding: 0 4px;
-      border-radius: 999px;
-      font-size: 10px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 2px 7px rgba(0, 0, 0, 0.55);
-      pointer-events: none;
-      line-height: 1;
-    }
-    .marker-rank-badge.r1 { background: #eab308; color: #1c1000; border: 1.5px solid #fef9c3; }
-    .marker-rank-badge.r2 { background: #cbd5e1; color: #0f172a; border: 1.5px solid #ffffff; }
-    .marker-rank-badge.r3 { background: #f97316; color: #1c0a00; border: 1.5px solid #ffedd5; }
-
-    /* Fish Finder Modal Grid */
-    .fish-finder-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
-    @media (max-width: 480px) {
-      .fish-finder-grid { grid-template-columns: 1fr; }
-    }
-    .fish-finder-card {
-      background: #0d1629;
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 10px 11px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      text-align: left;
-      font-family: inherit;
-      color: var(--text);
-    }
-    .fish-finder-card:hover {
-      border-color: #38bdf8;
-      background: #13203b;
-      transform: translateY(-1px);
-    }
-    .fish-finder-card.active {
-      border-color: #34d399;
-      background: rgba(16, 185, 129, 0.15);
-    }
-    .fish-finder-card.empty-fish {
-      opacity: 0.62;
-    }
-    .fish-finder-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-    .fish-finder-name {
-      font-size: 13.5px;
-      font-weight: 700;
-    }
-    .fish-finder-spots {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: rgba(16, 185, 129, 0.16);
-      color: #6ee7b7;
-      border: 1px solid rgba(16, 185, 129, 0.32);
-      white-space: nowrap;
-    }
-    .fish-finder-card.empty-fish .fish-finder-spots {
-      background: rgba(148, 163, 184, 0.12);
-      color: var(--muted);
-      border-color: var(--border);
-    }
-    .fish-finder-sub {
-      font-size: 11.5px;
-      color: var(--muted);
-      line-height: 1.35;
-    }
-
-    .bar-row.clickable {
-      cursor: pointer;
-      padding: 3px 5px;
-      border-radius: 7px;
-      transition: background 0.14s;
-    }
-    .bar-row.clickable:hover {
-      background: rgba(56, 189, 248, 0.12);
-    }
-
     /* Per-Species Fish Count Editor & Breakdown Tags */
     .fish-counts-box {
       background: rgba(13, 22, 41, 0.86);
@@ -1905,7 +1603,7 @@
       <div class="brand-trigger" id="brandSecretTrigger">
         <div class="brand-icon">🎣</div>
         <div class="brand-text">
-          <div class="brand-title">Рыбалка СПб</div>
+          <div class="brand-title">Рыбалка</div>
           <div class="brand-sub">
             <span class="status-pill syncing" id="statusPill">
               <span class="status-dot"></span>
@@ -1920,9 +1618,6 @@
     <div class="header-actions">
       <button class="btn btn-admin btn-sm" id="adminPanelBtn" style="display:none;" title="Открыть админ-панель">
         🛡️ <span class="btn-label-hide-sm">Админ</span>
-      </button>
-      <button class="btn btn-fish-finder btn-sm" id="fishFinderBtn" title="Найти лучшие точки для выбранного вида рыбы">
-        🐟 <span id="fishFinderBtnLabel" class="btn-label-hide-sm">Где клюёт</span>
       </button>
       <button class="btn btn-sm" id="nickBtn" title="Профиль и синхронизация между устройствами">
         👤 <span id="nickLabel">Рыбак</span>
@@ -1946,15 +1641,9 @@
       <!-- Filters (shown on Spots tab) -->
       <div class="sidebar-controls" id="spotsFilters">
         <input class="input" id="searchInput" type="text" placeholder="Поиск по названию, водоему, автору..." />
-        <div class="filter-row">
-          <select class="select" id="waterFilter">
-            <option value="">Все водоемы</option>
-          </select>
-          <select class="select" id="fishFilter" title="Выберите вид рыбы — точки сразу выстроятся от лучшего клёва">
-            <option value="">Вся рыба</option>
-          </select>
-        </div>
-        <div class="quick-fish-row" id="quickFishRow"></div>
+        <select class="select" id="waterFilter">
+          <option value="">Все водоемы</option>
+        </select>
         <div class="rating-pills" id="scopeFilterRow">
           <button class="pill active" data-scope="all">Все</button>
           <button class="pill mine-pill" data-scope="mine">👤 Мои (<span id="mySpotsCountBadge">0</span>)</button>
@@ -1987,7 +1676,7 @@
       <div class="sidebar-body" id="sidebarBody"></div>
 
       <div class="sidebar-footer">
-        <span style="font-size:11.5px;color:var(--muted);">🎣 Рыбалка СПб</span>
+        <span style="font-size:11.5px;color:var(--muted);">🎣 Рыбалка</span>
         <button class="btn btn-xs" id="privateBackupFooterBtn" title="Синхронизация профиля между устройствами и бэкап">📱 Устройства</button>
       </div>
     </aside>
@@ -2417,27 +2106,6 @@
   </div>
 </div>
 
-<!-- Modal: Fish Best-Spots Finder -->
-<div class="modal-backdrop" id="fishFinderBackdrop">
-  <div class="modal" style="max-width:520px;">
-    <div class="modal-header">
-      <div class="modal-title">🐟 Где лучше всего ловится рыба?</div>
-      <button class="btn btn-icon btn-sm" id="closeFishFinderBtn">✕</button>
-    </div>
-    <div class="modal-body">
-      <div style="font-size:12px;color:var(--muted);line-height:1.45;">
-        Выберите вид рыбы — карта найдёт все подходящие точки и расставит их по <b>индексу клёва</b> (улов в отчётах, стабильность выездов, вес, рейтинг места и свежесть клёва).
-      </div>
-      <input class="input" id="ffSearchInput" type="text" placeholder="Найти вид рыбы (например: Судак, Щука, Корюшка)..." />
-      <div class="fish-finder-grid" id="fishFinderGrid"></div>
-    </div>
-    <div class="modal-footer" style="justify-content:space-between;">
-      <button class="btn btn-sm" id="clearFishFinderBtn" style="display:none;">✕ Сбросить выбор</button>
-      <button class="btn btn-sm" id="closeFishFinderFooterBtn" style="margin-left:auto;">Закрыть</button>
-    </div>
-  </div>
-</div>
-
 <!-- Modal: Admin Login -->
 <div class="modal-backdrop" id="adminLoginBackdrop">
   <div class="modal" style="max-width:380px;">
@@ -2465,7 +2133,7 @@
 <div class="modal-backdrop" id="adminPanelBackdrop">
   <div class="modal modal-lg">
     <div class="modal-header">
-      <div class="modal-title">🛡️ Админ-панель — Рыбалка СПб</div>
+      <div class="modal-title">🛡️ Админ-панель — Рыбалка</div>
       <button class="btn btn-icon btn-sm" id="closeAdminPanelBtn">✕</button>
     </div>
     <div class="modal-body">
@@ -2667,7 +2335,6 @@
   let moveTargetCoords = null;
   let minRatingFilter = 0;
   let scopeFilter = "all";
-  let fishSortMode = "best";
   let reportFilter = "all";
   let reportsLimit = 40;
   let lastWeatherData = null;
@@ -5347,388 +5014,10 @@
     return String(name || "").trim().toLowerCase().replace(/ё/g, "е");
   }
 
-  function spotHasFish(spot, fishName) {
-    const target = normFishKey(fishName);
-    if (!target || !spot) return false;
-    if (Array.isArray(spot.fish) && spot.fish.some((f) => normFishKey(f) === target)) return true;
-    if (Array.isArray(spot.trips) && spot.trips.some((t) => {
-      const fc = getTripFishCounts(t);
-      if (Object.keys(fc).some((k) => normFishKey(k) === target)) return true;
-      return Array.isArray(t.fish) && t.fish.some((f) => normFishKey(f) === target);
-    })) return true;
-    return false;
-  }
-
-  function daysSinceIsoDate(isoDate) {
-    if (!isoDate) return Infinity;
-    const parts = String(isoDate).slice(0, 10).split("-");
-    if (parts.length !== 3) return Infinity;
-    const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
-    if (Number.isNaN(d.getTime())) return Infinity;
-    const now = new Date();
-    const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    return Math.max(0, Math.round((todayStart - d) / (24 * 60 * 60 * 1000)));
-  }
-
-  function formatDaysAgoRu(days, isoDate) {
-    if (!Number.isFinite(days)) return "";
-    if (days === 0) return "сегодня";
-    if (days === 1) return "вчера";
-    if (days <= 14) return `${days} дн. назад`;
-    return formatDateRu(isoDate);
-  }
-
-  function computeFishSpotMetrics(spot, fishName) {
-    const target = normFishKey(fishName);
-    const trips = Array.isArray(spot.trips) ? spot.trips : [];
-
-    let confirmedTrips = 0;
-    let rawCatch = 0;
-    let weightedCatch = 0;
-    let totalWeight = 0;
-    let weightedWeight = 0;
-    let positiveTrips = 0;
-    let lastDate = "";
-    let lastCreatedAt = 0;
-    const tackleCounts = {};
-
-    trips.forEach((t) => {
-      const fc = getTripFishCounts(t);
-      const fcEntries = Object.entries(fc);
-      const fcTotal = fcEntries.reduce((s, [, v]) => s + v, 0);
-      const wt = Math.max(0, Number(t.weight) || 0);
-
-      if (fcTotal > 0) {
-        let exactCnt = 0;
-        for (const [k, v] of fcEntries) {
-          if (normFishKey(k) === target) exactCnt += v;
-        }
-        if (exactCnt <= 0) return;
-        confirmedTrips++;
-        const denom = Math.max(fcTotal, Number(t.count) || 0);
-        const wtShare = denom > 0 ? Math.min(1, exactCnt / denom) : 1;
-        rawCatch += exactCnt;
-        weightedCatch += exactCnt;
-        totalWeight += wt * wtShare;
-        weightedWeight += wt * wtShare;
-        positiveTrips++;
-      } else {
-        const hasTag = Array.isArray(t.fish) && t.fish.some((f) => normFishKey(f) === target);
-        if (!hasTag) return;
-        confirmedTrips++;
-        const cnt = Math.max(0, Number(t.count) || 0);
-        const speciesCnt = Math.max(1, Array.isArray(t.fish) ? t.fish.length : 1);
-        const share = 1 / Math.sqrt(speciesCnt);
-        rawCatch += cnt;
-        weightedCatch += cnt * share;
-        totalWeight += wt;
-        weightedWeight += wt * share;
-        if (cnt > 0 || wt > 0) positiveTrips++;
-      }
-
-      const dStr = String(t.date || "").slice(0, 10);
-      if (dStr && dStr > lastDate) lastDate = dStr;
-      if ((Number(t.createdAt) || 0) > lastCreatedAt) lastCreatedAt = Number(t.createdAt) || 0;
-
-      const tk = t.tackle || spot.tackle;
-      if (tk) tackleCounts[tk] = (tackleCounts[tk] || 0) + 1;
-    });
-
-    // Fallback when spot has this fish tagged and no trip-level fish array matched
-    const usedFallbackCatch = confirmedTrips === 0 && (Number(spot.fishCount) || 0) > 0;
-    const displayCatch = confirmedTrips > 0 ? rawCatch : (usedFallbackCatch ? Number(spot.fishCount) || 0 : 0);
-    const displayWeight = Math.round((confirmedTrips > 0 ? totalWeight : (usedFallbackCatch ? Number(spot.weight) || 0 : 0)) * 100) / 100;
-    const avgCatch = confirmedTrips > 0 ? Math.round((rawCatch / confirmedTrips) * 10) / 10 : displayCatch;
-    const avgWeightedCatch = confirmedTrips > 0 ? (weightedCatch / confirmedTrips) : 0;
-
-    const daysAgo = daysSinceIsoDate(lastDate);
-    const isFresh = daysAgo <= 14;
-    const ratingVal = Number(spot.ratingAvg ?? spot.rating) || 3;
-    const ratingCnt = Number(spot.ratingCount) || 1;
-
-    // Smart composite Bite Score (favors confirmed catches, consistency, avg catch, spot quality, freshness)
-    let score = 0;
-    score += Math.log1p(weightedCatch) * 18;
-    score += Math.log1p(avgWeightedCatch) * 11;
-    score += Math.log1p(weightedWeight) * 6;
-    score += Math.log1p(positiveTrips) * 15;
-    score += Math.log1p(confirmedTrips) * 6;
-    score += ratingVal * 6.5 + Math.min(ratingCnt, 10) * 1.1;
-    if (daysAgo <= 7) score += 12;
-    else if (daysAgo <= 30) score += 6;
-    else if (daysAgo <= 90) score += 2;
-    if (confirmedTrips === 0) score -= 14;
-    if (displayCatch === 0 && displayWeight === 0) score -= 8;
-
-    let bestTackle = spot.tackle || "Спиннинг";
-    let bestTackleCnt = 0;
-    for (const [tk, cnt] of Object.entries(tackleCounts)) {
-      if (cnt > bestTackleCnt) { bestTackleCnt = cnt; bestTackle = tk; }
-    }
-
-    return {
-      fishName,
-      confirmedTrips,
-      positiveTrips,
-      catchCount: displayCatch,
-      weightKg: displayWeight,
-      avgCatch,
-      lastDate,
-      lastCreatedAt,
-      daysAgo,
-      isFresh,
-      bestTackle,
-      score: Math.max(0, Math.round(score * 10) / 10),
-      rank: 0,
-      scorePct: 0
-    };
-  }
-
-  function rankSpotsForFish(list, fishName, sortMode = "best") {
-    const metricsMap = new Map();
-    list.forEach((s) => {
-      metricsMap.set(s.id, computeFishSpotMetrics(s, fishName));
-    });
-
-    const sorted = [...list].sort((a, b) => {
-      const ma = metricsMap.get(a.id);
-      const mb = metricsMap.get(b.id);
-      if (sortMode === "catch") {
-        return (mb.catchCount - ma.catchCount) || (mb.weightKg - ma.weightKg) || (mb.score - ma.score);
-      }
-      if (sortMode === "weight") {
-        return (mb.weightKg - ma.weightKg) || (mb.catchCount - ma.catchCount) || (mb.score - ma.score);
-      }
-      if (sortMode === "rating") {
-        return ((b.ratingAvg ?? b.rating) - (a.ratingAvg ?? a.rating)) || ((b.ratingCount || 0) - (a.ratingCount || 0)) || (mb.score - ma.score);
-      }
-      if (sortMode === "fresh") {
-        if (ma.lastDate !== mb.lastDate) return (mb.lastDate || "").localeCompare(ma.lastDate || "");
-        return (mb.lastCreatedAt - ma.lastCreatedAt) || (mb.score - ma.score);
-      }
-      return (mb.score - ma.score) || (mb.catchCount - ma.catchCount) || ((b.ratingAvg ?? b.rating) - (a.ratingAvg ?? a.rating));
-    });
-
-    const maxScore = sorted.reduce((mx, s) => Math.max(mx, metricsMap.get(s.id).score), 1);
-    sorted.forEach((s, idx) => {
-      const m = metricsMap.get(s.id);
-      m.rank = idx + 1;
-      m.scorePct = maxScore > 0 ? Math.max(10, Math.min(100, Math.round((m.score / maxScore) * 100))) : 50;
-    });
-
-    return { sorted, metricsMap };
-  }
-
-  function collectFishCatalog() {
-    const byKey = new Map();
-    const ensure = (rawName) => {
-      const clean = String(rawName || "").trim();
-      const key = normFishKey(clean);
-      if (!key) return null;
-      if (!byKey.has(key)) {
-        byKey.set(key, { key, name: clean, spotsCount: 0, totalCatch: 0, freshCount: 0, waters: {} });
-      }
-      return byKey.get(key);
-    };
-
-    PRESET_FISH.forEach((f) => ensure(f));
-
-    spots.forEach((s) => {
-      const seenOnSpot = new Set();
-      const allSpotFish = [...(s.fish || []), ...(s.trips || []).flatMap((t) => Array.isArray(t.fish) ? t.fish : [])];
-      allSpotFish.forEach((f) => {
-        const entry = ensure(f);
-        if (!entry || seenOnSpot.has(entry.key)) return;
-        seenOnSpot.add(entry.key);
-        const m = computeFishSpotMetrics(s, entry.name);
-        entry.spotsCount++;
-        entry.totalCatch += m.catchCount;
-        if (m.isFresh) entry.freshCount++;
-        if (s.water) entry.waters[s.water] = (entry.waters[s.water] || 0) + Math.max(1, m.catchCount);
-      });
-    });
-
-    const list = [...byKey.values()].map((item) => {
-      let topWater = "";
-      let topWVal = -1;
-      for (const [w, v] of Object.entries(item.waters)) {
-        if (v > topWVal) { topWVal = v; topWater = w; }
-      }
-      return { ...item, topWater };
-    });
-
-    list.sort((a, b) => (b.spotsCount - a.spotsCount) || (b.totalCatch - a.totalCatch) || a.name.localeCompare(b.name, "ru"));
-    return list;
-  }
-
-  function fitMapToSpots(list) {
-    if (!mapReady || !list || !list.length) return;
-    if (list.length === 1) {
-      map.flyTo({ center: [list[0].lng, list[0].lat], zoom: Math.max(map.getZoom(), 14), duration: 750 });
-      return;
-    }
-    let minLng = Infinity, maxLng = -Infinity, minLat = Infinity, maxLat = -Infinity;
-    list.forEach((s) => {
-      if (s.lng < minLng) minLng = s.lng;
-      if (s.lng > maxLng) maxLng = s.lng;
-      if (s.lat < minLat) minLat = s.lat;
-      if (s.lat > maxLat) maxLat = s.lat;
-    });
-    if (!Number.isFinite(minLng)) return;
-    if (Math.abs(maxLng - minLng) < 0.002 && Math.abs(maxLat - minLat) < 0.002) {
-      map.flyTo({ center: [(minLng + maxLng) / 2, (minLat + maxLat) / 2], zoom: 14.5, duration: 750 });
-      return;
-    }
-    try {
-      map.fitBounds([[minLng, minLat], [maxLng, maxLat]], { padding: { top: 80, bottom: 90, left: 60, right: 90 }, maxZoom: 14.5, duration: 800 });
-    } catch (_) {}
-  }
-
-  function selectBestFish(fishName, { openSidebar = true, fitMap = false, clearSearch = false } = {}) {
-    const clean = String(fishName || "").trim();
-    const sel = $("fishFilter");
-    if (clean) {
-      let matchedVal = "";
-      for (const opt of sel.options) {
-        if (normFishKey(opt.value) === normFishKey(clean)) {
-          matchedVal = opt.value;
-          break;
-        }
-      }
-      if (!matchedVal) {
-        const opt = document.createElement("option");
-        opt.value = clean;
-        opt.textContent = clean;
-        sel.appendChild(opt);
-        matchedVal = clean;
-      }
-      sel.value = matchedVal;
-      fishSortMode = "best";
-    } else {
-      sel.value = "";
-    }
-
-    if (clearSearch) $("searchInput").value = "";
-
-    // Switch to Spots tab
-    if (activeTab !== "spots") {
-      activeTab = "spots";
-      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.getAttribute("data-tab") === "spots"));
-    }
-    if (openSidebar && window.innerWidth <= 820) {
-      $("sidebar").classList.add("open");
-    }
-
-    renderAll();
-
-    if (clean && fitMap) {
-      const matched = getFilteredSpots();
-      if (matched.length > 0) fitMapToSpots(matched.slice(0, 12));
-    }
-  }
-
-  function renderQuickFishStrip() {
-    const row = $("quickFishRow");
-    if (!row) return;
-    const activeFish = $("fishFilter").value;
-    const activeKey = normFishKey(activeFish);
-    const catalog = collectFishCatalog();
-    const withSpots = catalog.filter((c) => c.spotsCount > 0);
-    const topChips = withSpots.length ? withSpots.slice(0, 10) : catalog.slice(0, 8);
-
-    const pillsHtml = [
-      `<button type="button" class="quick-fish-pill${!activeFish ? " active" : ""}" data-qfish="">🐟 Все</button>`,
-      ...topChips.map((c) => {
-        const isAct = activeKey && c.key === activeKey;
-        const cntPart = c.spotsCount ? ` (${c.spotsCount})` : "";
-        return `<button type="button" class="quick-fish-pill${isAct ? " active" : ""}" data-qfish="${escapeHtml(c.name)}" title="Найти лучшие точки: ${escapeHtml(c.name)}">${c.freshCount ? "🔥 " : ""}${escapeHtml(c.name)}${cntPart}</button>`;
-      }),
-      `<button type="button" class="quick-fish-pill" id="openFishFinderInlineBtn" style="border-style:dashed;" title="Открыть полный список видов рыбы">🎯 Ещё...</button>`
-    ].join("");
-
-    row.innerHTML = pillsHtml;
-    row.querySelectorAll("[data-qfish]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const val = btn.getAttribute("data-qfish") || "";
-        const nextVal = (val && normFishKey(val) === normFishKey($("fishFilter").value)) ? "" : val;
-        selectBestFish(nextVal, { openSidebar: false, fitMap: Boolean(nextVal) });
-      });
-    });
-    const moreBtn = $("openFishFinderInlineBtn");
-    if (moreBtn) moreBtn.addEventListener("click", openFishFinderModal);
-  }
-
-  function updateFishFinderHeaderBtn() {
-    const activeFish = $("fishFilter").value;
-    const btn = $("fishFinderBtn");
-    const lbl = $("fishFinderBtnLabel");
-    if (!btn || !lbl) return;
-    btn.classList.toggle("active", Boolean(activeFish));
-    lbl.textContent = activeFish ? activeFish : "Где клюёт";
-    btn.title = activeFish
-      ? `Выбрана рыба: ${activeFish} — нажмите, чтобы сменить или сбросить`
-      : "Найти лучшие точки для выбранного вида рыбы";
-  }
-
-  function renderFishFinderModal() {
-    const grid = $("fishFinderGrid");
-    if (!grid) return;
-    const q = normFishKey($("ffSearchInput").value);
-    const activeKey = normFishKey($("fishFilter").value);
-    $("clearFishFinderBtn").style.display = activeKey ? "inline-flex" : "none";
-
-    const catalog = collectFishCatalog().filter((c) => !q || c.key.includes(q));
-    if (!catalog.length) {
-      grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:var(--muted);font-size:12.5px;padding:18px;">Вид рыбы не найден. Попробуйте другое название.</div>`;
-      return;
-    }
-
-    grid.innerHTML = catalog.map((c) => {
-      const isAct = activeKey && c.key === activeKey;
-      const isEmpty = c.spotsCount === 0;
-      const subParts = [];
-      if (c.totalCatch > 0) subParts.push(`🐟 ${c.totalCatch} шт.`);
-      if (c.topWater) subParts.push(`💧 ${escapeHtml(c.topWater)}`);
-      if (c.freshCount > 0) subParts.push(`🔥 свежий клёв`);
-      const subTxt = isEmpty
-        ? "Точек пока нет — выберите, чтобы проверить"
-        : (subParts.length ? subParts.join(" • ") : "Отмечена на точках");
-      return `
-        <button type="button" class="fish-finder-card${isAct ? " active" : ""}${isEmpty ? " empty-fish" : ""}" data-ff-pick="${escapeHtml(c.name)}">
-          <div class="fish-finder-top">
-            <span class="fish-finder-name">${escapeHtml(c.name)}</span>
-            <span class="fish-finder-spots">${c.spotsCount} ${c.spotsCount === 1 ? "точка" : (c.spotsCount >= 2 && c.spotsCount <= 4 ? "точки" : "точек")}</span>
-          </div>
-          <div class="fish-finder-sub">${subTxt}</div>
-        </button>`;
-    }).join("");
-
-    grid.querySelectorAll("[data-ff-pick]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const name = btn.getAttribute("data-ff-pick");
-        closeFishFinderModal();
-        selectBestFish(name, { openSidebar: true, fitMap: true, clearSearch: true });
-        showToast(`🏆 Показаны лучшие места: ${name}`);
-      });
-    });
-  }
-
-  function openFishFinderModal() {
-    $("ffSearchInput").value = "";
-    renderFishFinderModal();
-    $("fishFinderBackdrop").classList.add("open");
-    setTimeout(() => $("ffSearchInput").focus(), 50);
-  }
-
-  function closeFishFinderModal() {
-    $("fishFinderBackdrop").classList.remove("open");
-  }
-
   // === Rendering ===
   function getFilteredSpots() {
     const q = $("searchInput").value.trim().toLowerCase();
     const water = $("waterFilter").value;
-    const fish = $("fishFilter").value;
 
     return spots.filter((s) => {
       if (scopeFilter === "mine" && !isMySpot(s)) return false;
@@ -5737,10 +5026,8 @@
       if (scopeFilter === "foreign_private" && !s.isForeignPrivate) return false;
       if ((s.ratingAvg ?? s.rating) < minRatingFilter) return false;
       if (water && s.water !== water) return false;
-      if (fish && !spotHasFish(s, fish)) return false;
       if (q) {
-        const tripFish = (s.trips || []).flatMap((t) => Array.isArray(t.fish) ? t.fish : []).join(" ");
-        const hay = `${s.name} ${s.water} ${s.notes} ${s.author} ${s.tackle} ${s.fish.join(" ")} ${tripFish}`.toLowerCase();
+        const hay = `${s.name} ${s.water} ${s.notes} ${s.author} ${s.tackle}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -5749,28 +5036,14 @@
 
   function updateFilterOptions() {
     const prevWater = $("waterFilter").value;
-    const prevFish = $("fishFilter").value;
-
     const waters = [...new Set(spots.map(s => s.water).filter(Boolean))].sort((a, b) => a.localeCompare(b, "ru"));
-    const catalog = collectFishCatalog();
-    const fishes = catalog.filter((c) => c.spotsCount > 0 || (prevFish && c.key === normFishKey(prevFish)));
 
     $("waterFilter").innerHTML = `<option value="">Все водоемы (${waters.length})</option>` +
       waters.map(w => `<option value="${escapeHtml(w)}">${escapeHtml(w)}</option>`).join("");
     if (waters.includes(prevWater)) $("waterFilter").value = prevWater;
-
-    $("fishFilter").innerHTML = `<option value="">🐟 Вся рыба (${fishes.length})</option>` +
-      fishes.map(c => `<option value="${escapeHtml(c.name)}">${escapeHtml(c.name)} (${c.spotsCount})</option>`).join("");
-    if (prevFish) {
-      const found = fishes.find((c) => c.key === normFishKey(prevFish));
-      if (found) $("fishFilter").value = found.name;
-    }
-
-    renderQuickFishStrip();
-    updateFishFinderHeaderBtn();
   }
 
-  function renderMarkers(filtered, fishMetricsMap = null, activeFishName = "") {
+  function renderMarkers(filtered) {
     activeMarkers.forEach((m) => m.remove());
     activeMarkers = [];
     hoverPopup.remove();
@@ -5781,52 +5054,32 @@
       const isDecimal = rTxt.includes(".");
       const isForeignPriv = Boolean(spot.isForeignPrivate);
       const isOwnPriv = Boolean(spot.isPrivate && !isForeignPriv);
-      const fm = fishMetricsMap ? fishMetricsMap.get(spot.id) : null;
-      const rankNum = fm ? fm.rank : 0;
-      const isTop3 = Boolean(activeFishName && rankNum >= 1 && rankNum <= 3);
 
       const el = document.createElement("div");
-      el.className = "custom-marker" + (isForeignPriv ? " is-foreign-private" : (isOwnPriv ? " is-private" : "")) + (isTop3 ? " is-ranked" : "");
-      if (isTop3) el.style.zIndex = String(20 - rankNum);
+      el.className = "custom-marker" + (isForeignPriv ? " is-foreign-private" : (isOwnPriv ? " is-private" : ""));
 
-      const pinExtraCls = isTop3
-        ? ` rank-${rankNum}-pin`
-        : (isForeignPriv ? " foreign-private-pin" : (isOwnPriv ? " private-pin" : ""));
+      const pinExtraCls = isForeignPriv ? " foreign-private-pin" : (isOwnPriv ? " private-pin" : "");
       const cornerBadge = isForeignPriv
         ? `<span class="marker-spy-dot" title="Чужая скрытая точка (${escapeHtml(spot.author)})">🕵️</span>`
         : (isOwnPriv ? `<span class="marker-lock-dot" title="Приватная точка">🔒</span>` : "");
-      const rankBadge = isTop3
-        ? `<span class="marker-rank-badge r${rankNum}" title="Топ #${rankNum} по рыбе «${escapeHtml(activeFishName)}»">#${rankNum}</span>`
-        : "";
 
-      el.innerHTML = `<div class="marker-pin${isDecimal ? " decimal-rating" : ""}${pinExtraCls}" style="background:${color};"><span>${isDecimal ? rTxt : rTxt + "★"}</span></div>${cornerBadge}${rankBadge}`;
+      el.innerHTML = `<div class="marker-pin${isDecimal ? " decimal-rating" : ""}${pinExtraCls}" style="background:${color};"><span>${isDecimal ? rTxt : rTxt + "★"}</span></div>${cornerBadge}`;
 
       el.addEventListener("mouseenter", () => {
         if (moveMode) return;
         const privTag = isForeignPriv
           ? `<span style="color:#f472b6;font-weight:700;">🕵️ Скрытая (${escapeHtml(spot.author)}) • </span>`
           : (isOwnPriv ? `<span style="color:#c4b5fd;font-weight:700;">🔒 Приватная • </span>` : "");
-        let fishLine = "";
-        if (fm && activeFishName) {
-          const medal = rankNum === 1 ? "🥇" : (rankNum === 2 ? "🥈" : (rankNum === 3 ? "🥉" : "🎯"));
-          const catchPart = fm.confirmedTrips > 0
-            ? `${fm.catchCount} шт.${fm.weightKg ? ` (${fm.weightKg} кг)` : ""} • выездов: ${fm.confirmedTrips}`
-            : `отмечена на точке`;
-          fishLine = `<div style="margin-top:3px;color:#6ee7b7;font-weight:700;">${medal} #${rankNum} по «${escapeHtml(activeFishName)}» (${catchPart})</div>`;
-        }
         hoverPopup
           .setLngLat([spot.lng, spot.lat])
-          .setHTML(`${privTag}<b>${escapeHtml(spot.name)}</b><br>${escapeHtml(spot.water)} • ★ ${rTxt}${spot.ratingCount > 1 ? ` (${spot.ratingCount})` : ""} • 🐟 ${spot.fishCount} шт.${fishLine}`)
+          .setHTML(`${privTag}<b>${escapeHtml(spot.name)}</b><br>${escapeHtml(spot.water)} • ★ ${rTxt}${spot.ratingCount > 1 ? ` (${spot.ratingCount})` : ""} • 🐟 ${spot.fishCount} шт.`)
           .addTo(map);
       });
+      el.addEventListener("mouseleave", () => hoverPopup.remove());
 
-      el.addEventListener("mouseleave", () => {
-        hoverPopup.remove();
-      });
-
-      el.addEventListener("click", (ev) => {
+      el.addEventListener("click", (e) => {
         if (moveMode) return;
-        ev.stopPropagation();
+        e.stopPropagation();
         hoverPopup.remove();
         openDetailModal(spot.id);
       });
@@ -5834,214 +5087,75 @@
       const marker = new maplibregl.Marker({ element: el, anchor: "bottom" })
         .setLngLat([spot.lng, spot.lat])
         .addTo(map);
-
       activeMarkers.push(marker);
     });
   }
 
-  function renderSpotsList(filtered, fishMetricsMap = null, activeFishName = "") {
+  function renderSpotsList(filtered) {
     const body = $("sidebarBody");
-    const activeFishKey = normFishKey(activeFishName);
-
-    // Smart suggestion when user types a fish species in the search box without using fishFilter
-    let suggestFishHtml = "";
-    const qRaw = $("searchInput").value.trim();
-    if (!activeFishName && qRaw.length >= 3) {
-      const qKey = normFishKey(qRaw);
-      const matchedCat = collectFishCatalog().find((c) => c.key === qKey || (c.spotsCount > 0 && c.key.startsWith(qKey)));
-      if (matchedCat) {
-        suggestFishHtml = `
-          <div class="fish-suggest-bar">
-            <span>🎯 Ищете, где лучше клюёт <b>${escapeHtml(matchedCat.name)}</b>?</span>
-            <button type="button" class="btn btn-primary btn-xs" id="acceptFishSuggestBtn" data-sug-fish="${escapeHtml(matchedCat.name)}">Рейтинг →</button>
-          </div>`;
-      }
-    }
-
-    // Banner when Fish Best-Spot mode is active
-    let rankBannerHtml = "";
-    if (activeFishName) {
-      const totalFishCaught = filtered.reduce((sum, s) => sum + ((fishMetricsMap?.get(s.id)?.catchCount) || 0), 0);
-      const waterWeights = {};
-      filtered.forEach((s) => {
-        if (!s.water) return;
-        const m = fishMetricsMap?.get(s.id);
-        waterWeights[s.water] = (waterWeights[s.water] || 0) + (m ? Math.max(1, m.score) : 1);
-      });
-      const bestWaterEntry = Object.entries(waterWeights).sort((a, b) => b[1] - a[1])[0];
-      const topWaterTxt = bestWaterEntry ? ` • Топ водоём: <b>${escapeHtml(bestWaterEntry[0])}</b>` : "";
-      const summaryTxt = filtered.length
-        ? `Точек: <b>${filtered.length}</b> • В отчётах: <b>${totalFishCaught} шт.</b>${topWaterTxt}`
-        : `По текущим фильтрам мест с этой рыбой не найдено.`;
-
-      rankBannerHtml = `
-        <div class="fish-rank-banner">
-          <div class="fish-rank-banner-head">
-            <div class="fish-rank-banner-title">🏆 Лучшие места: ${escapeHtml(activeFishName)}</div>
-            <button type="button" class="btn btn-xs" id="clearFishRankBtn" title="Сбросить поиск по рыбе">✕ Сбросить</button>
-          </div>
-          <div class="fish-rank-summary">${summaryTxt}</div>
-          <div class="fish-rank-sorts" id="fishRankSortRow">
-            <button type="button" class="pill${fishSortMode === "best" ? " active" : ""}" data-fsort="best">🔥 Лучший клёв</button>
-            <button type="button" class="pill${fishSortMode === "catch" ? " active" : ""}" data-fsort="catch">🐟 По улову</button>
-            <button type="button" class="pill${fishSortMode === "weight" ? " active" : ""}" data-fsort="weight">⚖️ По весу</button>
-            <button type="button" class="pill${fishSortMode === "rating" ? " active" : ""}" data-fsort="rating">⭐ Рейтинг</button>
-            <button type="button" class="pill${fishSortMode === "fresh" ? " active" : ""}" data-fsort="fresh">🕒 Свежие</button>
-          </div>
-          ${filtered.length > 0 ? `<button type="button" class="btn btn-xs" id="fitFishSpotsBtn" style="width:100%;border-color:rgba(52,211,153,0.45);color:#a7f3d0;">🗺 Показать все точки (${filtered.length}) на карте</button>` : ""}
-        </div>`;
-    }
 
     if (filtered.length === 0) {
       const hasAny = spots.length > 0;
       const isPrivEmpty = scopeFilter === "private" && privateSpots.length === 0;
-      body.innerHTML = rankBannerHtml + suggestFishHtml + `
+      body.innerHTML = `
         <div class="empty-state">
-          <div class="empty-state-icon">${activeFishName ? "🐟" : (isPrivEmpty ? "🔒" : (hasAny ? "🔍" : "🗺️"))}</div>
-          <h3>${activeFishName
-            ? `Точек с рыбой «${escapeHtml(activeFishName)}» не найдено`
-            : (isPrivEmpty ? "Приватных точек пока нет" : (hasAny ? "Ничего не найдено" : "На общей карте пока нет точек"))}</h3>
-          <p>${activeFishName
-            ? "Попробуйте сбросить фильтр по водоёму/рейтингу или поставьте первую точку с этим видом рыбы."
-            : (isPrivEmpty
-              ? "Поставьте точку на карте и выберите режим «🔒 Только для меня» — она будет видна только вам на этом устройстве."
-              : (hasAny
-                ? "Попробуйте сбросить фильтры или изменить поисковый запрос."
-                : "Нажмите «＋ Добавить точку» сверху или кликните правой кнопкой мыши по любому водоему Санкт-Петербурга."))}</p>
-          ${activeFishName
-            ? `<button class="btn btn-sm" id="emptyResetFishBtn">Показать все точки</button>`
-            : ((!hasAny || isPrivEmpty) ? `<button class="btn btn-primary btn-sm" id="emptyAddBtn">＋ Поставить точку</button>` : "")}
+          <div class="empty-state-icon">${isPrivEmpty ? "🔒" : (hasAny ? "🔍" : "🗺️")}</div>
+          <h3>${isPrivEmpty ? "Приватных точек пока нет" : (hasAny ? "Ничего не найдено" : "На общей карте пока нет точек")}</h3>
+          <p>${isPrivEmpty
+            ? "При добавлении новой точки выберите «🔒 Только для меня» — она сохранится только у вас и будет видна с фиолетовым замком."
+            : (hasAny
+              ? "Попробуйте сбросить фильтры или изменить поисковый запрос."
+              : "Станьте первым! Нажмите «Добавить точку» и кликните на водоем, чтобы поделиться своим местом и уловом.")}</p>
+          ${!hasAny ? `<button class="btn btn-primary" id="emptyAddBtn">＋ Поставить первую точку</button>` : ""}
         </div>`;
-      bindFishBannerEvents(filtered);
       const emptyBtn = $("emptyAddBtn");
-      if (emptyBtn) emptyBtn.addEventListener("click", () => setAddMode(true));
-      const resetBtn = $("emptyResetFishBtn");
-      if (resetBtn) resetBtn.addEventListener("click", () => selectBestFish("", { openSidebar: false }));
+      if (emptyBtn) emptyBtn.addEventListener("click", () => toggleAddMode(true));
       return;
     }
 
     const cardsHtml = filtered.map((s) => {
       const color = RATING_COLORS[s.rating] || "#10b981";
-      const fm = fishMetricsMap ? fishMetricsMap.get(s.id) : null;
-      const rankNum = fm ? fm.rank : 0;
       const isForeignPriv = Boolean(s.isForeignPrivate);
       const isOwnPriv = Boolean(s.isPrivate && !isForeignPriv);
-      const topRankCls = (activeFishName && rankNum >= 1 && rankNum <= 3) ? ` rank-top-${rankNum}` : "";
-      const cardCls = (isForeignPriv ? " foreign-private-card" : (isOwnPriv ? " private-card" : "")) + topRankCls;
+      const cardCls = isForeignPriv ? " foreign-private-card" : (isOwnPriv ? " private-card" : "");
       const titlePrefix = isForeignPriv ? "🕵️ " : (isOwnPriv ? "🔒 " : "");
-
-      let rankMedalHtml = "";
-      if (activeFishName && rankNum > 0) {
-        const medalIcon = rankNum === 1 ? "🥇 " : (rankNum === 2 ? "🥈 " : (rankNum === 3 ? "🥉 " : ""));
-        const rCls = rankNum <= 3 ? `r${rankNum}` : "rn";
-        rankMedalHtml = `<span class="rank-medal ${rCls}">${medalIcon}#${rankNum}</span>`;
-      }
-
-      let fishBiteHtml = "";
-      if (activeFishName && fm) {
-        if (fm.confirmedTrips > 0) {
-          const parts = [`🎯 <b>${fm.catchCount} шт.</b>`];
-          if (fm.weightKg > 0) parts.push(`${fm.weightKg} кг`);
-          parts.push(`выездов: ${fm.confirmedTrips}`);
-          if (fm.confirmedTrips > 1) parts.push(`ср. ${fm.avgCatch}/в.`);
-          if (fm.lastDate) {
-            const rel = formatDaysAgoRu(fm.daysAgo, fm.lastDate);
-            if (rel) parts.push(fm.isFresh ? `🔥 ${rel}` : rel);
-          }
-          fishBiteHtml = `
-            <div class="fish-bite-bar">
-              <span>${parts.join(" • ")}</span>
-              <span class="bite-index-pill" title="Индекс клёва относительно лучшей точки">Клёв ${fm.scorePct}%</span>
-            </div>`;
-        } else {
-          fishBiteHtml = `
-            <div class="fish-bite-bar weak">
-              <span>🎯 ${escapeHtml(activeFishName)} отмечена на точке • подтверждённых отчётов: 0</span>
-              <span class="bite-index-pill" style="opacity:0.75;">${fm.scorePct}%</span>
-            </div>`;
-        }
-      }
-
-      const sortedFish = activeFishKey
-        ? [...s.fish].sort((a, b) => (normFishKey(b) === activeFishKey ? 1 : 0) - (normFishKey(a) === activeFishKey ? 1 : 0))
-        : s.fish;
-      const fishHtml = sortedFish.slice(0, 5).map((f) => {
-        const isMatch = activeFishKey && normFishKey(f) === activeFishKey;
-        return `<span class="fish-tag${isMatch ? " fish-tag-match" : ""}">${escapeHtml(f)}</span>`;
-      }).join("");
-
       const badgeHtml = isForeignPriv
-        ? `<span class="foreign-private-chip">🕵️ Скрытая</span>`
-        : (isOwnPriv
-          ? `<span class="private-chip">🔒 Приватная</span>`
-          : (isMySpot(s) ? `<span class="meta-chip" style="border-color:#10b98166;color:#6ee7b7;">Моя точка</span>` : ""));
+        ? `<span class="foreign-private-chip">🕵️ Скрытая (${escapeHtml(s.author)})</span>`
+        : (isOwnPriv ? `<span class="private-chip">🔒 Приватная</span>` : `<span class="meta-chip">👤 ${escapeHtml(s.author)}</span>`);
 
       return `
-        <div class="spot-card${cardCls}" data-spot-id="${escapeHtml(s.id)}">
+        <div class="spot-card${cardCls}" data-id="${escapeHtml(s.id)}">
           <div class="spot-card-top">
             <div>
-              <div class="spot-name">${rankMedalHtml}${titlePrefix}${escapeHtml(s.name)}</div>
+              <div class="spot-name">${titlePrefix}${escapeHtml(s.name)}</div>
               <div class="spot-water">💧 ${escapeHtml(s.water)}</div>
             </div>
-            <div class="rating-badge" style="background:${color}22; color:${color}; border:1px solid ${color}55;" title="Средняя оценка (голосов: ${s.ratingCount})">
-              ${formatRatingText(s.ratingAvg)} ★${s.ratingCount > 1 ? ` <span style="opacity:0.75;font-size:10.5px;">(${s.ratingCount})</span>` : ""}
+            <div class="rating-badge" style="background:${color}22; color:${color}; border:1px solid ${color}55;">
+              ${formatRatingText(s.ratingAvg)} ★${s.ratingCount > 1 ? ` <span style="opacity:0.75;font-weight:500;font-size:10.5px;">(${s.ratingCount})</span>` : ""}
             </div>
           </div>
-          ${fishBiteHtml}
           <div class="spot-meta">
-            <span class="meta-chip">🐟 ${s.fishCount} шт.${s.weight ? ` • ${s.weight} кг` : ""}</span>
-            <span class="meta-chip">🎣 ${escapeHtml(fm ? fm.bestTackle : s.tackle)}</span>
-            ${(!isOwnPriv) ? `<span class="meta-chip">👤 ${escapeHtml(s.author)}</span>` : ""}
+            <span class="meta-chip">🐟 ${s.fishCount} шт.${s.weight ? ` (${s.weight} кг)` : ""}</span>
+            <span class="meta-chip">🎣 ${escapeHtml(s.tackle)}</span>
             ${badgeHtml}
           </div>
-          ${fishHtml ? `<div class="fish-tags">${fishHtml}</div>` : ""}
+          ${s.fish.length ? `<div class="fish-tags">${s.fish.slice(0, 5).map(f => `<span class="fish-tag">${escapeHtml(f)}</span>`).join("")}${s.fish.length > 5 ? `<span class="meta-chip">+${s.fish.length - 5}</span>` : ""}</div>` : ""}
         </div>`;
     }).join("");
 
-    body.innerHTML = rankBannerHtml + suggestFishHtml + cardsHtml;
-    bindFishBannerEvents(filtered);
+    body.innerHTML = cardsHtml;
 
     body.querySelectorAll(".spot-card").forEach((card) => {
       card.addEventListener("click", () => {
-        const id = card.getAttribute("data-spot-id");
-        const spot = spots.find(x => x.id === id);
+        const id = card.getAttribute("data-id");
+        const spot = findAnySpotById(id);
         if (spot) {
-          map.flyTo({ center: [spot.lng, spot.lat], zoom: Math.max(map.getZoom(), 14), duration: 700 });
-          if (window.innerWidth <= 820) $("sidebar").classList.remove("open");
+          map.flyTo({ center: [spot.lng, spot.lat], zoom: Math.max(map.getZoom(), 14), duration: 750 });
           openDetailModal(spot.id);
+          if (window.innerWidth <= 820) $("sidebar").classList.remove("open");
         }
       });
     });
-  }
-
-  function bindFishBannerEvents(filtered) {
-    const clearBtn = $("clearFishRankBtn");
-    if (clearBtn) {
-      clearBtn.addEventListener("click", () => selectBestFish("", { openSidebar: false }));
-    }
-    const fitBtn = $("fitFishSpotsBtn");
-    if (fitBtn) {
-      fitBtn.addEventListener("click", () => {
-        fitMapToSpots(filtered);
-        if (window.innerWidth <= 820) $("sidebar").classList.remove("open");
-      });
-    }
-    const sortRow = $("fishRankSortRow");
-    if (sortRow) {
-      sortRow.querySelectorAll("[data-fsort]").forEach((pill) => {
-        pill.addEventListener("click", () => {
-          fishSortMode = pill.getAttribute("data-fsort") || "best";
-          renderAll();
-        });
-      });
-    }
-    const sugBtn = $("acceptFishSuggestBtn");
-    if (sugBtn) {
-      sugBtn.addEventListener("click", () => {
-        const fName = sugBtn.getAttribute("data-sug-fish");
-        if (fName) selectBestFish(fName, { openSidebar: true, fitMap: true, clearSearch: true });
-      });
-    }
   }
 
   function getAllReportEntries() {
@@ -6209,7 +5323,7 @@
       </div>
 
       <div class="section-card">
-        <div class="section-title">🏆 Топ-3 места СПб</div>
+        <div class="section-title">🏆 Топ-3 места</div>
         ${topSpots.length ? topSpots.map((s, idx) => `
           <div class="spot-card${s.isPrivate ? " private-card" : ""}" style="margin-bottom:8px;" data-stat-spot="${escapeHtml(s.id)}">
             <div class="spot-card-top">
@@ -6224,9 +5338,9 @@
       </div>
 
       <div class="section-card">
-        <div class="section-title">🐟 Популярные виды рыбы <span style="font-weight:500;font-size:11px;color:var(--muted);">(нажмите для топа мест)</span></div>
+        <div class="section-title">🐟 Популярные виды рыбы</div>
         ${topFish.length ? topFish.map(([name, cnt]) => `
-          <div class="bar-row clickable" data-stat-fish="${escapeHtml(name)}" title="Найти лучшие точки для: ${escapeHtml(name)}">
+          <div class="bar-row">
             <div class="bar-label">${escapeHtml(name)}</div>
             <div class="bar-track"><div class="bar-fill" style="width:${Math.round((cnt / maxFishFreq) * 100)}%"></div></div>
             <div class="bar-num">${cnt}</div>
@@ -6258,14 +5372,7 @@
 
   function renderAll() {
     updateFilterOptions();
-    const activeFishName = $("fishFilter").value;
-    let filtered = getFilteredSpots();
-    let fishMetricsMap = null;
-    if (activeFishName) {
-      const ranked = rankSpotsForFish(filtered, activeFishName, fishSortMode);
-      filtered = ranked.sorted;
-      fishMetricsMap = ranked.metricsMap;
-    }
+    const filtered = getFilteredSpots();
 
     const allReportsCount = spots.reduce((sum, s) => sum + (s.trips ? s.trips.length : 0), 0);
     const mySpotsTotal = spots.filter((s) => isMySpot(s)).length;
@@ -6278,11 +5385,11 @@
     if ($("nickPrivateCount")) $("nickPrivateCount").textContent = privateSpots.length;
     if ($("syncMySpotsCount")) $("syncMySpotsCount").textContent = mySpotsTotal;
 
-    renderMarkers(filtered, fishMetricsMap, activeFishName);
+    renderMarkers(filtered);
     if (activeTab === "spots") {
       $("spotsFilters").style.display = "flex";
       $("reportsFilters").style.display = "none";
-      renderSpotsList(filtered, fishMetricsMap, activeFishName);
+      renderSpotsList(filtered);
     } else if (activeTab === "reports") {
       $("spotsFilters").style.display = "none";
       $("reportsFilters").style.display = "flex";
@@ -6307,25 +5414,7 @@
 
   $("searchInput").addEventListener("input", renderAll);
   $("waterFilter").addEventListener("change", renderAll);
-  $("fishFilter").addEventListener("change", () => {
-    fishSortMode = "best";
-    renderAll();
-    const fVal = $("fishFilter").value;
-    if (fVal) {
-      const matched = getFilteredSpots();
-      if (matched.length > 0) fitMapToSpots(matched.slice(0, 12));
-    }
-  });
 
-  $("fishFinderBtn").addEventListener("click", openFishFinderModal);
-  $("closeFishFinderBtn").addEventListener("click", closeFishFinderModal);
-  $("closeFishFinderFooterBtn").addEventListener("click", closeFishFinderModal);
-  $("ffSearchInput").addEventListener("input", renderFishFinderModal);
-  $("clearFishFinderBtn").addEventListener("click", () => {
-    closeFishFinderModal();
-    selectBestFish("", { openSidebar: false });
-    showToast("Фильтр по рыбе сброшен");
-  });
 
   $("scopeFilterRow").querySelectorAll(".pill").forEach((pill) => {
     pill.addEventListener("click", () => {
@@ -6336,14 +5425,16 @@
     });
   });
 
-  $("ratingFilterRow").querySelectorAll(".pill").forEach((pill) => {
+  $("ratingFilterRow").querySelectorAll(".pill[data-min-rating]").forEach((pill) => {
     pill.addEventListener("click", () => {
-      $("ratingFilterRow").querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+      $("ratingFilterRow").querySelectorAll(".pill[data-min-rating]").forEach(p => p.classList.remove("active"));
       pill.classList.add("active");
       minRatingFilter = Number(pill.getAttribute("data-min-rating")) || 0;
       renderAll();
     });
   });
+
+
 
   $("reportsSearchInput").addEventListener("input", () => {
     reportsLimit = 40;
@@ -6899,7 +5990,7 @@
     const fishHtml = spot.fish.length
       ? spot.fish.map((f) => {
           const spCnt = spotFishTotals.get(normFishKey(f)) || 0;
-          return `<span class="fish-tag clickable" data-detail-fish="${escapeHtml(f)}" title="Найти лучшие точки для: ${escapeHtml(f)}">${escapeHtml(f)}${spCnt > 0 ? `<span class="fish-tag-cnt">${spCnt} шт.</span>` : ""}</span>`;
+          return `<span class="fish-tag">${escapeHtml(f)}${spCnt > 0 ? `<span class="fish-tag-cnt">${spCnt} шт.</span>` : ""}</span>`;
         }).join("")
       : `<span style="font-size:12px;color:var(--muted);">Виды рыбы пока не указаны</span>`;
 
@@ -6993,15 +6084,7 @@
       });
     }
 
-    $("detailModalBody").querySelectorAll("[data-detail-fish]").forEach((tag) => {
-      tag.addEventListener("click", () => {
-        const fName = tag.getAttribute("data-detail-fish");
-        if (!fName) return;
-        closeDetailModal();
-        selectBestFish(fName, { openSidebar: true, fitMap: true, clearSearch: true });
-        showToast(`🏆 Показаны лучшие места: ${fName}`);
-      });
-    });
+
 
     $("detailModalBody").querySelectorAll("[data-rate-val]").forEach((btn) => {
       btn.addEventListener("click", async () => {
@@ -7526,7 +6609,7 @@
   });
 
   // Close modals on backdrop click
-  ["spotModalBackdrop", "detailModalBackdrop", "tripModalBackdrop", "nickModalBackdrop", "syncLinkConfirmBackdrop", "fishFinderBackdrop", "adminLoginBackdrop", "adminPanelBackdrop"].forEach((id) => {
+  ["spotModalBackdrop", "detailModalBackdrop", "tripModalBackdrop", "nickModalBackdrop", "syncLinkConfirmBackdrop", "adminLoginBackdrop", "adminPanelBackdrop"].forEach((id) => {
     $(id).addEventListener("click", (e) => {
       if (e.target === $(id)) $(id).classList.remove("open");
     });
