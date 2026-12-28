@@ -462,6 +462,161 @@
     }
     #map { height: 100%; width: 100%; background: #d6e6f2; }
 
+    /* Live Weather Widget (Плашка погоды и ветра) */
+    .weather-wrap {
+      position: absolute;
+      top: 12px;
+      left: 52px;
+      z-index: 710;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      max-width: calc(100% - 176px);
+    }
+    .weather-pill {
+      background: rgba(17, 26, 46, 0.93);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      transition: border-color 0.16s ease, background 0.16s ease;
+      white-space: nowrap;
+    }
+    .weather-pill:hover {
+      background: rgba(24, 37, 66, 0.96);
+      border-color: #38bdf8;
+    }
+    .weather-pill.open {
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.18), 0 8px 22px rgba(0, 0, 0, 0.42);
+    }
+    .weather-temp-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 800;
+      font-size: 13px;
+    }
+    .weather-sep {
+      width: 1px;
+      height: 16px;
+      background: var(--border);
+      flex-shrink: 0;
+    }
+    .weather-wind-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: #bae6fd;
+      font-weight: 700;
+    }
+    .wind-arrow-wrap {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: rgba(56, 189, 248, 0.18);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .wind-arrow-svg {
+      width: 12px;
+      height: 12px;
+      transition: transform 0.35s ease;
+      display: block;
+    }
+    .weather-caret {
+      font-size: 10px;
+      color: var(--muted);
+      margin-left: 1px;
+      transition: transform 0.2s ease;
+    }
+    .weather-pill.open .weather-caret { transform: rotate(180deg); }
+
+    .weather-popover {
+      display: none;
+      width: 264px;
+      max-width: calc(100vw - 70px);
+      background: rgba(17, 26, 46, 0.96);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 14px;
+      padding: 12px;
+      box-shadow: var(--shadow);
+      flex-direction: column;
+      gap: 9px;
+      animation: fadeUp 0.16s ease;
+    }
+    .weather-popover.open { display: flex; }
+    .weather-pop-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+    .weather-pop-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .weather-pop-cond {
+      font-size: 11.5px;
+      color: #7dd3fc;
+      margin-top: 2px;
+    }
+    .weather-pop-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+    .weather-stat {
+      background: rgba(11, 18, 32, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .weather-stat-lbl {
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+    .weather-stat-val {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .weather-pop-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 10.5px;
+      color: var(--muted);
+      padding-top: 2px;
+    }
+
     .map-banner {
       position: absolute;
       top: 14px;
@@ -913,6 +1068,10 @@
       .sidebar.open { transform: translateX(0); }
       .legend-box { bottom: 14px; padding: 6px 10px; gap: 7px; font-size: 10.5px; }
       .depth-legend-box { bottom: 48px; padding: 5px 8px; gap: 6px; font-size: 10px; }
+      .weather-wrap { top: 10px; left: 50px; max-width: calc(100% - 170px); }
+      .weather-pill { padding: 6px 9px; font-size: 11.5px; gap: 6px; }
+      .weather-temp-group { font-size: 12px; }
+      .map-banner { top: 56px; font-size: 12px; padding: 7px 12px; }
       .btn-label-hide-sm { display: none; }
     }
   </style>
@@ -991,6 +1150,63 @@
     <!-- Map -->
     <div class="map-wrap">
       <div id="map"></div>
+
+      <!-- Live Weather Badge (Температура, направление и скорость ветра) -->
+      <div class="weather-wrap" id="weatherWrap">
+        <button type="button" class="weather-pill" id="weatherPillBtn" title="Погода и ветер сейчас — нажмите для подробностей">
+          <span class="weather-temp-group">
+            <span id="wIcon">🌡️</span>
+            <span id="wTemp">--°C</span>
+          </span>
+          <span class="weather-sep"></span>
+          <span class="weather-wind-group">
+            <span class="wind-arrow-wrap" id="wArrowWrap" title="Направление, куда дует ветер">
+              <svg class="wind-arrow-svg" id="wArrowSvg" viewBox="0 0 24 24" fill="none">
+                <path d="M12 3L19 20L12 16.2L5 20L12 3Z" fill="#38bdf8"/>
+              </svg>
+            </span>
+            <span id="wWindDir">—</span>
+            <span id="wWindSpeed">-- м/с</span>
+          </span>
+          <span class="weather-caret">▾</span>
+        </button>
+
+        <div class="weather-popover" id="weatherPopover">
+          <div class="weather-pop-head">
+            <div>
+              <div class="weather-pop-title"><span id="wpIcon">🌡️</span> <span id="wpTemp">--°C</span></div>
+              <div class="weather-pop-cond" id="wpCond">Загрузка погоды...</div>
+            </div>
+            <button type="button" class="btn btn-xs" id="weatherRefreshBtn" title="Обновить погоду">🔄</button>
+          </div>
+          <div class="weather-pop-grid">
+            <div class="weather-stat">
+              <span class="weather-stat-lbl">Ветер</span>
+              <span class="weather-stat-val" id="wpWindSpeed">-- м/с</span>
+            </div>
+            <div class="weather-stat">
+              <span class="weather-stat-lbl">Направление</span>
+              <span class="weather-stat-val" id="wpWindDir">—</span>
+            </div>
+            <div class="weather-stat">
+              <span class="weather-stat-lbl">Порывы ветра</span>
+              <span class="weather-stat-val" id="wpWindGusts">-- м/с</span>
+            </div>
+            <div class="weather-stat">
+              <span class="weather-stat-lbl">Давление</span>
+              <span class="weather-stat-val" id="wpPressure">-- мм</span>
+            </div>
+            <div class="weather-stat" style="grid-column: 1 / -1;">
+              <span class="weather-stat-lbl">Ощущается как / откуда дует</span>
+              <span class="weather-stat-val" id="wpExtra" style="font-size:12px;font-weight:600;color:#cbd5e1;">—</span>
+            </div>
+          </div>
+          <div class="weather-pop-foot">
+            <span id="wpPlace">📍 Центр карты</span>
+            <span id="wpUpdated">—</span>
+          </div>
+        </div>
+      </div>
 
       <div class="map-banner" id="addModeBanner">
         <span>📍 Нажмите на любое место на карте, чтобы поставить точку</span>
@@ -1314,6 +1530,7 @@
   const ADMIN_STORAGE_KEY = "rybalka_spb_adm_v1";
   const LAST_SPOT_TS_KEY = "rybalka_spb_last_spot_ts";
   const LAST_TRIP_TS_KEY = "rybalka_spb_last_trip_ts";
+  const WEATHER_CACHE_KEY = "rybalka_spb_weather_v1";
   const ADMIN_PASS_HASH = "420fa3749fa4c53e";
 
   const LIMITS = {
@@ -1777,11 +1994,9 @@
       const lng = Number(el.lon ?? el.center?.lon);
       if (!Number.isFinite(lat) || !Number.isFinite(lng)) continue;
 
-      // Skip transport stops, roads, shops, cafes, buildings that just happen to share a name
       if (tags.highway || tags.public_transport || tags.bus || tags.railway || tags.route || tags.shop) continue;
       if (tags.amenity && skipAmenity.has(String(tags.amenity).toLowerCase())) continue;
 
-      // Strictly exclude military / naval / industrial / cargo objects
       if (tags.military || tags.industrial) continue;
       if (tags.access === "military") continue;
       if (tags.landuse && bannedTagsLanduse.has(String(tags.landuse).toLowerCase())) continue;
@@ -1794,7 +2009,6 @@
       const checkStr = `${name} ${tags.name || ""} ${tags["name:en"] || ""} ${tags.operator || ""} ${tags.description || ""} ${tags.official_name || ""} ${tags.alt_name || ""}`;
       if (isBannedYachtText(checkStr)) continue;
 
-      // Priority: lower number = shown first when overlapping at lower zooms
       const isMarina = tags.leisure === "marina" || tags["seamark:harbour:category"] === "marina";
       const isYachtNamed = /яхт|парусн|марин/i.test(name);
       const priority = (isMarina && isYachtNamed) ? 10 : (isMarina ? 20 : (tags.club ? 30 : 40));
@@ -1802,7 +2016,6 @@
       rawItems.push({ lat, lng, name, priority });
     }
 
-    // Deduplicate nearby entries (e.g., marina polygon + sailing club point inside the same club)
     rawItems.sort((a, b) => (a.priority - b.priority) || (b.name.length - a.name.length));
     const deduped = [];
     for (const item of rawItems) {
@@ -1834,7 +2047,6 @@
   }
 
   async function fetchYachtClubsFromOsm() {
-    // 1. Try fresh localStorage cache first for instant display
     try {
       const cachedRaw = localStorage.getItem(YACHT_CACHE_KEY);
       if (cachedRaw) {
@@ -1849,7 +2061,6 @@
       }
     } catch (_) {}
 
-    // 2. Fetch live civilian yacht clubs & marinas in SPb & LO from Overpass mirrors (works both directly in RU and via VPN)
     const query = `[out:json][timeout:16];(
       nwr["leisure"="marina"](59.65,29.35,60.35,31.15);
       nwr["club"~"sailing|yacht|boating"](59.65,29.35,60.35,31.15);
@@ -1923,17 +2134,14 @@
       const id = String(layer.id || "");
       const srcLayer = String(layer["source-layer"] || "");
 
-      // Drop all generic POIs (shops, cafes, plants, fuel, transit), aeroways, house numbers, 3D extrusions, and industrial/military layers
       if (srcLayer === "poi" || srcLayer === "aeroway" || srcLayer === "housenumber") return false;
       if (layer.type === "fill-extrusion") return false;
       if (BANNED_LAYER_ID_RE.test(id)) return false;
 
-      // Filter remaining landuse layers to strip industrial/commercial/military/power/refinery fills
       if (srcLayer === "landuse") {
         layer.filter = buildCombinedFilter(layer.filter, landuseExclusionExprs);
       }
 
-      // For text/symbol layers: prefer Russian names and filter out industrial/НПЗ/ТЭЦ/factory/military names
       if (layer.type === "symbol") {
         symbolLayerIds.push(id);
         if (srcLayer !== "water_name" && srcLayer !== "waterway") {
@@ -1950,7 +2158,6 @@
       return true;
     });
 
-    // Add fallback vector POI layer for civilian yacht clubs (shown until/unless live Overpass OSM layer loads)
     if (vectorSourceName) {
       const yachtLayerId = "civilian-yacht-clubs";
       cleaned.layers.push({
@@ -2041,7 +2248,6 @@
   function getWaterOverlayBeforeId() {
     const style = map.getStyle();
     const layers = (style && Array.isArray(style.layers)) ? style.layers : [];
-    // Insert strictly ABOVE vector water fill, and BELOW buildings, roads, bridges, labels, yacht clubs & satellite!
     let lastWaterIdx = -1;
     for (let i = 0; i < layers.length; i++) {
       const l = layers[i];
@@ -2054,7 +2260,6 @@
     if (lastWaterIdx >= 0 && lastWaterIdx + 1 < layers.length) {
       return layers[lastWaterIdx + 1].id;
     }
-    // Fallback: insert before first symbol or satellite layer
     for (let i = 0; i < layers.length; i++) {
       if (layers[i].type === "symbol" || layers[i].id === "admin-sat-layer") {
         return layers[i].id;
@@ -2098,7 +2303,6 @@
     const visLabels = nevaDepthsVisible ? "visible" : "none";
     const beforeWaterTop = getWaterOverlayBeforeId();
 
-    // 1. Add georeferenced water-only WebP bathymetry tiles strictly on water (under roads/bridges/buildings/labels)
     NEVA_DEPTH_TILES.forEach((tile) => {
       const srcId = "neva-depth-src-" + tile.id;
       const layerId = "neva-depth-tile-" + tile.id;
@@ -2127,7 +2331,6 @@
       }
     });
 
-    // 2. Add clear, readable meter labels (e.g., "24.7 м", "5.8 м", "2.4 м") above roads/bridges
     const labelBeforeId = map.getLayer("civilian-yacht-clubs-osm")
       ? "civilian-yacht-clubs-osm"
       : (map.getLayer("admin-sat-layer") ? "admin-sat-layer" : undefined);
@@ -2231,6 +2434,188 @@
     offset: 36
   });
 
+  // === Live Weather Widget (Open-Meteo, no API key, m/s & mmHg) ===
+  const WIND_DIRS_RU = [
+    { short: "С",  from: "с севера" },
+    { short: "СВ", from: "с северо-востока" },
+    { short: "В",  from: "с востока" },
+    { short: "ЮВ", from: "с юго-востока" },
+    { short: "Ю",  from: "с юга" },
+    { short: "ЮЗ", from: "с юго-запада" },
+    { short: "З",  from: "с запада" },
+    { short: "СЗ", from: "с северо-запада" }
+  ];
+
+  function getWindDirInfo(deg) {
+    const d = ((Number(deg) % 360) + 360) % 360;
+    const idx = Math.round(d / 45) % 8;
+    return {
+      deg: Math.round(d),
+      short: WIND_DIRS_RU[idx].short,
+      from: WIND_DIRS_RU[idx].from,
+      // Arrow points where wind is blowing TO (deg + 180)
+      arrowDeg: (d + 180) % 360
+    };
+  }
+
+  function decodeWmoWeather(code, isDay = 1) {
+    const c = Number(code);
+    if (c === 0) return { icon: isDay ? "☀️" : "🌙", text: "Ясно" };
+    if (c === 1) return { icon: isDay ? "🌤️" : "🌙", text: "Преимущественно ясно" };
+    if (c === 2) return { icon: "⛅", text: "Переменная облачность" };
+    if (c === 3) return { icon: "☁️", text: "Пасмурно" };
+    if (c === 45 || c === 48) return { icon: "🌫️", text: "Туман" };
+    if (c >= 51 && c <= 57) return { icon: "🌦️", text: "Морось" };
+    if (c >= 61 && c <= 65) return { icon: "🌧️", text: "Дождь" };
+    if (c === 66 || c === 67) return { icon: "🌧️", text: "Ледяной дождь" };
+    if (c >= 71 && c <= 77) return { icon: "❄️", text: "Снег" };
+    if (c >= 80 && c <= 82) return { icon: "🌦️", text: "Ливень" };
+    if (c === 85 || c === 86) return { icon: "🌨️", text: "Снегопад" };
+    if (c >= 95) return { icon: "⛈️", text: "Гроза" };
+    return { icon: "🌡️", text: "Погода" };
+  }
+
+  let lastWeatherCoords = null;
+  let lastWeatherFetchTs = 0;
+  let weatherMoveTimer = null;
+
+  function formatTempSigned(val) {
+    const n = Math.round(Number(val));
+    if (!Number.isFinite(n)) return "--°C";
+    return (n > 0 ? "+" : "") + n + "°C";
+  }
+
+  function formatTimeHm(ts) {
+    const d = new Date(ts);
+    return String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+  }
+
+  function renderWeatherUI(w) {
+    if (!w) return;
+    const wmo = decodeWmoWeather(w.code, w.isDay);
+    const wind = getWindDirInfo(w.windDir);
+    const tempStr = formatTempSigned(w.temp);
+    const feelsStr = formatTempSigned(w.feels);
+    const speedStr = Number.isFinite(w.windSpeed) ? `${w.windSpeed.toFixed(1)} м/с` : "-- м/с";
+    const gustsStr = Number.isFinite(w.windGusts) ? `${w.windGusts.toFixed(1)} м/с` : "-- м/с";
+    const mmHg = Number.isFinite(w.pressure) ? Math.round(w.pressure * 0.750062) : null;
+
+    $("wIcon").textContent = wmo.icon;
+    $("wTemp").textContent = tempStr;
+    $("wWindDir").textContent = wind.short;
+    $("wWindSpeed").textContent = speedStr;
+    $("wArrowSvg").style.transform = `rotate(${wind.arrowDeg}deg)`;
+    $("wArrowWrap").title = `Ветер ${wind.short} (${wind.deg}°), дует ${wind.from}`;
+
+    $("wpIcon").textContent = wmo.icon;
+    $("wpTemp").textContent = tempStr;
+    $("wpCond").textContent = wmo.text;
+    $("wpWindSpeed").textContent = speedStr;
+    $("wpWindDir").textContent = `${wind.short} (${wind.deg}°)`;
+    $("wpWindGusts").textContent = gustsStr;
+    $("wpPressure").textContent = mmHg ? `${mmHg} мм рт. ст.` : "—";
+    $("wpExtra").textContent = `Ощущается ${feelsStr} • дует ${wind.from}`;
+
+    const isSpb = Math.abs(w.lat - 59.9386) < 0.25 && Math.abs(w.lng - 30.3141) < 0.45;
+    $("wpPlace").textContent = isSpb
+      ? "📍 Санкт-Петербург"
+      : `📍 ${w.lat.toFixed(2)}, ${w.lng.toFixed(2)}`;
+    $("wpUpdated").textContent = `Обновлено ${formatTimeHm(w.ts)}`;
+  }
+
+  function loadWeatherCache() {
+    try {
+      const raw = localStorage.getItem(WEATHER_CACHE_KEY);
+      if (raw) {
+        const cached = JSON.parse(raw);
+        if (cached && Number.isFinite(cached.temp)) {
+          renderWeatherUI(cached);
+        }
+      }
+    } catch (_) {}
+  }
+
+  async function fetchWeather(lat, lng, showFeedback = false) {
+    const cleanLat = Number(lat);
+    const cleanLng = normalizeLng(Number(lng));
+    if (!isValidCoords(cleanLat, cleanLng)) return;
+
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${cleanLat.toFixed(4)}&longitude=${cleanLng.toFixed(4)}&current=temperature_2m,apparent_temperature,is_day,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,surface_pressure&wind_speed_unit=ms&timezone=auto`;
+    const btn = $("weatherRefreshBtn");
+    if (btn) btn.disabled = true;
+
+    try {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 9000);
+      const res = await fetch(url, { signal: ctrl.signal, cache: "no-store" });
+      clearTimeout(timer);
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const json = await res.json();
+      const cur = json && json.current;
+      if (!cur || !Number.isFinite(Number(cur.temperature_2m))) throw new Error("Bad weather payload");
+
+      const data = {
+        lat: cleanLat,
+        lng: cleanLng,
+        temp: Number(cur.temperature_2m),
+        feels: Number(cur.apparent_temperature),
+        isDay: Number(cur.is_day ?? 1),
+        code: Number(cur.weather_code ?? 0),
+        windSpeed: Number(cur.wind_speed_10m),
+        windDir: Number(cur.wind_direction_10m),
+        windGusts: Number(cur.wind_gusts_10m),
+        pressure: Number(cur.surface_pressure),
+        ts: Date.now()
+      };
+
+      lastWeatherCoords = { lat: cleanLat, lng: cleanLng };
+      lastWeatherFetchTs = data.ts;
+      renderWeatherUI(data);
+      try { localStorage.setItem(WEATHER_CACHE_KEY, JSON.stringify(data)); } catch (_) {}
+      if (showFeedback) showToast("Погода и ветер обновлены");
+    } catch (err) {
+      console.warn("Weather load failed:", err);
+      if (showFeedback) showToast("Не удалось обновить погоду", true);
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  }
+
+  function approxDistKm(lat1, lng1, lat2, lng2) {
+    const dLat = (lat2 - lat1) * 111.3;
+    const dLng = (lng2 - lng1) * 111.3 * Math.cos(((lat1 + lat2) * 0.5) * Math.PI / 180);
+    return Math.hypot(dLat, dLng);
+  }
+
+  $("weatherPillBtn").addEventListener("click", (e) => {
+    e.stopPropagation();
+    const isOpen = $("weatherPopover").classList.toggle("open");
+    $("weatherPillBtn").classList.toggle("open", isOpen);
+  });
+
+  $("weatherRefreshBtn").addEventListener("click", (e) => {
+    e.stopPropagation();
+    const c = map.getCenter();
+    fetchWeather(c.lat, c.lng, true);
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!$("weatherWrap").contains(e.target)) {
+      $("weatherPopover").classList.remove("open");
+      $("weatherPillBtn").classList.remove("open");
+    }
+  });
+
+  map.on("moveend", () => {
+    clearTimeout(weatherMoveTimer);
+    weatherMoveTimer = setTimeout(() => {
+      const c = map.getCenter();
+      if (!lastWeatherCoords || approxDistKm(lastWeatherCoords.lat, lastWeatherCoords.lng, c.lat, c.lng) >= 15) {
+        fetchWeather(c.lat, c.lng, false);
+      }
+    }, 1200);
+  });
+
   function isStyleReady() {
     if (mapReady) return true;
     try {
@@ -2328,7 +2713,6 @@
           symbolLayerIds.push("civilian-yacht-clubs-osm");
         }
 
-        // Subtle hover tooltip on yacht club icons when not in add-spot mode
         map.on("mouseenter", "civilian-yacht-clubs-osm", (e) => {
           if (addMode) return;
           const feat = e.features && e.features[0];
@@ -2344,7 +2728,6 @@
         });
       }
 
-      // Hide fallback OpenFreeMap POI yacht layer once live OSM yacht layer is loaded (prevents duplicate icons)
       if (map.getLayer("civilian-yacht-clubs")) {
         try { map.setLayoutProperty("civilian-yacht-clubs", "visibility", "none"); } catch (_) {}
       }
@@ -2361,7 +2744,6 @@
     const style = map.getStyle();
     const layers = (style && Array.isArray(style.layers)) ? style.layers : [];
 
-    // Toggle all vector symbol (label) layers dynamically
     const dynamicSymbolIds = new Set(symbolLayerIds);
     layers.forEach((l) => {
       if (l && l.type === "symbol") dynamicSymbolIds.add(l.id);
@@ -2379,7 +2761,6 @@
       }
     });
 
-    // Also handle raster fallback layers if vector style was unreachable
     if (map.getLayer("fallback-topo-layer") && map.getLayer("fallback-nolabels-layer")) {
       try {
         map.setLayoutProperty("fallback-topo-layer", "visibility", activeLayerKey === "clean" ? "visible" : "none");
@@ -2425,7 +2806,6 @@
     }
   });
 
-  // Load sanitized vector style into map (register listener BEFORE setStyle so sync style.load is never missed)
   loadCleanVectorStyle().then((cleanStyle) => {
     const onReady = () => {
       mapReady = true;
@@ -2443,7 +2823,6 @@
     }
   });
 
-  // Load civilian yacht clubs across SPb & LO from OpenStreetMap (cached 24h in localStorage)
   fetchYachtClubsFromOsm();
 
   $("locateBtn").addEventListener("click", () => {
@@ -2456,6 +2835,7 @@
       (pos) => {
         const { latitude, longitude } = pos.coords;
         map.flyTo({ center: [longitude, latitude], zoom: 14, duration: 900 });
+        fetchWeather(latitude, longitude, false);
         if (userLocationMarker) userLocationMarker.remove();
         const dotEl = document.createElement("div");
         dotEl.className = "user-loc-dot";
@@ -2636,7 +3016,6 @@
     if (e.key === "Enter") handleAdminLoginSubmit();
   });
 
-  // Secret trigger: 5 rapid taps/clicks on the brand logo/title
   let secretTapCount = 0;
   let secretTapTimer = null;
   $("brandSecretTrigger").addEventListener("click", () => {
@@ -2650,7 +3029,6 @@
     secretTapTimer = setTimeout(() => { secretTapCount = 0; }, 1400);
   });
 
-  // Keyboard shortcut: Ctrl+Shift+A
   document.addEventListener("keydown", (e) => {
     if (e.ctrlKey && e.shiftKey && (e.key === "A" || e.key === "a" || e.key === "Ф" || e.key === "ф")) {
       e.preventDefault();
@@ -2926,13 +3304,21 @@
     if (!res.ok) throw new Error("HTTP " + res.status);
   }
 
-  $("refreshBtn").addEventListener("click", () => fetchSpots(true));
+  $("refreshBtn").addEventListener("click", () => {
+    fetchSpots(true);
+    const c = map.getCenter();
+    fetchWeather(c.lat, c.lng, false);
+  });
 
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "visible") {
       fetchSpots();
       if (!eventSource || eventSource.readyState === EventSource.CLOSED) {
         startRealtimeStream();
+      }
+      if (Date.now() - lastWeatherFetchTs > 10 * 60 * 1000) {
+        const c = map.getCenter();
+        fetchWeather(c.lat, c.lng, false);
       }
     }
   });
@@ -3838,11 +4224,19 @@
   // === Init ===
   applyAdminUI();
   loadLocalCache();
+  loadWeatherCache();
   fetchSpots();
+  fetchWeather(59.9386, 30.3141, false);
   startRealtimeStream();
   pollTimer = setInterval(() => {
     if (document.visibilityState === "visible") fetchSpots();
   }, 25000);
+  setInterval(() => {
+    if (document.visibilityState === "visible") {
+      const c = map.getCenter();
+      fetchWeather(c.lat, c.lng, false);
+    }
+  }, 10 * 60 * 1000);
 })();
 </script>
 </body>
